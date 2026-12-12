@@ -894,10 +894,31 @@ if topic == "Lượng giác":
                             st.success('$\\qquad \\boxed{x \\in \\left \\lbrace 0, \\dfrac{4\\pi}{3} \\right \\rbrace}$')
 
         with st.expander("**:green[Câu 4]**"):
-            c1, c2 = st.columns([1, 3])
+            c1, c2 = st.columns([1.21, 2.44], gap='medium')
             with c1:
                 st.write('Giải PT')
                 st.latex('\\dfrac{(1 + \\sin x + \\cos 2x) \\cdot \\sin \\left( x + \\tfrac{\\pi}{4} \\right)}{1 + \\tan x} = \\dfrac{\\sqrt{2}}{2} \\cos x')
+                trig_key = f"see_answer_{level}_{topic}_4"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    st.write('**:green[SOLUTION]**')
+                    st.write('''
+                                - ĐKXĐ:
+
+                                $\\qquad \\quad \\begin{cases} \\quad \\cos x \\, \\neq \\, 0 \\\\ \\; 1 + \\tan x \\, \\neq \\, 0 \\end{cases}$
+                                $\\; \\Rightarrow \\; \\boxed{x \\neq \\lbrace \\tfrac{\\pi}{2} + k \\pi, \\; -\\tfrac{\\pi}{4} + k \\pi \\rbrace }$
+                            ''')
+                    with c2:
+                        st.write('- PT đã cho tương đương với')
+                        st.write('$\\qquad \\begin{array}{rlll} & (1 + \\sin x + \\cos 2x) \\cdot \\dfrac{\\sqrt{2}}{2} (\\sin x + \\cos x) &=& \\dfrac{1}{\\sqrt{2}} \\cos x (1 + \\tan x) \\\\ \\\\ \\Rightarrow & \\quad (1 + \\sin x + \\cos 2x) \\; \\cdot \\; (\\sin x + \\cos x) & = & (\\cos x + \\sin x) \\\\ \\\\ \\Rightarrow & \\qquad (\\sin x + \\cos x) \\cdot (\\sin x + \\cos 2x) &=& \\qquad 0 \\end{array}$')
+                        st.write('''
+                                    do đó
+
+                                    $\\qquad \\left[ \\begin{array}{lcl} \\sin x + \\cos x &=& 0 \\\\ \\\\ \\sin x + \\cos 2x &=& 0 \\end{array} \\right.$
+                                    $\\; \\Rightarrow \\; \\left[ \\begin{array}{lcl} \\sin \\left( x + \\tfrac{\\pi}{4} \\right) &=& 0 \\qquad \\Rightarrow \\; x = -\\tfrac{\\pi}{4} + k \\pi
+                                        \\\\ \\\\ 
+                                        -2 \\sin^2 x + \\sin x + 1 &=& 0 \\qquad \\Rightarrow \\; \\boxed{x = \\left\\lbrace -\\tfrac{\\pi}{6} + k 2\\pi, \\tfrac{7\\pi}{6} + k2\\pi \\right\\rbrace } \\end{array} \\right. (k \\in \\mathbb{Z})$
+                                ''')
 
     elif level == "Khó":
         with st.expander("**:green[Câu 1]**"):
@@ -1370,17 +1391,39 @@ elif topic == "Giới hạn":
                             ''')
 
         with st.expander('**:green[Câu 3]**'):
-            c1, c2 = st.columns(2)
+            c1, c2 = st.columns([1, 4], gap='medium')
             with c1:
-                st.write('Tính $\\displaystyle \\lim_{n \\to \\infty} \\left( \\sum_{k=1}^n \\dfrac{k}{n} \\right)$')
+                st.write('Tính $\\displaystyle \\lim_{n \\to \\infty} \\left( \\sum_{k=1}^n \\dfrac{k}{n^2} \\right)$')
+                trig_key = f"see_answer_{level}_{topic}_3"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    with c2:
+                        cleft, cright = st.columns([2, 3], gap='medium')
+                        with cleft:
+                            st.write("**:green[SOLUTION]**")
+                            st.write('$\\forall n \\in \\mathbb{N}$, ta có')
+                            st.write('$\\qquad \\displaystyle \\sum_{k=1}^n \\dfrac{k}{n^2} \\, = \\, \\dfrac{1}{n^2} \\cdot \\sum_{k=1}^n k \\, = \\, \\dfrac{\\tfrac{1}{2} n(n+1)}{n^2} = \\dfrac{n+1}{2n}$')
+                        with cright:
+                            st.write('Suy ra')
+                            st.write('$\\qquad \\qquad \\qquad \\qquad \\boxed{\\displaystyle \\lim_{n \\to \\infty} \\left( \\sum_{k=1}^n \\dfrac{k}{n^2} \\right) = \\dfrac{1}{2} }$')
 
     elif level == "Trung bình":
         with st.expander('**:green[Câu 1]**'):
-            c1, c2 = st.columns(2)
+            c1, c2 = st.columns([1, 4])
             with c1:
                 st.write('Tính $\\displaystyle \\lim_{n \\to \\infty} \\left( \\dfrac{n-3}{n+3} \\right)^n$')
                 trig_key = f"see_answer_{level}_{topic}_1"
                 see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    with c2:
+                        cleft, cright = st.columns([2, 3.5], gap='medium')
+                        with cleft:
+                            st.write("**:green[SOLUTION]**")
+                            st.write('Nhắc lại rằng')
+                            st.write('$\\qquad \\qquad \\qquad \\displaystyle \\lim_{x \\to \\infty} \\left( 1 + \\dfrac{a}{x} \\right)^x \\, = \\, e^{a}$')
+                        with cright:
+                            st.write('Như vậy,')
+                            st.write('$\\qquad \\qquad \\qquad \\qquad \\displaystyle \\lim_{n \\to \\infty} \\left( \\dfrac{n-3}{n+3} \\right)^n \\, = \\, \\lim_{n \\to \\infty} \\left( 1 - \\dfrac{6}{n+3} \\right)^n \\, = \\, e^{-6}$')
 
         with st.expander('**:green[Câu 2]**'):
             c1, c2 = st.columns(2)
@@ -1858,18 +1901,41 @@ elif topic == 'Hình học':
                 # see_answer = st.button("Xem lời giải", key=hash(trig_key))
 
         with st.expander('**:green[Câu 2]**'):
-            c1, c2 = st.columns([1, 3], gap='medium')
+            c1, c2 = st.columns([1.21, 2.44], gap='medium')
             with c1:
-                st.write('Let $\\Omega$ be a square-base prymarid. Its height is 20m and rge side of base is 24m. Consider the centroids of the 4 triangular faces and the center of the base, which create another prymarid $\\Lambda$ (up-side down) What is the volumn of B?')
+                st.write('''
+                            Let $\\Omega$ be a square-base prymarid. Its height is $20$m and rge side of base is $24$m. 
+                            Consider the centroids of the 4 triangular faces and the center of the base, which create another 
+                            prymarid $\\Lambda$ (up-side down) 
+                            
+                            What is the volumn of $B$?
+                        ''')
                 trig_key = f"see_answer_{level}_{topic}_2"
                 see_answer = st.button("Xem lời giải", key=hash(trig_key))
 
                 if see_answer:
-                    with c2:
-                        cleft, cright = st.columns([5, 2])
-                        with cleft:
-                            st.write("**:green[SOLUTION]**")
+                    st.write("**:green[SOLUTION]**")
+                    st.write(r"""
+                            Let
+                            - $S\left( 0, 0, h \right)$ is the `apex` of $\Omega$
+                            - $A, B, C, D = \left( \pm \frac{a}{2}, \pm \frac{a}{2}, 0 \right)$ are 4 vertices of the square-base.
 
+                            where: 
+                            - $h = 20$ is the height of $\Omega$
+                            - $a = 24$ is the length of `square-base`
+                            """)
+                    with c2:
+                        cleft, cright = st.columns([5, 4], gap='medium')
+                        with cleft:
+                            st.write('')
+                            st.write('')
+                            st.write('')
+                            st.write("Then the corresponding `centroids` $A', B', C', D'$ of 4 faces are")
+                            st.latex(r" \left( \pm \frac{a}{3}, 0, \frac{h}{3} \right) \quad \text{ and } \quad \left( 0, \pm \frac{a}{3}, \frac{h}{3} \right) ")
+                            st.write(r"Denote $S'$ be the center of $ABCD$ then $S'(0,0,0)$; and the height of $\Lambda$ is $h' = \dfrac{h}{3}$, which leads to")
+                            st.latex(r" A'B' = B'C' = C'D' = D'A' = \frac{2a}{3} ")
+                            st.write("and")
+                            st.latex(r"V_{\Lambda} = \frac{1}{3} S_{A'B'C'D'} \cdot h' = \frac{1}{3} \cdot \frac{1}{3} \cdot \left( \frac{2a}{3} \right)^2 \cdot \frac{h}{3} = \frac{2ah^2}{81}")
                         with cright:
                             img_path = Path(__file__).parent / "assets" / "hhoc/easy" / f"hh_02.png"
                             if img_path.exists():
@@ -2160,34 +2226,64 @@ elif topic == "Brainteaster":
                     - C. For every integer n, and every integer m, the property P(n,m) is false.
                     - D. For every integer n, there exists an integer m such that P(n,m) is false.
                     """)
+            st.write('--------')
+            cleft, cmid, cright = st.columns([2, 2.5, 4], gap='medium')
+            with cleft:
+                trig_key = f"see_answer_{level}_{topic}_3"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    st.write('**:green[SOLUTION]**')
+                    st.write('Claim cần phủ định có dạng:')
+                    st.write('$\\qquad \\qquad \\boxed{\\exists n \\; \\forall m \\; P(n,m)}$')
+                    with cmid:
+                        st.write('')
+                        st.write('')
+                        st.write('')
+                        st.write('''
+                                    Nhắc lại các quy tắc phủ định lượng từ:
+                                    - $\\neg(\\exists x \\; Q(x)) \\equiv \\forall x \\; \\neg Q(x)$
+                                    - $\\neg(\\forall x \\; Q(x)) \\equiv \\exists x \\; \\neg Q(x)$
+                                ''')
+                    with cright:
+                        st.write('Do đó phủ định của mệnh đề đã cho tức là:')
+                        st.latex(''' 
+                                    \\begin{align*}
+                                        \\neg \\bigl( \\exists n \\; \\forall m \\; P(n,m) \\bigr)
+                                        &\\equiv \\forall n \\; \\neg \\bigl( \\forall m \\; P(n,m) \\bigr) \\
+                                        &\\equiv \\forall n \\; \\exists m \\; \\neg P(n,m)
+                                    \\end{align*}
+                                ''')
+                        st.success('Như vậy đáp án đúng sẽ là $D$')
 
         with st.expander('**:green[Câu 4]**'):
             c1, c2 = st.columns([1.21, 2.44], gap='large')
             with c1:
-                st.write('''
-                            - The population of a desolate, remote planet is kept alive by a life support system. 
-                            - The population quadruples every 54 years, but the life support system's capacity can only be doubled every 54 years. 
+                st.markdown('''
+                                - The population of a desolate, remote planet is kept alive by a life support system.  
+                                - The population **:blue[quadruples]** every $54$ years.  
+                                - The life support system's capacity can only be **:orange[doubled]** every $54$ years.  
 
-                            If the initial population is 2 people, and the initial life support system has capacity for 16384 people, in how many years will the population outgrow the life support system? 
-                        ''')
+                                $\\qquad \\diamond$ Initial population: **2** people  
+                                $\\qquad \\diamond$ Initial capacity: **16384** people  
+
+                                **Question:** In how many years will the population outgrow the life support system?
+                            ''')
                 trig_key = f"see_answer_{level}_{topic}_4"
                 see_answer = st.button("Xem lời giải", key=hash(trig_key))
                 
                 if see_answer:
                     with c2:
                         st.write('''
-                                    We denote $P_n$ and $F_n$ be the number of population and food respectively after $n$ years, 
-                                    then we have:
+                                    **:green[SOLUTION]**
 
-                                            P0 = 2
-                                            S0 = 16384
-                                            P_(54 * n) = 4 * P_(54 * (n - 1))    for all n > 1
-                                            F_(54 * n) = 2 * F_(54 * (n - 1))     for all n > 1
-
-                                    We must find the smallest m = 54n such that P_m > F_m then we found 
-
-                                                        n = 14          or                    m = 756 years
+                                    Let $t$ be the number of $54$-year periods. Then
+                                    - Population: $P(t) = 2 \\times 4^t = 2^{2t+1}$
+                                    - Capacity: $\\quad C(t) = 16384 \\times 2^t = 2^{t+14}$
+                                    
+                                    We need the smallest integer $t$ such that $P(t) > C(t)$:
                                 ''')
+                        st.latex('2^{2t+1} \\; > \\; 2^{t+14} \\qquad \\Rightarrow \\quad t > 13 \\qquad \\qquad (t \\in \\mathbb{Z})')
+                        st.success('Therefore the smallest integer is $t = 14$ and the number of years is: $\\boxed{54 \\times 14 = 756}$')
 
         with st.expander('**:green[Câu 5]**'):
             st.write("If $|a - M| \\leq c$, and $|b - M| \\leq d$, which of the following statements is sufficient to imply that $|a - b| < e$?")
@@ -2196,9 +2292,27 @@ elif topic == "Brainteaster":
             with c2: st.write("B. |c - d| <= e") 
             with c3: st.write("C. c + d < e")
             with c4: st.write("D. Either d < c + e or c < d + e")
+            trig_key = f"see_answer_{level}_{topic}_5"
+            cleft, cright = st.columns([5, 6], gap='medium')
+            with cleft:
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    st.write('**:green[SOLUTION]**')
+                    st.write("- :green[The final answer is $C. \\; \\boxed{c + d \\, < \\, e}$], now we will go step by step.")
+                    st.write("- Firstly, we have")
+                    st.latex("|a - b| \\leq |a - M| + |b - M| \\leq c + d ")
+                    st.write("- Next, to guarantee that $|a - b| < e$ then $c + d < e$. Hence $C$ is the correct answer.") 
+                    with cright:
+                        st.write(' ')
+                        st.write(' ')
+                        st.write("- Consider some counterexamples: Let $\\color{Red} \\boxed{c = 10, \\, d = 9, \\, e = 2}$ satisfied all these assumptions; we have:") 
+                        st.latex("c + d = 19 \\qquad , \\qquad c - d = 1 \\leq e")
+                        st.write("also")
+                        st.latex("c < d + e \\qquad , \\qquad d < c + e")
+                        st.write("but $c + d > e$")
 
         with st.expander('**:green[Câu 6]**'):
-            st.write("Seven people are in an argument, but potentially some or all of them are `liars`. They give the following statements:")
+            st.write("Seven people are in an argument, but potentially some or all of them are :orange[liars]. They give the following statements:")
             c1,c2,c3 = st.columns([2,3,2])
             with c1: 
                 st.write("- **Bob**: *'No one lies'*. <br><li> **Jennifer**: *'No one tells the truth.'* <br><li> **Conrad**: *'Jennifer is not a liar'*.", unsafe_allow_html=True)
@@ -2206,6 +2320,47 @@ elif topic == "Brainteaster":
                 st.write("- **Tom**: *'Conrad and Sherry always lie at the same time.'* <br><li> **Sherry**: *'Danny never lies.'*", unsafe_allow_html=True)
             with c3: 
                 st.write("- **Danny**: *'Sherry is a liar.'* <br><li> **Adam**: *'Danny sometimes lies.'*", unsafe_allow_html=True)
+
+            trig_key = f"see_answer_{level}_{topic}_6"
+            cleft, cmid, cright = st.columns([3, 3.25, 4], gap='medium')
+            with cleft:
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    st.write('**:green[SOLUTION]**')
+                    st.write("""
+                                - Clearly, **:violet[Jenifer's statement]** was **:red[wrong]** at first. If she tell a fact then 
+                                this **:orange[contracdict]** to the fact she is :green[not lying]. Hence, **Jenifer** must be :red[lying]!
+                                - Since **Jennifer** :red[lies], then **:violet[Bob]**'s claim is **:red[False]**; hence he 
+                                will be also a :red[liar].
+                                - Then, **:violet[Conrad]** is a :red[liar] because he stated that :orange[Jenifer is not a liar].
+
+                                *Now, we can make sure that **:violet[Jenifer, Conrad]** and **:violet[Bob]** are these first $3$ :red[liars]*.
+                            """)
+                    with cmid:
+                        st.write('')
+                        st.write('')
+                        st.write("""
+                                    Next, consider **Sherry** and **Danny** (these two contradict each other). Either **Sherry** tells the truth and **Danny lies** or vice versa.
+                                    - **Case A:** If **Sherry** is :green[truthful] → *Danny :blue[never lies]*. 
+                                    But, **Danny** said: :orange[Sherry is a liar] which would be **:red[False]** → *:red[Danny is lying]*. 
+                                    **:orange[Contradiction]**! Danny can't :blue[never lie] but :red[lie] now. Hence **:red[this case (case A) is impossible]**.
+                                    - **Case B:** If **Sherry** is :red[lying] then her statement is :red[False] and *:blue[Danny sometimes lies]*. 
+                                    So **Sherry** is :red[lying] and **:blue[Danny]** is telling the :blue[truth].
+
+                                    *Now, we have one more :red[liar] here, **:violet[Sherry]**.*
+                                """)
+                    with cright:
+                        st.write('')
+                        st.write('')
+                        st.write("""
+                                    Finally, double check on **Tom** and **Adam**
+                                    - If Danny never lies (contradicted by Sherry's false claim), then Adam is lying. 
+                                    But now Sherry is lying about Danny :blue[never lies], which means Danny sometimes could lie or not. 
+                                    But if Danny never lies, then Sherry's statement is true. This is a **contradiction**.
+                                    - So Adam's statement :blue[Danny sometimes lies] aligns with Sherry's claim being false (Danny doesn't always tell the truth). Danny sometimes lies → meaning it is possible Danny lies in some cases, but here he is truthful.
+                                    - Since both **Conrad** and **Sherry** are telling lies, so **Tom** tells the truth.
+                                """)
+                        st.success("Therefore, there are 4 liars (except for Tom, Danny and Adam)")
 
         with st.expander('**:green[Câu 7]**'):
             c1, c2 = st.columns([1, 2.44], gap='medium')
@@ -2215,7 +2370,25 @@ elif topic == "Brainteaster":
                             
                             Nếu ta sơn mặt ngoài của khối rubic, thì có bao nhiêu khối nhỏ $1 \\times 1 \\times 1$ sẽ có ít nhất một mặt được sơn?
                         ''')
-                
+                trig_key = f"see_answer_{level}_{topic}_7"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    st.write('**:green[SOLUTION]**')
+                    st.write('$\\quad$ Thay vì cố gắng đếm có bao nhiêu khối $1 \\times 1 \\times 1$ được sơn, ta sẽ đếm **:blue[những khối không được sơn]**.')                
+                    with c2:
+                        cleft, cright, _ = st.columns([3, 4, 0.2], gap='medium')
+                        with cleft:
+                            img_path = Path(__file__).parent / "assets" / "br_logical/easy" / f"pic_07.png"
+                            if img_path.exists():
+                                st.image(img_path)                            
+                        with cright:
+                            st.write('- Một cách tổng quát, với khối lập phương cạnh $n$ với $n > 3$ thì luôn có phần lõi là khối')
+                            st.write('$\\qquad \\qquad \\qquad \\quad \\quad (n-2) \\times (n-2) \\times (n-2)$')
+                            st.write('$\\quad$ sẽ không được sơn bất cứ mặt nào')
+                            st.write('- Ở đây với $n=4$ thì ta sẽ có $(n-2)^3 = 8$ khối con (với kích thước $1 \\times 1 \\times 1$) không được sơn')
+                            st.write('- Suy ra, số khối được sơn ít nhất một mặt sẽ là')
+                            st.write('$\\qquad \\qquad \\qquad \\qquad \\qquad \\boxed{4^3 - 8 = 56 \\text{ (khối) } }$')
+
         with st.expander('**:green[Câu 8]**'):
             c1, c2 = st.columns([0.9, 2.44], gap='medium')
             with c1:
@@ -2228,6 +2401,10 @@ elif topic == "Brainteaster":
                             
                             So will the sheep be eaten?
                     ''')
+                trig_key = f"see_answer_{level}_{topic}_8"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    st.write('**:green[SOLUTION]**')
 
         with st.expander('**:green[Câu 9]**'):
             c1, c2 = st.columns([1, 2.44], gap='medium')
@@ -2452,16 +2629,18 @@ elif topic == 'Dãy & chuỗi số':
                 trig_key = f"see_answer_{level}_{topic}_1"
                 see_answer = st.button("Xem lời giải", key=hash(trig_key))
                 if see_answer:
-                    st.write('Đặt $a_n = n^{-1}$, mà chuỗi này có chứa đại lượng $\\sin \\left( \\tfrac{(2n+1) \\pi}{2} \\right)$ nên đây là chuỗi đan dấu.')
+                    st.write('Đặt $a_n = n^{-1}$, mà chuỗi này có chứa đại lượng $\\sin \\left( \\tfrac{(2n+1) \\pi}{2} \\right)$ nên đây là **:orange[chuỗi đan dấu]**.')
                     with c2:
                         cleft, cright = st.columns([3, 3.6], gap='medium')
                         with cleft:
+                            st.write('')
                             st.write('Dễ dàng nhận thấy rằng')
                             st.write('$\\qquad \\qquad \\sin \\dfrac{(2n+1) \\pi}{2} = (-1)^n$')
                             st.write('Do đó, ta có thể viết lại chuỗi như sau:')
                             st.write('$\\qquad \\qquad \\displaystyle \\color{red} \\sum_{n=1}^{\\infty} n^{-1} \\sin \\dfrac{(2n+1) \\pi}{2} = \\sum_{n=1}^{\\infty} \\dfrac{(-1)^n}{n}$')
                         with cright:
-                            st.write('Mặt khác, theo tiêu chuẩn Lebnizt, ta có')
+                            st.write('')
+                            st.write('Mặt khác, theo **:blue[tiêu chuẩn Lebnizt]**, ta có')
                             st.write('- $a_n$ là dãy giảm dần, vì $a_n > a_{n+1} \\qquad \\forall n \\in \\mathbb{N}$')
                             st.write('- $a_n \\to 0$ khi $n \\to \\infty$')
                             st.write('Do đó, chuỗi $\\displaystyle \\sum_{n=1}^{\\infty} \\dfrac{(-1)^n}{n}$ hội tụ.')
@@ -2639,7 +2818,7 @@ elif topic == 'Vi Tích phân':
                 st.write('$\\qquad \\quad \\displaystyle \\int_1^3 \\dfrac{dx}{e^x - 1} dx$')
 
         with st.expander('**:green[Câu 6]**'):
-            c1, c2 = st.columns([1, 3], gap='medium')
+            c1, c2 = st.columns([1, 2.5], gap='medium')
             with c1:
                 st.write('Tính')
                 st.write('$\\qquad \\qquad \\quad \\displaystyle \\iint_{D} \\left( x + 2y \\right) dx dy$')
@@ -2647,7 +2826,7 @@ elif topic == 'Vi Tích phân':
                 st.write('$\\quad D = \\lbrace (x,y) \\in \\mathbb{R}^2 : x > 0, \\; y > 0 \\; x + y < 3 \\rbrace$')
 
         with st.expander('**:green[Câu 7]**'):
-            c1, c2 = st.columns([1, 3], gap='medium')
+            c1, c2 = st.columns([1, 2.5], gap='medium')
             with c1:
                 st.write('Khảo sát tính khả vi Fréchet tại $x_0 = (0, 0)$ của hàm số')
                 st.write('$\\qquad \\displaystyle f(x_1, x_2) = \\begin{cases} \\dfrac{x_1 x_2}{x_1^2 + x_2^2} & (x_1, x_2) \\neq (0, 0) \\\\ 0 & (x_1, x_2) = (0, 0) \\end{cases}$')
@@ -2661,13 +2840,13 @@ elif topic == 'Vi Tích phân':
                 st.write('$\\qquad D = \\lbrace (x,y) \\in \\mathbb{R}^2 : x^2 + y^2 < 1 \\rbrace$')
 
         with st.expander('**:green[Câu 9]**'):
-            c1, c2 = st.columns([1, 3], gap='medium')
+            c1, c2 = st.columns([1, 2.44], gap='medium')
             with c1:
                 st.write('Khảo sát tính khả vi Fréchet tại $x_0 = (0, 0)$ của hàm số')
                 st.write('$\\qquad \\displaystyle f(x_1, x_2) = \\begin{cases} \\dfrac{x_1 x_2}{\\sqrt{x_1^2 + x_2^2}} & (x_1, x_2) \\neq (0, 0) \\\\ 0 & (x_1, x_2) = (0, 0) \\end{cases}$')
 
         with st.expander('**:green[Câu 10]**'):
-            c1, c2 = st.columns([1, 3], gap='medium')
+            c1, c2 = st.columns([1, 2.44], gap='medium')
             with c1:
                 st.write('Khảo sát tính khả vi Fréchet tại $x_0 = (1, 1)$ của hàm số')
                 st.write('$\\qquad \\displaystyle f(x_1, x_2) = \\begin{cases} \\dfrac{x_1 x_2}{x_1^2 + x_2^2} & (x_1, x_2) \\neq (0, 0) \\\\ 0 & (x_1, x_2) = (0, 0) \\end{cases}$')
@@ -2908,10 +3087,22 @@ elif topic == 'Set theory & Modulo':
 elif topic == 'Giải tích phức':
     if level == 'Dễ':
         with st.expander('**:green[Câu 1]**'):
-            c1, c2 = st.columns([1, 3])
+            c1, c2 = st.columns([1, 4.11], gap='medium')
             with c1:
                 st.write('Tìm $z \\in \\mathbb{C}$ thỏa')
                 st.write('$\\qquad \\qquad \\left \\vert z - i \\right \\vert \\; = \\; \\left| z (1 + i) \\right|$')
+                trig_key = f"see_answer_{level}_{topic}_1"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    st.write('**:green[SOLUTION]**')
+                    st.write('Đặt')
+                    st.write('$\\qquad \\qquad \\boxed{z = x + iy}$')
+                    with c2:
+                        st.write('được biểu diễn bởi điểm $M(x, y)$ trong mặt phẳng $Oxy$, khi đó')
+                        st.write('$\\qquad \\qquad \\qquad \\qquad \\quad \\begin{array}{clllll} |z-i| &=& |x + (y-1) i| &=& x^2 + (y-1)^2 \\\\ \\\\ |z(i+1)| &=& |(x-y) + (x+y)i| &=& (x-y)^2 + (x+y)^2 \\end{array}$')
+                        st.write('Như vậy, $M$ là tập hợp những điểm thỏa mãn')
+                        st.write('$\\qquad \\qquad \\qquad \\begin{array}{rclllll} & x^2 \\, + \\, (y-1)^2 &=& (x-y)^2 \\, + \\, (x + y)^2 & \\; \\Leftrightarrow  \\; & \\color{Blue} \\boxed{ x^2 + y^2 + 2y - 1 \\, = \\, 0} \\end{array}$')
+                        st.success('Do đó, $z$ là tập hợp những điểm $M$ thuộc đường tròn tâm $I(0, -1)$, bán kính $\\sqrt{2}$.')
 
         with st.expander('**:green[Câu 2]**'):
             c1, c2 = st.columns([1, 3])
