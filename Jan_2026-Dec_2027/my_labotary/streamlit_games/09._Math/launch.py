@@ -85,20 +85,33 @@ if topic == "zMixed multipletopics":
         with st.expander("**:green[Câu 1]**"):
             c1, c2 = st.columns([1.2, 3], gap='medium')
             with c1:
-                st.write('Từ bốn số $6,7,8,9$; hãy tìm cặp số có $2$ chữ số khác nhau sao cho tích đó là lớn nhất')
-            with c2:
-                st.write('**:green[SOLUTION]**')
-
-        with st.expander("**:green[Câu 2]**"):
-            c1, c2 = st.columns([1.2, 3], gap='medium')
-            with c1:
                 st.write('''
                         An old book has all pages numbered, starting from 1. One page was completely torn off, so the sum off all page number becomes 757. 
 
                         How many pages are there in this book?
                         ''')
-            with c2:
-                st.write('**:green[SOLUTION]**')
+                trig_key = f"see_answer_{level}_{topic}_1"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    st.write('**:green[SOLUTION]**')
+                    st.write(r"- Let $N$ is the number of pages in this book, then total number of pages is $\dfrac{N \cdot (N+1)}{2}$")
+                    with c2:
+                        st.write(r"- Suppose the page that was missed is $K, K-1$ then $K \in [2, N]$ and")
+                        st.latex(r" \dfrac{N \cdot (N+1)}{2} - (K + K - 1) \, = \, 757 ")
+                        st.write(r"Hence, we need to find the minimum integer $N$ such that")
+                        st.latex(r" \dfrac{N \cdot (N+1)}{2} \, > \, 757 \; \Rightarrow \; N_{\min} = 39 ")
+                        st.success("Since the book has all pages numbered, starting from 1; hence the number of pages must be even, hence there are total **40 pages**")
+
+        with st.expander("**:green[Câu 2]**"):
+            st.write('Từ bốn số $6,7,8,9$; hãy tìm cặp số có $2$ chữ số khác nhau sao cho tích đó là lớn nhất')
+            c1, c2 = st.columns([1.2, 3], gap='medium')
+            with c1:                
+                trig_key = f"see_answer_{level}_{topic}_2"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    with c2:
+                       st.write('**:green[SOLUTION]**')
+
 
         with st.expander('**:green[Câu 3]**'):
             c1, c2 = st.columns([1.2, 3], gap='medium')
@@ -226,11 +239,34 @@ if topic == "zMixed multipletopics":
 elif topic == 'Option Pricing':
     if level == 'Dễ':
         with st.expander("**:green[Câu 1]**"):
-            c1, c2 = st.columns([1, 2.25], gap='medium')
+            c1, c2 = st.columns([1, 4], gap='medium')
             with c1:
                 st.write(" Given two assets that have expected excess returns of 7 and 4, and given their `expected covariance matrix`:")
                 st.latex("\\left[ \\begin{array}{cc} 2 & 1 \\\\ 1 & 1 \\end{array} \\right] ")
                 st.write("What is the maximum `expected Sharpe ratio` that you can achieve by combining the two assets into a `portfolio`?")
+                st.write('')
+                _, c, _ = st.columns([1,2,1])
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_1"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+
+                if see_answer:
+                    with c2:
+                        st.write('**:green[SOLUTION]**')
+                        cleft, cright = st.columns([2, 3])
+                        with cleft:
+                            st.write("- Let ")
+                            st.latex(r" R(\omega) = \omega X + (1 - \omega) Y \qquad \forall \omega \in (0, 1) ")
+                            st.write("where")
+                            st.latex(r" \left\lbrace \begin{array}{c} \mathbb{E} \, X = 7 & , & \mathbb{E} \, Y = 4 \\ \text{Var } X = 2 & , & \text{Var } Y = 1 & , & \text{Cov }(X, Y) \, = \, 1  \end{array} \right. ")
+                            st.write("- GOAL: `minimize`")
+                            st.latex(r" w^{*} = \underset{w \in (0, 1)}{\text{argmin}} \dfrac{\mathbb{E} [ R(\omega) ]}{ \sqrt{\text{Var} [R (\omega)] } } ")
+                        with cright:
+                            st.write("- We have")
+                            st.latex(r" \begin{array}{rcl}  \mathbb{E}(\omega) &=& 4 + 3 \omega \\ \\  \text{Var } R(\omega) &=& \omega^2 \text{Var } X + 2 \omega (1 - \omega) \text{Cov }(X, Y) + (1-\omega)^2 \text{Var } Y \\ &=& 2 \cdot \omega^2 \quad + \quad 2 \, \omega \, (1 - \omega) \quad + \quad (1-\omega)^2 \cdot 2 \\ &=& \omega^2 + 1 \end{array} ")
+                            st.write("- Beside that, this is easy to see that ")
+                            st.latex(r" f(\omega) := \dfrac{\mathbb{E} [ R(\omega) ]}{ \sqrt{\text{Var} [R (\omega)] } } = \frac{4 + 3 \omega}{\omega^2 + 1} ")
+                            st.success(r"attains the maximize equals to $5$ at $\omega = 3/4$")                        
 
         with st.expander("**:green[Câu 2]**"):
             c1, c2 = st.columns([1, 2.25], gap='medium')
@@ -1477,7 +1513,7 @@ elif topic == "Giới hạn":
 elif topic == "XSTK":
     if level == "Dễ":
         with st.expander('**:green[Câu 1]**'):
-            c1, c2 = st.columns([1, 3], gap='medium')
+            c1, c2 = st.columns([1, 3.5], gap='medium')
             with c1:
                 st.write('''
                             The three distinct entries of a **:blue[2 x 2 symmetric matrix]** are drawn from the **:blue[uniform distribution]** $[-60, 60]$. 
@@ -1486,17 +1522,48 @@ elif topic == "XSTK":
                         ''')
                 trig_key = f"see_answer_{level}_{topic}_1"
                 see_answer = st.button("Xem lời giải", key=hash(trig_key))
-            
+
+                if see_answer:
+                    with c2:
+                        cleft, cright = st.columns([3, 5], gap='medium')
+                        with cleft:
+                            st.write("**:green[SOLUTION]**")
+                            st.write(" Without lossing of generality, let")
+                            st.write("$\\qquad \\qquad \\qquad \\qquad \\left[ \\begin{array}{ccl} X_{1} & X_2 \\\\ X_2 & X_3 \\end{array} \\right]$")
+                            st.write("where $X_1, X_2, X_3 \\sim U = \\mathcal{U}([-60, 60])$, and hence")
+                            st.write("$\\qquad \\qquad \\qquad \\det A = X_1 X_3 - X_2^2$")
+                        with cright:
+                            st.write("By independent assumptions and using the properties of uniformly distribution, we obtain:")
+                            st.write("$\\qquad \\qquad \\qquad \\quad \\mathbb{E} ( \\det A ) = \\mathbb{E} X_1 \\cdot \\mathbb{E} X_3 - \\mathbb{E} X_2^2 = (\\mathbb{E} U)^2 - ( \\mathbb{E} \\, U^2 ) = 0 - 1200$")
+                            st.write("since")
+                            st.write("$\\qquad \\qquad \\qquad \\mathbb{E} \\, [U] \\, = \\, \\dfrac{a + b}{2}, \\quad$ and $\\quad \\mathbb{E} \\, [U^2] = \\dfrac{a^2 + ab + b^2}{3} \\qquad \\forall U \\sim \\mathcal{U} ([a, b])$")
+                            st.success(r"Hence, the `Expected determinant` of $A$ is $-1200$")
+
         with st.expander('**:green[Câu 2]**'):
-            c1, c2 = st.columns([1, 3], gap='medium')
+            c1, c2 = st.columns([1, 3.33], gap='medium')
             with c1:
                 st.write('''
                             Two points are chosen, uniformly and independently distributed, on a line of length $60$. 
                             
-                            What is average (expected) distance between them?
+                            What is **:blue[average (expected) distance]** between them?
                         ''')
                 trig_key = f"see_answer_{level}_{topic}_2"
                 see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    with c2:
+                        st.write('**:green[SOLUTION]**')
+                        cleft, cright = st.columns([3.5, 5], gap='medium')
+                        with cleft:
+                            st.write(r"Let $X$, $Y$ are `rvs` which stand for 2 `random points` on the line length 60, then")
+                            st.write("$\\qquad \\qquad \\qquad \\quad X, Y \\sim \\mathcal{U}([0, 60])$")
+                            st.write(r" We need to find")
+                            st.write("$\\qquad \\qquad \\quad \\displaystyle \\mathbb{E}[ | X - Y | ] = \\iint_{\\Omega} |x - y| \\cdot f_{X, Y} dx dy$")
+                            st.write("where")
+                            st.write("$\\qquad \\qquad \\begin{array}{ccl} \\Omega &=& \\left \\lbrace (x, y) : 0 \\leq x, \\, y \\leq 60 \\right \\rbrace \\\\ \\\\ f_{X, Y} &=& f_X \\cdot f_Y \\, = \\, \\dfrac{1}{3600} \\cdot \\mathcal{I}_{\\Omega}(x, y) \\end{array}$")
+                        with cright:
+                            st.write("Therefore")
+                            st.write(r"$\qquad \begin{array}{ccl}  \mathbb{E}[ | X - Y | ] &=& \dfrac{1}{3600} \displaystyle \int_0^{60} \int_0^{60} |x - y| \, dx \, dy \\ \\  &=& \dfrac{1}{3600} \displaystyle \int_0^{60} \left[ \int_0^y (y-x) \, dx \; + \; \int_y^{60} (x-y) \, dx \right] dy \\ \\ &=& \dfrac{1}{3600} \displaystyle \int_0^{60} \, \left( y^2 \, - \, 60y \, + \, 1800 \right) dy \quad = \quad 20 \end{array}$")
+                            st.success("Hence, the average (expected) distance between them is 20.")
 
         with st.expander('**:green[Câu 3]**'):
             c1, c2 = st.columns([1, 2], gap='medium')
@@ -1894,19 +1961,65 @@ elif topic == "XSTK":
 elif topic == 'Hình học':
     if level == "Dễ":
         with st.expander('**:green[Câu 1]**'):
-            c1, c2 = st.columns([1, 3])
+            c1, c2 = st.columns([1, 3.5], gap='medium')
             with c1:
-                st.write('Cho thửa đất hình thang $ABCD$ với đáy $AB = 12$ m và $CD = 20$ m. Trên các cạnh $AD$ và $BC$, lần lượt lấy các điểm $M, N$ sao cho $MN$ song song với các đáy, đồng thời nó cũng chia $ABCD$ thành 2 phần có diện tích bằng nhau. Tính độ dài đoạn $MN$.')
+                st.write('''
+                            Cho thửa đất hình thang $ABCD$ với đáy $AB = 12$ m và $CD = 20$ m. 
+                            
+                            Trên các cạnh $AD$ và $BC$, lần lượt lấy các điểm $M, N$ sao cho $MN$ song song với các đáy, 
+                            đồng thời nó cũng chia $ABCD$ thành $2$ phần có diện tích bằng nhau. 
+                            
+                            Tính độ dài đoạn $MN$.
+                        ''')
                 trig_key = f"see_answer_{level}_{topic}_1"
-                # see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    st.write('**:green[SOLUTION]**')
+                    st.write('''
+                                Gọi:
+                                - $h_1$ và $h$ là lần lượt là chiều cao của các hình thang $ABNM$ và $ABCD$ 
+                                - $x = \\dfrac{h_1}{h} \\in (0, 1)$
+                                
+                                như hình vẽ bên cạnh
+                            ''')
+                    with c2:
+                        cleft, cright = st.columns([1.1, 2.44], gap='small')
+                        with cleft:
+                            st.write('')
+                            st.write('')
+                            img_path = Path(__file__).parent / "assets" / "hhoc/easy" / f"hh_01.png"
+                            if img_path.exists():
+                                st.image(img_path)
 
+                        with cright:
+                            st.write('''
+                                        Dễ thấy rằng:
+                                        
+                                        $\\qquad \\qquad \\qquad \\quad \\begin{cases} x = \\dfrac{AM}{AD} = \\dfrac{BN}{BC} \\\\ \\\\ MN = CD \\cdot x + AB \\cdot (1-x) = 8x + 12 \\end{cases}$
+                                        
+                                        Ta có 
+                                        
+                                        $\\qquad \\qquad \\quad \\begin{cases} S_{ABNM} = \\dfrac{1}{2}(AB + MN) \\cdot h_1 = \\dfrac{1}{2}(12 + 8x + 12) \\cdot h_1 = (12 + 4x) \\cdot h_1 \\\\ \\\\ S_{ABCD} = \\dfrac{1}{2}(AB + CD) \\cdot h = \\dfrac{1}{2}(12 + 20) \\cdot h = 16h \\end{cases}$
+
+                                        Mặt khác,
+                                        
+                                        $\\qquad \\qquad \\qquad \\qquad \\qquad \\quad \\dfrac{S_{ABNM}}{S_{ABCD}} = \\dfrac{1}{2} \\quad \\Rightarrow \\quad \\dfrac{3 + x}{4} \\cdot \\dfrac{h_1}{h} = \\dfrac{1}{2}$
+                                        
+                                        Mà $x = \\dfrac{h_1}{h}$ nên
+                                        
+                                        $\\qquad \\qquad \\qquad \\qquad \\qquad (x + 3) \\cdot x = 2 \\quad \\Rightarrow \\quad x^2 + 3x - 2 = 0$
+                                        
+                                        Kết hợp với điều kiện $x \\in (0, 1)$, ta được $x = \\dfrac{-3 + \\sqrt{17}}{2} \\; \\Rightarrow \\; \\boxed{MN = 8x + 12 = 4 \\sqrt{17} \\text{ (m)}}$
+                                    ''')
+        
         with st.expander('**:green[Câu 2]**'):
             c1, c2 = st.columns([1.21, 2.44], gap='medium')
             with c1:
                 st.write('''
-                            Let $\\Omega$ be a square-base prymarid. Its height is $20$m and rge side of base is $24$m. 
-                            Consider the centroids of the 4 triangular faces and the center of the base, which create another 
-                            prymarid $\\Lambda$ (up-side down) 
+                            Let $\\Omega$ be a square-base prymarid. 
+                            - Its height is $20$m and rge side of base is $24$m. 
+                            - Consider the centroids of the $4$ triangular faces and the center of the base, 
+                            which create another prymarid $\\Lambda$ (up-side down) 
                             
                             What is the volumn of $B$?
                         ''')
@@ -1916,27 +2029,28 @@ elif topic == 'Hình học':
                 if see_answer:
                     st.write("**:green[SOLUTION]**")
                     st.write(r"""
-                            Let
-                            - $S\left( 0, 0, h \right)$ is the `apex` of $\Omega$
-                            - $A, B, C, D = \left( \pm \frac{a}{2}, \pm \frac{a}{2}, 0 \right)$ are 4 vertices of the square-base.
+                                Let
+                                - $S\left( 0, 0, h \right)$ is the :green[apex] of $\Omega$
+                                - $A, B, C, D = \left( \pm \frac{a}{2}, \pm \frac{a}{2}, 0 \right)$ are 4 vertices of the square-base.
 
-                            where: 
-                            - $h = 20$ is the height of $\Omega$
-                            - $a = 24$ is the length of `square-base`
+                                where: 
+                                - $h = 20$ is the height of $\Omega$
+                                - $a = 24$ is the length of :blue[square-base]
                             """)
                     with c2:
-                        cleft, cright = st.columns([5, 4], gap='medium')
-                        with cleft:
+                        cleft, cright = st.columns([4, 5], gap='medium')
+                        with cright:
                             st.write('')
                             st.write('')
                             st.write('')
                             st.write("Then the corresponding `centroids` $A', B', C', D'$ of 4 faces are")
-                            st.latex(r" \left( \pm \frac{a}{3}, 0, \frac{h}{3} \right) \quad \text{ and } \quad \left( 0, \pm \frac{a}{3}, \frac{h}{3} \right) ")
-                            st.write(r"Denote $S'$ be the center of $ABCD$ then $S'(0,0,0)$; and the height of $\Lambda$ is $h' = \dfrac{h}{3}$, which leads to")
-                            st.latex(r" A'B' = B'C' = C'D' = D'A' = \frac{2a}{3} ")
+                            st.write("$\\qquad \\qquad \\qquad \\displaystyle \\left( \\pm \\tfrac{a}{3}, 0, \\tfrac{h}{3} \\right) \\quad$  and  $\\displaystyle \\quad \\left( 0, \\pm \\tfrac{a}{3}, \\tfrac{h}{3} \\right)$")
+                            st.write("Denote $S'$ be the center of $ABCD$ then $S'(0,0,0)$; and the height of $\\Lambda$ is $h' = \\dfrac{h}{3}$, which leads to")
+                            st.write("$\\qquad \\qquad \\qquad A'B' = B'C' = C'D' = D'A' = \\dfrac{2a}{3}$")
                             st.write("and")
-                            st.latex(r"V_{\Lambda} = \frac{1}{3} S_{A'B'C'D'} \cdot h' = \frac{1}{3} \cdot \frac{1}{3} \cdot \left( \frac{2a}{3} \right)^2 \cdot \frac{h}{3} = \frac{2ah^2}{81}")
-                        with cright:
+                            st.write("$\\qquad \\quad \\quad V_{\\Lambda} = \\frac{1}{3} S_{A'B'C'D'} \\cdot h' = \\dfrac{1}{3} \\cdot \\dfrac{1}{3} \\cdot \\left( \\dfrac{2a}{3} \\right)^2 \\cdot \\dfrac{h}{3} = \\dfrac{2ah^2}{81}$")
+                            st.success("Replacing $a=24$ and $h=20$, we obtain $\\boxed{V_{\\Lambda} = \\dfrac{2560}{9} }$")
+                        with cleft:
                             img_path = Path(__file__).parent / "assets" / "hhoc/easy" / f"hh_02.png"
                             if img_path.exists():
                                 st.image(img_path)
@@ -1948,20 +2062,49 @@ elif topic == 'Hình học':
 
     elif level == 'Trung bình':
         with st.expander('**:green[Câu 1]**'):
-            c1, c2 = st.columns([1, 2.5])
+            c1, c2 = st.columns([1.21, 2.038], gap='large')
             with c1:
                 st.write(''' 
-                    - Let $F$ be a transformation of a `plane` where any point $A$ (except the origin) with **polar coordinate** 
-                    $A(r, \\phi)$ is transformed into a point $B = F(A)$ with polar coordinates $B (1/r, \\phi)$. 
-                    - Let $C$ be the `boundary of a circle` with `radius` 0.5 and its `center` being 0.5 away from the origin. 
-                     
-                    What is the shape of $F(C)$?
-                ''')
+                            - Let $F$ be a transformation of a :blue[plane] where any point $A$ (except the origin) with 
+                            **:red[polar coordinate]** $A(r, \\phi)$ is transformed into a point $B = F(A)$ with 
+                            :red[polar coordinates] $B (1/r, \\phi)$. 
+                            - Let $C$ be the :blue[boundary of a circle] with :orange[radius] $0.5$ and its :orange[center]  
+                            being $0.5$ away from the origin.
+        
+                            What is the shape of $F(C)$?
+                        ''')
+                trig_key = f"see_answer_{level}_{topic}_1"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+
+                if see_answer:
+                    st.write('**:green[SOLUTION]**')
+                    st.write("- Firstly, remind that the polar-coordinate is defined by")
+                    st.write(r"$\qquad \quad A \in \left\{ (r, \phi) : x = x_0 + r \cos \phi \, , \; y = y_0 + r \sin \phi \right\}$")
+                    st.write(r"- By the assumption $B = F(A)$, we have")
+                    st.write(r"$\qquad \qquad \qquad F(r, \phi) \, = \, \left( 1 / r, \phi \right) \quad \forall r > 0$")
+
+                    img_path = Path(__file__).parent / "assets" / "hhoc/medium" / f"hh_01.png"
+                    if img_path.exists():
+                        st.image(img_path)
+
+                    with c2:
+                        st.write('')
+                        st.write('')
+                        st.write(r"Hence, the :blue[boundary of a circle $C$], with center $\left( \tfrac{1}{2}, \tfrac{1}{2} \right)$ and radius $0.5$, defined by:")
+                        st.latex(r"\color{Blue} \left\{ (x,y) : \left( x - \frac{1}{2} \right)^2 + \left( y - \frac{1}{2} \right)^2 = \frac{1}{4} \right\} ")
+                        st.write("then")
+                        st.latex(r" \begin{array}{ccl} F(C) &=& \left\{ F(z) : z \in \left\{ (x, y) : \left( x - \frac{1}{2} \right)^2 + \left( y - \frac{1}{2} \right)^2 = \frac{1}{4} \right\} \right\} \\ \\ &=& \left\{ F(t) : t \in \left\{ \left( r, \phi \right) : x=\frac{1}{2} + r\cos \phi \; , \quad y = \frac{1}{2} + r\sin \phi \right\} \right\} \\ \\ &=& \left\{ (1/r, \phi) : r = \frac{1}{2} \; , \quad \phi \in [0, 2\pi]  \right\} \end{array} ")
+                        st.success(r"Therefore, $\boxed{F(C) = [0, 2\pi]}$ so this is the straight-line.")
 
         with st.expander('**:green[Câu 2]**'):
-            c1, c2 = st.columns([1, 2], gap='medium')
+            c1, c2, _ = st.columns([2.88, 4.11, 0.05], gap='large')
             with c1:
-                st.write("Given a cube A, take the centers of all its faces and connect them to form a polyhedron B. Then, take the centroids (centers) of the faces of B and connect them to form another polyhedron C. What is the **ratio of the volume** of `A` to the volume of `C`?")
+                st.write("""
+                            - Given a cube $A$, take the centers of all its faces and connect them to form a polyhedron $B$. 
+                            - Then, take the centroids (centers) of the faces of B and connect them to form another polyhedron $C$. 
+                            
+                            What is the **ratio of the volume** of $A$ to the volume of $C$?
+                        """)
                 trig_key = f"see_answer_{level}_{topic}_2"
                 see_answer = st.button("Xem lời giải", key=hash(trig_key))
 
@@ -1969,56 +2112,112 @@ elif topic == 'Hình học':
                     img_path = Path(__file__).parent / "assets" / "hhoc/medium" / f"hh_02.png"
                     if img_path.exists():
                         st.image(img_path)
-
                     with c2:
-                        cleft, cright = st.columns([5, 2])
-                        with cleft:
-                            st.write("**:green[SOLUTION]**")
+                        st.write("""
+                                    **:green[SOLUTION]**
 
+                                    Denote $ABCD.A'B'C'D'$ be the largest cube outside. Without lossing of generaltity, suppose all 
+                                    the vertices of the cube is $(\\pm 1, \\pm 1, \\pm 1)$ as beside
+                                """)
+                        st.write("- Then, the next shape (octahedron) will have the vertices be")
+                        st.latex("(\\pm 1, 0, 0), (0, \\pm 1, 0), (0, 0, \\pm 1) ")
+                        st.write("- Finally, the last one is a cube again with these vertices ")
+                        st.latex("\\left( \\pm \\tfrac{1}3, \\pm \\tfrac{1}3,  \\pm \\tfrac{1}3 \\right) ")
+                        st.success("Since the smaller cube has a side-length = 1/3 of the cube outside, hence $\\boxed{\\dfrac{V_a}{V_c} = 27}$")
+                                       
     elif level == 'Khó':
         with st.expander('**:green[Câu 1]**'):
-            c1, c2 = st.columns([2, 5], gap='medium')
+            c1, c2 = st.columns([3, 5], gap='large')
             with c1:
                 st.write('''
-                        There is a unit cube with `internal mirror faces`. A ray is emitted into the cube from one vertex, reflects off four faces (without touching vertices or edges), and stops at the opposite vertex from which it started. 
+                        - There is a unit cube with :orange[internal mirror faces]. 
+                        - A ray is emitted into the cube from one vertex, reflects off four faces (without touching vertices or edges), 
+                        and stops at the opposite vertex from which it started. 
+                        
                         What is the minimum possible distance the ray travels? 
                         
                         [The answer should be decimal format approximated to 4 digits of precision, i.e. format a.bcd as in 1.234. ]
                         ''')
-                trig_key = f"see_answer_{level}_{topic}_1"
-                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                l1, r1 = st.columns([1, 2.44])
+                with l1:
+                    st.write('')
+                    st.write('')
+                    trig_key = f"see_answer_{level}_{topic}_1"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
 
                 if see_answer:
-                    img_path = Path(__file__).parent / "assets" / "hhoc/hard" / f"hh_01.png"
-                    if img_path.exists():
-                        st.image(img_path)
+                    with r1:
+                        img_path = Path(__file__).parent / "assets" / "hhoc/hard" / f"hh_01.png"
+                        if img_path.exists():
+                            st.image(img_path)
 
                     with c2:
-                        cleft, cright = st.columns([5, 2])
-                        with cleft:
-                            st.write("**:green[SOLUTION]**")
+                        st.write("**:green[SOLUTION]**")
+                        st.write("""
+                                    Without loss of generality, suppose the ray started at $B$ and escaped at $D'$ 
+                                    (See the illustration beside), we have:
+                                    - The total distance will be equal to the sum of $5$ segments, and each of these $5$ segments are equal
+                                    - The angle $\\widehat{BCD'}$ is a :blue[right angle]
+                                    - $AB = AC = ... = a = 1$  (unit cube)
+
+                                    On the plane $(CDD'C')$, take $C_1, \\, D'_3 \\in CD'$. 
+
+                                    From $C_1$ (the point labeled $1$ as in the figure), draw the projections onto $CD$ and $CC'$ 
+                                    (denoted $C_{1x}$ and $C_{1y}$ respectively), then:
+                                """)
+                        st.write("$\\qquad \\qquad \\qquad \\qquad \\qquad \\qquad \\qquad \\qquad \\quad \\quad C_{1x} \\, = \\, C_{1y} \\, = \\, \\dfrac{a}{5} \\, = \\, \\dfrac{1}{5}$")
+                        st.write("Now, we have:")
+                        st.write("$\\qquad \\qquad \\qquad \\qquad \\qquad \\qquad \\qquad \\qquad CC_1 \\, = \\, \\sqrt{C_{1x}^2 + C_{1y}^2 } \\, = \\, \\dfrac{\\sqrt{2}}{5}$")
+                        st.write("which implies that")
+                        st.write("$\\qquad \\qquad \\qquad \\qquad \\qquad \\ell_{\\text{ray}} = BC_1 = \\sqrt{ BC^2 + C C_1^2 } = \\sqrt{1 + \\left( \\dfrac{\\sqrt{2}}{5} \\right)^2 } = \\dfrac{\\sqrt{27}}{5}$")
+                        st.success("Hence the total length is $\\boxed{\\sqrt{27} \\, \\approx \\, 5.1962}$")
 
         with st.expander('**:green[Câu 2]**'):
-            c1, c2 = st.columns([2, 5], gap='medium')
+            c1, c2 = st.columns([1.88, 3])
             with c1:
                 st.write("""
-                        Trong $Oxy$ cho hình chữ nhật $ABCD$ với $I(6; 2)$ là giao điểm 2 đường chéo $AC$ và $BD$. 
-                        Gọi $M(1;5) \\in AB$ và $E$ là trung điểm của $CD$ thuộc đường thẳng $(\\Delta): x+y-5=0$. 
-                        Hãy viết phương trình đường thằng $AB$
+                            Trong $Oxy$ cho hình chữ nhật $ABCD$ với $I(6; 2)$ là giao điểm 2 đường chéo $AC$ và $BD$. Gọi: 
+                            - $M(1;5) \\in AB$ và 
+                            - $E$ là trung điểm của $CD$ thuộc đường thẳng $(\\Delta): x+y-5=0$. 
+                            
+                            Hãy viết phương trình đường thẳng $AB$
                     """)
 
                 trig_key = f"see_answer_{level}_{topic}_2"
                 see_answer = st.button("Xem lời giải", key=hash(trig_key))
 
                 if see_answer:
-                    img_path = Path(__file__).parent / "assets" / "hhoc/hard" / f"hh_02.png"
-                    if img_path.exists():
-                        st.image(img_path)
+                    st.write("""
+                                **:green[SOLUTION]**
+                                - Gọi $N$ là điểm đối xứng của $M$ qua $I$ (khi đó $N \\in CD$), suy ra $N(11; -1)$.
+                                - Gọi $F$ là điểm đối xứng với $E$ qua $I$ (như vậy $F \\in AB$).
 
+                                Lấy $E(x; y)$; khi đó $\\overrightarrow{IE} = (x-6; y-2)$ và $\\overrightarrow{NE} = (x-11; y+1)$.
+                            """)
                     with c2:
-                        cleft, cright = st.columns([5, 2])
+                        cleft, cright = st.columns([2, 2.44])
                         with cleft:
-                            st.write("**:green[SOLUTION]**")
+                            img_path = Path(__file__).parent / "assets" / "hhoc/hard" / f"hh_02.png"
+                            if img_path.exists():
+                                st.image(img_path)
+                        with cright:
+                            st.write("""
+                                        Ta thấy rằng $IE \\perp NE$ nên $\\overrightarrow{IE} \\cdot \\overrightarrow{NE} = 0$, tức là 
+                                        
+                                        $\\qquad \\quad \\qquad (x-6)(x-11) + (y-2)(y+1) = 0$ 
+                                        
+                                        hay 
+                                        
+                                        $\\qquad \\qquad \\qquad \\quad x^2 - 17x + y^2 - y + 64= 0$
+                                        
+                                        Ngoài ra, $E \\in (\\Delta): x+y-5=0$ nên $y = 5-x$; thay nó vào phương trình trên, ta được 
+                                        
+                                        $\\qquad \\qquad \\qquad \\quad \\quad \\begin{cases}x_1 = 7 \\\\ y_1 = -2 \\end{cases}$ và $\\begin{cases}x_2 = 6 \\\\ y_2 = -1 \\end{cases}$.
+                                        
+                                        Vậy $E_1(7; -2)$ hoặc $E_2(6; -1)$, suy ra $F_1(5; 6)$ hoặc $F_2(6; 5)$.
+
+                                        Do đó, phương trình đường thẳng $AB$ là $\\boxed{x-4y+19=0}$ hoặc $\\boxed{y=5}$. 
+                                    """)
 
     elif level == 'Cực khó':
         with st.expander('**:green[Câu 1]**'):
@@ -2031,13 +2230,60 @@ elif topic == 'Hình học':
 elif topic == 'Ma trận':
     if level == 'Dễ':
         with st.expander('**:green[Câu 1]**'):
-            c1, c2 = st.columns([1, 2])
+            st.write('''
+                        Let $A$ is a :red[skew-symmetric] matrix, i.e $A = -A^{T}$. 
+                        Prove that $-A^2$ is :blue[symmetric] and :blue[non-negative define] matrix.
+                    ''')
+            c1, c2 = st.columns([1.21, 2], gap='medium')
             with c1:
-                st.write('Let $A$ is a :red[skew-symmetric] matrix, i.e $A = -A^{T}$')
-                st.write('Prove that $-A^2$ is :blue[symmetric] and :blue[non-negative define] matrix')
+                trig_key = f"see_answer_{level}_{topic}_1"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    st.write('**:green[SOLUTION]**')
+                    st.write('''
+                                Đặt $\\boxed{B = -A^2}$, 
+                                - để chứng minh $B$ :blue[đối xứng (symmetric)], tức là
+
+                                $\\qquad \\qquad \\qquad \\qquad \\qquad B = B^T$
+
+                                - để chứng minh $B$ là ma trận :blue[xác định không âm (non-negative define)], tức là
+
+                                $\\qquad \\qquad \\qquad \\qquad x^T B x \\geq 0 \\quad \\forall x \\in \\mathbb{R}^n$
+                            ''')
+                    with c2:
+                        st.write('')
+                        cleft, cright = st.columns([4, 5], gap='medium')
+                        with cleft:
+                            st.write('''
+                                        Vì $A$ là skew-symmetric nên $A = -A^T$ và do đó
+
+                                        $\\qquad \\begin{array}{rcl} (A^2)^T &=& (AA)^T \\\\ &=& A^T A^T \\\\ &=& (-A)(-A) \\\\ &=& A^2 \\end{array}$
+
+                                        suy ra
+
+                                        $\\qquad \\quad \\begin{array}{rcl} B^T &=& (-A^2)^T \\\\ &=& -(A^2)^T \\\\ &=& -A^2 \\\\ &=& B \\end{array}$
+
+                                        Như vậy, $B$ đối xứng. 
+                                    ''')
+                        with cright:
+                            st.write(''' 
+                                        Mặt khác,
+
+                                        $\\qquad \\qquad x^T B x = x^T (-A^2)x = -(x^T A^2 x)$
+
+                                        mà 
+
+                                        $\\qquad \\qquad \\begin{array}{rcl} x^T A^2 x &=& x^T A(Ax) \\\\ &=& (A^T x)^T (Ax) \\\\ &=& (-Ax)^T (Ax) \\\\ &=& -\\Vert Ax \\Vert^2 \\quad \\leq \\quad 0 \\end{array}$ 
+
+                                        dẫn đến
+
+                                        $\\qquad \\qquad \\qquad \\Rightarrow x^T B x = -x^T A^2 x \\geq 0$ 
+
+                                        nên $B$ non-negative define.
+                                    ''')
 
         with st.expander('**:green[Câu 2]**'):
-            c1, c2 = st.columns([1, 2])
+            c1, c2 = st.columns([1, 2], gap='large')
             with c1:
                 st.write('''
                             Let $A$ be an $n \\times n$ matrix, which is :red[skew-symmetric]. 
@@ -2050,6 +2296,28 @@ elif topic == 'Ma trận':
 
                             $\\qquad \\qquad \\qquad \\qquad \\qquad \\lbrace v \\in \\mathbb{R}^n : \\; A v = \\vec{0} \\rbrace$
                         ''')
+                trig_key = f"see_answer_{level}_{topic}_2"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+
+                if see_answer:
+                    with c2:
+                        st.write('''
+                                    **:green[SOLUTION]**
+                                    - Vì $A$ là skew-symmetric, ta có $A^T = -A$.  
+                                    - Lấy định thức hai vế:
+
+                                    $$
+                                    \\det(A) = \\det(A^T) = \\det(-A) = (-1)^n \\det(A).
+                                    $$
+
+                                    Do $n$ lẻ nên $(-1)^n = -1$, suy ra
+
+                                    $$
+                                    \\det(A) = -\\det(A) \\quad \\Rightarrow \\quad 2\\det(A) = 0 \\quad \\Rightarrow \\quad \\det(A) = 0.
+                                    $$
+
+                                    Vậy $A$ suy biến, tức $\\operatorname{Ker}(A) \\neq \\{\\vec{0}\\}$.
+                                ''')
 
         with st.expander('**:green[Câu 3]**'):
             c1, c2 = st.columns([1, 2])
@@ -2390,21 +2658,60 @@ elif topic == "Brainteaster":
                             st.write('$\\qquad \\qquad \\qquad \\qquad \\qquad \\boxed{4^3 - 8 = 56 \\text{ (khối) } }$')
 
         with st.expander('**:green[Câu 8]**'):
-            c1, c2 = st.columns([0.9, 2.44], gap='medium')
+            c1, c2 = st.columns([0.8, 2.88], gap='medium')
             with c1:
                 st.write('''
-                            One hundred tigers and one sheep are put on a magic island that only has grass. Tigers
-                            can eat grass, but they would rather eat sheep. 
-                            - Assume: A. Each time only one tiger can eat one sheep, and that tiger itself will become a sheep 
+                            One hundred tigers and one sheep are put on a magic island that only has grass. 
+
+                            Tigers can eat grass, but they would rather eat sheep. 
+
+                            - **:blue[Assume A]**. Each time only one tiger can eat one sheep, and that tiger itself will become a sheep 
                             after it eats the sheep. 
-                            - B. All tigers are smart and perfectly rational and they want to survive. 
+                            - **:blue[Assume B]**. All tigers are smart and perfectly rational and they want to survive. 
                             
                             So will the sheep be eaten?
                     ''')
                 trig_key = f"see_answer_{level}_{topic}_8"
                 see_answer = st.button("Xem lời giải", key=hash(trig_key))
                 if see_answer:
-                    st.write('**:green[SOLUTION]**')
+                    with c2:
+                        cleft, cright = st.columns([5, 3], gap='medium')
+                        with cleft:
+                            st.write('''
+                                        **:green[SOLUTION]**
+
+                                        Ta bắt đầu từ những con số bé hơn để suy luận:
+                                        
+                                        $\\diamond$ Nếu chỉ có $1$ con hổ, chắc chắn nó sẽ ăn con cừu vì nó không cần lo bị con hổ khác ăn lại.
+                                        
+                                        $\\diamond$ Nếu có $2$ con hổ? 
+                                        - Cả $2$ (con hổ) đều hoàn toàn đủ khôn ngoan để hiểu "chuyện gì xảy ra nếu nó ăn cừu"! 
+                                        - :orange[Nó sẽ nghĩ: “Nếu ta ăn con cừu, ta sẽ biến thành cừu, rồi sẽ bị con hổ còn lại ăn.”] 
+                                        - Vì vậy, để đảm bảo khả năng sống sót cao nhất, :blue[không con hổ nào chịu ăn cừu].
+
+                                        $\\diamond$ Nếu có $3$ con hổ, con cừu sẽ bị ăn,
+                                        - Mỗi con hổ đều nhận ra rằng một khi nó biến thành cừu thì chỉ còn lại $2$ con hổ,
+                                        - Theo lập luận trên thì nó sẽ không bị ăn. :red[Do đó, con hổ nào nghĩ ra điều này 
+                                        trước sẽ ăn cừu].
+                                    ''')
+                        with cright:
+                            st.write('')
+                            st.write(''' 
+                                    $\\diamond$ Nếu có $4$ con hổ, mỗi con hổ đều hiểu rằng nếu nó ăn cừu thì nó sẽ biến thành cừu. 
+                                    - Khi đó còn lại $3$ con hổ, nên nó sẽ bị ăn. 
+                                    - Vì vậy, để đảm bảo khả năng sống sót cao nhất, :blue[không con hổ nào chịu ăn cừu].
+
+                                    Theo đúng logic này, ta có thể chứng minh một cách tự nhiên rằng:
+                                    
+                                    $\\quad \\vdash$ Nếu số lượng hổ là chẵn thì con cừu không bị ăn.
+                                    
+                                    $\\quad \\therefore$ Nếu số lượng hổ là lẻ thì con cừu sẽ bị ăn.
+                                    
+                                       $ \\quad $ 
+
+                                    Với trường hợp $n = 100$ (chẵn), con cừu sẽ không bị ăn.
+                                ''')
+
 
         with st.expander('**:green[Câu 9]**'):
             c1, c2 = st.columns([1, 2.44], gap='medium')
@@ -2414,6 +2721,30 @@ elif topic == "Brainteaster":
 
                             How far will the ant travel if it takes the shortest distance?
                         ''')
+                trig_key = f"see_answer_{level}_{topic}_9"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    with c2:
+                        cleft, cright = st.columns([3, 5], gap='medium')
+                        with cleft:
+                            img_path = Path(__file__).parent / "assets" / "br_logical/easy" / f"pic_09.png"
+                            if img_path.exists():
+                                st.image(img_path)
+                            
+                        with cright:
+                            st.write('''
+                                        **:green[SOLUTION]**
+
+                                        The key to this problem is **unfold the cube**. 
+                                        Then the problem is the same as asking the distance to go from one corner of a rectangle
+                                        of size $1 \\times 2$ to the oposite corner.
+
+                                        Hence,
+                                        
+                                        $\\qquad \\qquad \\sqrt{1^2 + 2^2} = \\sqrt{5}$
+
+                                        is the shortest distance.
+                                    ''')
 
         with st.expander('**:green[Câu 10]**'):
             c1, c2 = st.columns([1, 2.44], gap='medium')
@@ -2439,11 +2770,40 @@ elif topic == "Brainteaster":
 
     elif level == 'Trung bình':
         with st.expander('**:green[Câu 1]**'):
-            c1, c2 = st.columns([1, 3])
-            with c1:
-                st.write('How many times a day do the :green[hour] and :red[minute hands] of an :blue[analog clock] form a :orange[right angle]?')
-                trig_key = f"see_answer_{level}_{topic}_1"
-                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            st.write('How many times a day do the :green[hour] and :red[minute hands] of an :blue[analog clock] form a :orange[right angle]?')
+            trig_key = f"see_answer_{level}_{topic}_1"
+            see_answer = st.button("Xem lời giải", key=hash(trig_key))
+
+            if see_answer:
+                cleft, cright = st.columns([2, 3.2], gap='medium')
+                with cleft:
+                    st.write(r"""
+                                Consider the `angular velocity` from `00:00` to `23:59`, we have 
+                                - For `minute hands`, $6$ `degress` per minute ($360^{\circ}$ for only `60 minutes`)
+                                - For `hour hands`, $0.5$ `degrees` per minute (`12 hours` x `60 minutes` for $360^{\circ}$)
+                            """)
+                    
+                    img_path = Path(__file__).parent / "assets" / "br_logical/medium" / f"pic_01.png"
+                    if img_path.exists():
+                        st.image(img_path)
+
+                with cright:
+                    st.write(r"""
+                                So, we need to find
+
+                                $\qquad \qquad \qquad \left[ \begin{array}{c} \; \vert 6 t - 0.5 t \vert &=& \dfrac{\pi}{2} + 2k\pi \\ \\ \; \vert 6 t - 0.5 t \vert &=& \dfrac{3\pi}{2} + 2k\pi \end{array} \right. \quad , \qquad k \in \mathbb{Z}, \quad t \in \left[ \underset{00:00}{\underbrace{0}} \; , \; \underset{23:59}{\underbrace{1439}} \right]$
+
+                                where $t$ is the `timestamp in minutes` from `00:00` to `23:59`. 
+                                
+                                Now, convert the `left-hand-side` to `radian`, we have
+
+                                $\qquad \qquad \qquad \qquad \qquad \vert 6 \, t - 0.5 \, t \vert \; = \; \left| (5.5) \cdot \dfrac{\pi}{180} \right| \cdot t \; = \; \dfrac{11 \pi }{360} \cdot t$
+
+                                Therefore, the `equation` becomes
+
+                                $\qquad \qquad \qquad \left[ \begin{array}{ccl} t &=& \dfrac{180 + 720 k}{11} \qquad [ \; 22 \text{ solutions } ] \\ \\ t &=& \dfrac{540 + 720 k}{11} \qquad [ \; 22 \text{ solutions } ] \end{array} \right. \qquad , \; k \in \mathbb{Z}, \quad t \in [0, 1439]$
+                            """)
+                    st.success(r"Hence, the number of times formed a right angle is $44$.")
 
         with st.expander('**:green[Câu 2]**'):
             c1, c2 = st.columns([1, 3])
@@ -2788,16 +3148,61 @@ elif topic == 'ODE & PDE':
 elif topic == 'Vi Tích phân':
     if level == 'Dễ':
         with st.expander('**:green[Câu 1]**'):
-            c1, c2 = st.columns([1, 3], gap='medium')
+            c1, c2 = st.columns([1.21, 2], gap='medium')
             with c1:
                 st.write('Tính')
-                st.write('$\\qquad \\displaystyle \\int_0^{\\pi / 2} \\left( x \\sin x + x^2 \\cos x \\right) dx$')
+                st.write('$\\qquad \\qquad \\displaystyle I \\, = \\, \\int_0^{\\pi / 2} \\left( x \\sin x + x^2 \\cos x \\right) dx$')
+                trig_key = f"see_answer_{level}_{topic}_1"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    st.write('**:green[SOLUTION]**')
+                    st.write('$\\quad$ Nhắc lại công thức của :blue[tích phân từng phần (integration by parts)]')
+                    st.write('$\\qquad \\qquad \\displaystyle \\int_a^b u(x) dv \\, = \\, u(x) v(x) \\Big \\vert_a^b - \\int_a^b v(x) du$')
+                    with c2:
+                        st.write('')
+                        st.write('''
+                                    Ta có
+
+                                    $\\qquad \\qquad \\displaystyle I_1 \\; = \\; \\int_0^{\\pi / 2} x \\sin x \\, dx \\, = \\; (-x \\cos x) \\Big \\vert_0^{\\pi/2} + \\int_0^{\\pi / 2} \\cos x \\, dx = 1$
+
+                                    và
+
+                                    $\\qquad \\qquad \\displaystyle I_2 \\; = \\; \\int_0^{\\pi / 2} x^2 \\cos x \\, dx \\, = \\; \\left( x^2 \\sin x \\right) \\Big \\vert_0^{\\pi/2} - 2 \\int_0^{\\pi/2} x \\sin x \\, dx \\; = \\; \\left( \\dfrac{\\pi}{2} \\right)^2 - 2 I_1 \\; = \\; \\dfrac{\\pi^2}{4} - 2$
+
+                                    Vậy
+                                    
+                                    $\\qquad \\qquad \\qquad \\qquad \\displaystyle I \\; = \\; I_1 + I_2 \\; = \\; \\dfrac{\\pi^2}{4} - 1$
+                                ''')
 
         with st.expander('**:green[Câu 2]**'):
-            c1, c2 = st.columns([1, 3], gap='medium')
+            c1, c2 = st.columns([1.21, 2.44], gap='medium')
             with c1:
                 st.write('Tính')
-                st.write('$\\qquad \\qquad \\displaystyle \\dfrac{d}{dx} \\left( x^{x^x} \\right)$')
+                st.write('$\\qquad \\qquad \\qquad  \\displaystyle \\dfrac{d}{dx} \\left( x^{x^x} \\right)$')
+                trig_key = f"see_answer_{level}_{topic}_2"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    st.write('**:green[SOLUTION]**')
+                    st.write('Nhắc lại công thức đạo hàm của hàm mũ:')
+                    st.write("$\\qquad \\qquad \\color{Green} \\boxed{ \\dfrac{d}{dx} x^{u(x)} = x^{u(x) - 1} \\cdot \\left( u(x) + x \\cdot \\ln x \\cdot u^{'}(x) \\right)}$")
+
+                    with c2:
+                        st.write('')
+                        st.write('''
+                                    Thay $u(x) = x^x$, ta có
+
+                                    $\\qquad \\qquad \\qquad \\qquad \\qquad \\qquad \\qquad \\qquad \\qquad u^{'}(x) \\; = \\; \\dfrac{d}{dx} \\left( x^x \\right) \\; = \\; x^{x} \\cdot \\left( \\ln x + 1 \\right)$
+
+                                    Do đó,
+                                ''')
+                        st.latex(r'''
+                                    \begin{align*}
+                                    \dfrac{d}{dx}\left(x^{x^x}\right)
+                                    & = & x^{x^x - 1}\Big(x^x + x\ln x\cdot x^x(\ln x + 1)\Big) \\[6pt]
+                                    & = & x^{x^x - 1}\cdot x^x\Big(1 + x\ln x\,(\ln x + 1)\Big) \\[6pt]
+                                    & = & \color{Blue} \boxed{ x^{x^x + x - 1}\Big(1 + x\ln x\,(1 + \ln x)\Big)}
+                                    \end{align*}
+                                ''')
 
         with st.expander('**:green[Câu 3]**'):
             c1, c2 = st.columns([1, 3], gap='medium')
@@ -3018,16 +3423,55 @@ elif topic == 'Game theory':
 elif topic == 'Set theory & Modulo':
     if level == 'Dễ':
         with st.expander('**:green[Câu 1]**'):
-            c1, c2 = st.columns([3, 2.5], gap='medium')
+            c1, c2 = st.columns([7, 1], gap='medium')
             with c1:
-                st.write("Let <br><li> A be the set of all odd integers from 1 to 2023 (inclusive) <br><li> B ..........................even....................... 2 to 2024 (inclusive)", unsafe_allow_html=True)
-                st.write("We can either take a number a from A or alternative a number b from B, in order for the two sets A and B to have the same average. What are the values of a and b?")
+                st.write("""
+                            Let 
+                            - $A$ be the set of all odd integers from $1$ to $2023$ (inclusive) 
+                            - $B$ ........................even....................... $2$ to $2024$ (inclusive)
+
+                            We can either take a number $a$ from $A$ or alternative a number $b$ from $B$, in order for the two sets 
+                            $A$ and $B$ to have the same average. 
+                            
+                            What are the values of $a$ and $b$?
+                        """)
                 options = ["A. (1, 2024)", "B. (1013, 1012)", "C. (2023, 2024)", "D. (2023, 2)", "E. (1, 2)", "F. There are no such a, b", "G. You can take any a, b"]
-                columns = st.columns([2,3,3,2])
+                columns = st.columns([2,3,3,2,2,4,4])
                 for idx, res in enumerate(options):
-                    col = columns[idx % 4]
+                    col = columns[idx % 7]
                     with col:
                         st.write(res)
+            with c2:
+                st.write('')
+                st.write('')
+                trig_key = f"see_answer_{level}_{topic}_1"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            if see_answer:
+                cleft, cright = st.columns([1, 2], gap='medium')
+                with cleft:
+                    st.write('**:green[SOLUTION]**')
+                    st.write("""
+                                Trước hết ta có:
+                                - $n_A = n_B = 1012$
+                                - $S_A = \\left( 1 + 3 + \\ldots + 2023 \\right) \\, = \\, 1024144$ 
+                                - $S_B = \\left( 2 + 4 + \\ldots + 2024 \\right) \\, = \\, 1025156$
+                            """)
+                    st.write(r"- Trung bình ban đầu: $\begin{cases} \mu_A = 2012 \\ \mu_B = 2013 \end{cases}$.")
+                with cright: 
+                    st.write('')
+                    st.write("Muốn sau khi bỏ $a$ khỏi $A$ và bỏ $b$ khỏi $B$ thì hai trung bình bằng nhau, ta giải:")
+                    st.latex(r"""
+                                \begin{cases}
+                                \dfrac{S_A - a}{n_A - 1} = \mu_A \\[8pt]
+                                \dfrac{S_B - b}{n_B - 1} = \mu_B
+                                \end{cases}
+                                \implies
+                                \begin{cases}
+                                a = S_A - 1013 \times 1011 = 1 \\[6pt]
+                                b = S_B - 1012 \times 1011 = 2024
+                                \end{cases}
+                            """)
+                    st.success("Vậy đáp án là **A. (1, 2024)**")
 
         with st.expander('**:green[Câu 2]**'):
             c1, c2 = st.columns([2.5, 3], gap='medium')
@@ -3062,7 +3506,7 @@ elif topic == 'Set theory & Modulo':
                         """, unsafe_allow_html=True)
 
         with st.expander('**:green[Câu 4]**'):
-            c1, c2 = st.columns([2.5, 3], gap='medium')
+            c1, c2 = st.columns([1, 5], gap='medium')
             with c1:
                 st.write(''' 
                             Tìm số tự nhiên $n$ sao cho 
@@ -3071,6 +3515,29 @@ elif topic == 'Set theory & Modulo':
                             - etc
                             - $n$ chia $10$ dư $9$
                         ''')
+                trig_key = f"see_answer_{level}_{topic}_4"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    with c2:
+                        cleft, cright = st.columns([2, 3], gap='medium')
+                        with cleft:
+                            st.write('''
+                                        **:green[SOLUTION]**
+
+                                        Một cách tổng quát, từ các giả thiết đã cho ta có:
+
+                                        $\\qquad \\qquad \\qquad n \\;$ chia $k$ dư $k-1 \\qquad \\forall k = \\overline{3, \\cdots, 10}$ 
+
+                                        Nói cách khác,
+
+                                        $\\qquad \\qquad \\qquad \\qquad (n + 1) \\; \\vdots \\; k \\qquad \\forall k = \\overline{3, \\cdots, 10}$
+                                    ''')
+                        with cright:
+                            st.write('')
+                            st.write('Như vậy $(n+1)$ phải là BCNN của tất cả các số $3, 4, \\ldots, 10$, hay')
+                            st.write('$\\qquad \\qquad \\qquad \\qquad \\qquad n+1 = 9 \\cdot 8 \\cdot 7 \\cdot 5 = 2520$')
+                            st.write('Do đó,')
+                            st.write('$\\qquad \\qquad \\qquad \\qquad \\qquad \\qquad \\qquad \\qquad \\boxed{n = 2519}$')
 
     elif level == 'Trung bình':
         with st.expander('**:green[Câu 1]**'):
