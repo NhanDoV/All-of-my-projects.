@@ -222,6 +222,29 @@ if topic == "zMixed multipletopics":
                             What is the probability that the $4$ segments can formed a :blue[quadrilateral]
                         """, 
                          unsafe_allow_html=True)
+                trig_key = f"see_answer_{level}_{topic}_1"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    st.write('**:green[SOLUTION]**')
+                    img_path = Path(__file__).parent / "assets" / "zMultp/hard" / f"pic_01.png"
+                    if img_path.exists():
+                        st.image(img_path)
+                    with c2:                        
+                        cleft, cright = st.columns([3, 4], gap='medium')
+                        with cleft:
+                            st.write(r"We suppose length of the stick is $1$ and $x, y, z$ are 3 first segments, so the last one will have length $1 - (x+y+z)$, and")
+                            st.write("- For sample-space, we have")
+                            st.latex(r" \Omega = \lbrace (x, y,z) : 0 < x, y,z < 1, \; 0 < x+y+z < 1 \rbrace ")
+                            st.write("- For the `feasible region`, ")
+                            st.latex(r"\left\lbrace \begin{array}{ccl}  x & < & y + z + \left[ 1 - (x+y+z) \right] \\ y & < & x + z + \left[ 1 - (x+y+z) \right] \\ z & < & x + y + \left[ 1 - (x+y+z) \right] \\ 1 - (x+y+z)  & < & x + y + z \end{array}\right.")
+                            st.write('which implies')
+                            st.write(r'$\qquad \qquad \qquad \Rightarrow \; \left\lbrace \begin{array}{l} \; x, y, z & < & \dfrac{1}{2} \\ \\ \; x + y + z & > & \dfrac{1}{2} \end{array} \right.$')
+                        with cright:
+                            st.write(r"Now, we denote this region is $\mathcal{A}$, and we see that its **complement** is disjoint-union of 4 regions")
+                            st.latex(r" \begin{array}{ccl} \Omega \backslash \mathcal{A} &=& \left\lbrace x\in \Omega : x >\frac{1}{2} \right\rbrace \wedge \left\lbrace y \in \Omega : y >\frac{1}{2} \right\rbrace \wedge \left\lbrace z \in \Omega : z >\frac{1}{2} \right\rbrace \\ \\ & & \quad \wedge \left\lbrace (x,y,z) \in \Omega : x+y+z < \frac{1}{2} \right\rbrace \end{array} ")
+                            st.write(r"- Moreover, each of the above blocks also forms a right tetrahedron similar to the sample space $\Omega$, but with edges only half as long; therefore, each block has a volume exactly equal to $1/8$ of the sample space.")
+                            st.write("The **probability of forming a quadrilateral from a given line segment when it is folded at 3 points to create 4 segments** is equal to the ratio")
+                            st.latex(r"\boxed{\dfrac{\vert \mathcal{A} \vert}{ \vert \Omega \vert } = 1 - \dfrac{\vert \Omega \backslash \mathcal{A} \vert}{\vert \Omega \vert} = 1 - \dfrac{4 \cdot \left( \frac{\vert \Omega \vert}{8} \right)}{\vert \Omega \vert} = \dfrac{1}{2} }")
 
         with st.expander("**:green[Câu 2]**"):
             c1, c2 = st.columns([1.2, 3], gap='medium')
@@ -1566,51 +1589,109 @@ elif topic == "XSTK":
                             st.success("Hence, the average (expected) distance between them is 20.")
 
         with st.expander('**:green[Câu 3]**'):
-            c1, c2 = st.columns([1, 2], gap='medium')
+            c1, c2 = st.columns([1.2, 2], gap='large')
             with c1:
                 st.write(r"""
                             You need to forecast a number that will be drawn from a continuous uniform distribution between $0$ and $60$. 
-                            - You will be charged $3$ dollars for every unit you overestimate (so if the number is $10$ and you say $12$, then you will be charged $2 * 3 = 6$ dollars), and you will be charged $1$ dollar for every unit you underestimate. 
+                            - You will be charged $3$ dollars for every unit you **:blue[overestimate]** (so if the number is $10$ and you say $12$, then you will be charged $2 * 3 = 6$ dollars), and you will be charged $1$ dollar for every unit you **:red[underestimate]**. 
                             - If you forecast correctly, then you will not be charged at all. 
                             
                             What number should you forecast to minimize your expected cost?
                         """)
+                trig_key = f"see_answer_{level}_{topic}_3"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    with c2:
+                        st.write('**:green[SOLUTION]**')
+                        cleft, cright = st.columns([2, 3.2], gap='medium')
+                        with cleft:
+                            st.write("""
+                                        - Let $X$ ~ Unif(0, 60) be rvrs of the forecasted number. 
+                                        - Then $Y$ is the rvrs of the amount of money corresponded to $X$, and hence
+                                    """)
+                            st.latex(r"Y = \begin{cases} 3 * (X - t) \; \text{if} \;  t \in (0, x) \\ 1 * (t - X) \; \text{if} \; t \in  (x, 60) \end{cases}")
+                            st.write('rvrs meant random variable')
+                        with cright:
+                            st.write("Hence,")
+                            st.write(r"$\qquad \begin{array}{rcl} \mathbb{E}Y &=& \displaystyle \dfrac{1}{60} \left( \int_0^x 3(x-t)dt + \int_x^{60} (t-x) dt  \right) \\ \\ &=& \dfrac{x^2 - 30 x + 900 }{60} \quad = \quad \boxed{\dfrac{(x-15)^2}{60} + 22.5}  \end{array}$") 
+                            st.success(r"So $\mathbb{E}Y$ attains minimum at $22.5$ when $x = 15$")
 
         with st.expander('**:green[Câu 4]**'):
-            c1, c2 = st.columns([1, 2.5], gap='medium')
+            c1, c2 = st.columns([1, 2.88], gap='medium')
             with c1:
                 st.write(r"""
                             Assume that one can flip a fair coin once every second and will do so for $100$ years without stopping. 
                             
                             **:blue[True]** or **:red[false]**: one will not observe a sequence of $100$ consecutive heads with $99.99$ \% probability.
                         """)
-                
+                trig_key = f"see_answer_{level}_{topic}_4"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    with c2:
+                        st.write('**:green[SOLUTION]**')
+                        cleft, cright = st.columns([1.8, 3.2], gap='medium')
+                        with cleft:
+                            st.write(r"Generally, we have the expectation to get $K$-`consecutive Heads` is")
+                            st.write(r"$\qquad \mathbb{E} [ K \text{ consecutive } H ] = 2^{K + 1} - 2$")
+                            st.write(r"For $N$ trials is 100 years with frequency = $1$ seconds, that is")
+                            st.write(r"$\qquad \begin{array}{rcl} N &=& 100 * 365.25 * 24 * 3600 \\ \\ & \approx & 3.15 \cdot 10^9 \end{array}$")
+                        with cright:
+                            st.write("Therefore")
+                            st.write(r"$\qquad \qquad P[ \text{at least } K \text{ consecutive } H \text{ in } 100 \text{ years} ] \approx 1 - e^{-\lambda}$")
+                            st.write(r"where $\lambda = 2^{-K} \cdot (N - K + 1)$")
+                            st.success("Hence, the statement `one will not observe a sequence of 100 consecutive heads with 99.99% probability` is the complement of the event above, hence this is True")
+
         with st.expander('**:green[Câu 5]**'):
-            c1, c2 = st.columns([1.6, 3], gap='small')
+            st.write(r"""
+                        When flipped, a biased coin has a probability of $0.9$ for heads. 
+                        If you get \$ $1$ for heads and lose \$ $10$ for tails, what is your expected wealth after $10$ tosses?
+                    """)
+            options = ["A. One cannot know from the given information.", "B. Expected wealth < 0", 
+                        "C. Expected wealth = 0", "D. Expected wealth > 0"]
+            columns = st.columns([3.2, 1.8, 1.9, 1.8], gap='small')
+            for idx, text in enumerate(options):
+                with columns[idx % 4]:
+                    st.write(text)
+            trig_key = f"see_answer_{level}_{topic}_5"
+            see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            c1, c2 = st.columns([2, 1.2], gap='medium')
             with c1:
-                st.write(r"""
-                            When flipped, a biased coin has a probability of $0.9$ for heads. 
-                            If you get \$ $1$ for heads and lose \$ $10$ for tails, what is your expected wealth after $10$ tosses?
-                        """)
-                options = ["A. One cannot know from the given information.", "B. Expected wealth < 0", 
-                           "C. Expected wealth = 0", "D. Expected wealth > 0"]
-                columns = st.columns([3.2, 1.8], gap='small')
-                for idx, text in enumerate(options):
-                    with columns[idx % 2]:
-                        st.write(text)
+                st.write('**:green[SOLUTION]**')
+                if see_answer:
+                    with c1:
+                        st.write("Let")
+                        st.write(r"- $X_k$ be the indicator random variable for getting a Head on the $k-$`th toss`, that meant")
+                        st.write(r"$\qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad X_k \sim \mathcal{B}(1, 0.9)$")
+                        st.write(r"- $Y_k$ be the payoff on the $k-$`th toss`. Then the `expected payoff` for a `single toss` is:")
+                        st.write(r"$\qquad \qquad \qquad \qquad \begin{array}{ccl} \mathbb{E} Y_k &=& \underbrace{\mathbb{E} \left[ Y_k | X_k = 1 \right]} \cdot \underbrace{P(X_k = 1)} +\underbrace{ \mathbb{E} \left[ Y_k | X_k = 0 \right]} \cdot \underbrace{P(X_k = 0)} \\ &=& \qquad \, 1 \qquad \cdot \qquad (0.9) \qquad + \quad (-10) \qquad \cdot \quad (0.1) &=& -0.1 \end{array}$")
+                    with c2:
+                        st.write(" ")
+                        st.write(" ")
+                        st.write("Since the tosses are `independent`, after 10 tosses the expected total payoff is:")
+                        st.latex(r" \mathbb{E} \left[ \sum_{k=1}^{10} Y_k \right] \, = \, \sum_{k=1}^{10} \mathbb{E} \left( Y_k \right) \, = \, 10 \cdot \left[ \mathbb{E}\left( Y_1 \right) \right] \, = \, - 1 ")
+                        st.success("Therefore, the right answer must be '**B**', i.e, `Expected wealth < 0` .")
 
         with st.expander('**:green[Câu 6]**'):
-            c1, c2 = st.columns([2, 3.5], gap='medium')
+            c1, c2 = st.columns([1, 3.2], gap='medium')
             with c1:
                 st.write("""
-                            There are :green[4 green] and :red[60 red] apples in a basket. 
-                            They are removed one-by-one, `without replacement`, until all :green[4 green ones] are extracted.
+                            - There are :green[4 green] and :red[60 red] apples in a basket. 
+                            - They are removed one-by-one, :orange[without replacement], until all :green[4 green ones] are extracted.
 
                             What is the **expected number of apples** that will be left in the basket?
                         """, unsafe_allow_html=True)
+                trig_key = f"see_answer_{level}_{topic}_6"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    with c2:
+                        st.write('**:green[SOLUTION]**')
+                        st.write(" Generally, the expected number of apples drawn defined as")
+                        st.latex(r" \dfrac{ \text{(number of green apples drawn)} \cdot \text{( 1 + total apples )} }{ 1 + \text{ [ number of green apples drawn ] } } ") 
+                        st.write(r"In this question, we have the `total number of apples` is $64$, so the expected number of apples drawn will be $ \dfrac{4 \cdot (1 + 64)}{4 + 1} = 52$")
+                        st.success(r"Therefore, the **expected number of apples** that will be **left** in the basket is $64 - 52 = 12$")
 
         with st.expander('**:green[Câu 7]**'):
-            c1, c2 = st.columns([2, 3.5], gap='medium')
+            c1, c2 = st.columns([1, 2.88], gap='medium')
             with c1:
                 st.write("""
                             There are :green[4 green] and :red[60 red] apples in a basket. 
@@ -1618,60 +1699,161 @@ elif topic == "XSTK":
 
                             What is the **expected number of :red[red apples]** that will be left in the basket?
                         """, unsafe_allow_html=True)
+                trig_key = f"see_answer_{level}_{topic}_7"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    with c2:
+                        st.write('**:green[SOLUTION]**')
+                        st.write("In Question 6 (level easy) above, we have found that the **:blue[expected number of apples]** :blue[that will be] **:orange[left]** :orange[in the basket] is")
+                        st.latex('64 - 52 = 12')
+                        st.success("The number of apples remaining is $12$ which is also the **number of red apples left** since all the green apples has been drawn.")
 
         with st.expander('**:green[Câu 8]**'):
-            c1, c2 = st.columns([1, 2], gap='medium')
+            c1, c2 = st.columns([1, 2.88], gap='large')
             with c1:
                 st.write(r"""
                             The height of men (in inches) in the US is approximately normally distributed with mean 
                             $68$ inches and standard deviation of $5$ inches. 
-                            - (a) A door frame manufacturer wants to build door frames such that only $2$ \% of all men have to duck their head when walking through the door. 
+                            
+                            $\diamond$ (a) A door frame manufacturer wants to build door frames such that only $2$ \% of all men have to duck their head when walking through the door. 
                             How high does the door frame need to be? 
-                            - (b) The weight of men in the US has mean $168$ pounds with standard deviation $25$ pounds. 
-                            The correlation between weight and height is $0.35$. What conclusions can you make if the correlation were $-0.5$? 
-                            What is your best guess of a man’s height if you are told that he weighs $160$ pounds?
+
+                            $\diamond$ (b) The weight of men in the US has mean $168$ pounds with standard deviation $25$ pounds. 
+                            - The correlation between weight and height is $0.35$. What conclusions can you make if the correlation were $-0.5$? 
+                            - What is your best guess of a man’s height if you are told that he weighs $160$ pounds?
                         """, unsafe_allow_html=True)
+                trig_key = f"see_answer_{level}_{topic}_8"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    with c2:
+                        st.write(r'''
+                                    **:green[SOLUTION]**
+
+                                    a. To find the height corresponding to the top $98\%$, we first need to find the Z-score that corresponds to the `98th percentile` of the normal distribution. The Z-score for the 98th percentile can be found using a standard normal table or a calculator.
+
+                                    For any normal distribution $Z \sim \mathcal{N}(\mu, \sigma)$ where $\mu=68$ and $\sigma=5$; then the 98th percentile is approximately $z_{0.98} \approx 2.054$; which implies
+                                ''')
+                        st.write(r"$\qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad h = \mu \; + \; \sigma \, * \, z_{0.98} \; \approx \; 78.27$")
+                        st.success(r"Hence, the door frame need to be $78.27$ inches.")
+                        st.write("b. From these assumptions, we have")
+                        st.write(r"$\qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \quad \rho_{(W, H)} \, = \, 0.35 \quad \mu_H = 68 \quad \sigma_H = 5 \quad \sigma_W = 25 \quad \mu_W = 168$")
+                        st.write("which implies that")
+                        st.write(r"$\qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \quad \mathbb{E}[ H | W = 160 ] = μ_H + ρ * (σ_H / σ_W) * (160 - μ_W) = 67.44$")
+                        st.success("Moreover, if 𝜌 = − 0.5 then `the more weight you are then the less height you get` is not realistic")
 
         with st.expander('**:green[Câu 9]**'):
-            c1, c2 = st.columns([1, 2], gap='medium')
+            c1, c2 = st.columns([0.9, 2.88], gap='medium')
             with c1:
                 st.write("""
-                            We have 3 random variables A, B, C with $\\begin{cases} \\text{corr}(A, B) = 0.9 \\\\ \\text{corr}(B, C) = 0.8 \\end{cases}$ 
+                            We have 3 random variables $A$, $B$, $C$ with 
                             
-                            Is it possible if $\\text{corr}(A, C) = 0.1$?
+                            $\\qquad \\qquad \\begin{cases} \\text{ corr}(A, B) = 0.9 \\\\ \\text{ corr}(B, C) = 0.8 \\end{cases}$ 
+                            
+                            Is it possible if 
+                            
+                            $\\qquad \\qquad \\quad \\text{corr}(A, C) = 0.1$?
                         """, unsafe_allow_html=True)
 
+                trig_key = f"see_answer_{level}_{topic}_9"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    with c2:
+                        st.write('**:green[SOLUTION]**')
+                        cleft, cright = st.columns([1, 3], gap='medium')
+                        with cleft:
+                            st.write(r"By contradiction, suppose")
+                            st.write(r'$\qquad \qquad \rho_{A, C} \, = \, 0.1$')
+                            st.write('then the :blue[correlation-matrix] becomes')
+                            st.write(r"$\qquad \quad \left[ \begin{array}{ccc} 1 & 0.9 & 0.1 \\  0.9 & 1 & 0.8 \\ 0.1 & 0.8 & 1 \end{array} \right]$")
+                        with cright:
+                            st.write(r"""
+                                        We have:
+                                        - This matrix (3x3) has determinant equals to $-0.316 < 0$
+                                        - Also, the upper-left (2x2) of the correlation matrix has determinant $1 - 0.9^2 = 0.19 > 0$
+                                        - All elements on the diagonal equal to $1 > 0$
+                                    """)
+                            st.success("Hence, this correlation matrix is **not positive define** and **0.1 is impossible** the correlation of $A$ & $C$")
+
         with st.expander('**:green[Câu 10]**'):
-            c1, c2 = st.columns([1, 2], gap='medium')
+            c1, c2 = st.columns([1, 3.5], gap='large')
             with c1:
                 st.write("""
-                            - You have 2 coins, one of which is faulty: it has a head on both sides. 
+                            - You have 2 coins, one of which is **faulty**: :red[it has a head on both sides]. 
                             - You randomly draw a coin, and, without examining it, toss it 5 times. As it happens, you get 5 heads in a row. 
                             
                             What’s the **probability** that it’s the **faulty** one?
                         """, unsafe_allow_html=True)
+                trig_key = f"see_answer_{level}_{topic}_10"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    with c2:
+                        st.write('**:green[SOLUTION]**')
+                        cleft, cright = st.columns([3, 4], gap='medium')
+                        with cleft:
+                            st.write(r"We denote $F, N$ respectively if the selected coin is **Fault** or **Normal**, we have")
+                            img_path = Path(__file__).parent / "assets" / "XsTk/easy" / f"pic_10.png"
+                            if img_path.exists():
+                                st.image(img_path)
+
+                            st.write(r"**GOAL**: Find $\boxed{P(F | 5H)}$")
+                        with cright: 
+                            st.write("By the given assumptions, we obtain")
+                            st.write(r"$\qquad \qquad \qquad P( 5H ) = P( 5H | F ) \cdot P(F) + P( 5H | N ) \cdot P( N ) = \dfrac{33}{64}$")
+                            st.success("Apply Bayes 's theorem, we obtain")
+                            st.write(r"$\qquad \qquad \qquad \qquad \qquad P[F | 5H] = \dfrac{P( 5H | F) \cdot P( F ) }{P(5H)} = \dfrac{32}{33}$")
 
         with st.expander('**:green[Câu 11]**'):
-            c1, c2 = st.columns([1, 2], gap='medium')
+            c1, c2 = st.columns([1, 2.44], gap='medium')
             with c1:
                 st.write(r'''
-                        - When flipped a biased coin has a probability of 0.99 for Heads. 
-                        - You will receive \$1 for $H$ and lose \$100 for $T$. 
+                        - When flipped a biased coin has a probability of $0.99$ for :blue[Heads]. 
+                        - You will receive \$1 for $\color{Blue} H$ and lose \$100 for $\color{Red} T$. 
                         
-                        What is your expected wealth after 4500 tosses?
+                        What is your expected wealth after $4500$ tosses?
                         ''')
+                trig_key = f"see_answer_{level}_{topic}_11"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    with c2:
+                        st.write('**:green[SOLUTION]**')
+                        st.write("The expected-payoff for each turn will be")
+                        st.latex(r"\mathbb{E} Y_k \; = \; \underset{- \, \$ \; 100}{\underbrace{\mathbb{E}[Y_k | X_k = T]}} \cdot \underset{0.01}{\underbrace{P(X_k = T)}} \, + \, \underset{\$ \;1}{\underbrace{\mathbb{E}[Y_k | X_k = H]}} \cdot \underset{0.99}{\underbrace{P(X_k = H)}} \; = \; -0.01 \qquad \forall \; k ")
+                        st.success(r"So the expected wealth after $4500$ tosses is $\boxed{\mathbb{E} \left( \sum_{k=1}^{4500} Y_k \right) \; = \; 4500 \cdot \mathbb{E} Y_k = -45}$")
 
         with st.expander('**:green[Câu 12 (In a cave)]**'):
-            c1, c2 = st.columns([1, 2.25], gap='medium')
+            c1, c2 = st.columns([1, 2.44], gap='medium')
             with c1:
                 st.write("""
-                            You are trapped in a dark cave with three indistinguishable exits on the walls. 
+                            You are trapped in a dark cave with 3 indistinguishable exits on the walls. 
                             - One of the exits takes you :blue[3 hours] to travel and takes you outside. 
                             - One of the other exits takes :orange[1 hour] to travel and the other takes :red[2 hours], but both drop you **back in the original cave** through the ceiling, which is unreachable from the floor of the cave. 
                             - You have no way of marking which exits you have attempted. 
                         
                             What is the expected time it takes for you to get outside?
                         """, unsafe_allow_html=True)
+                trig_key = f"see_answer_{level}_{topic}_12"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    with c2:
+                        st.write('**:green[SOLUTION]**')
+                        cleft, cright = st.columns([1, 2.1], gap='medium')
+                        with cleft:
+                            st.write(r"""
+                                We denoted 3 exits is $A$, $B$, $C$ where $A$ is the **:blue[right exit]**
+                                
+                                Then we have:
+
+                                - P(A) = P(B) = P(C) = 1/3
+                                - E[ escape | A ] = 3
+                                - E[ escape | B ] = 2 + E( escape )
+                                - E[ escape | C ] = 1 + E( escape )
+                            """)
+                        with cright:
+                            st.write(r"$\quad$ By conditional expectation; we have")
+                            st.latex(r" \begin{array}{rccl} \mathbb{E}(X) &=& \mathbb{E}(X|A)*P(A) + \mathbb{E}(X|B)*P(B) + \mathbb{E}(X|C)*P(C) \\ \\ &=& \dfrac{1}{3} \cdot ( 3 + (2 + \mathbb{E}X) + (1 + \mathbb{E}X) ) \quad = \quad \dfrac{6 + 2 \cdot \mathbb{E}X}{3} \end{array} ")
+                            st.write('or')
+                            st.write(r'$\qquad \qquad \qquad \qquad \qquad \qquad \quad \quad \quad \mathbb{E}(X) \, = \, 2 + \dfrac{2}{3} \cdot \mathbb{E}(X)$')
+                            st.success(r"Hence $\mathbb{E}X = 6$")
 
         with st.expander('**:green[Câu 13]**'):
             c1, c2 = st.columns([1, 2], gap='medium')
@@ -1833,7 +2015,7 @@ elif topic == "XSTK":
 
     elif level == 'Khó':
         with st.expander('**:green[Câu 1]**'):
-            c1, c2 = st.columns([1, 2.5], gap='medium')
+            c1, c2 = st.columns([0.8, 2.88], gap='medium')
             with c1:
                 st.write("""
                             Triangle $ABC$ has sides of length 45, 60, and 75. Place a point $D$ randomly and uniformly inside the triangle. 
@@ -1843,17 +2025,61 @@ elif topic == "XSTK":
                 trig_key = f"see_answer_{level}_{topic}_1"
                 see_answer = st.button("Xem lời giải", key=hash(trig_key))
 
+                if see_answer:
+                    st.write('**:green[SOLUTION]**')
+                    img_path = Path(__file__).parent / "assets" / "XsTk/hard" / f"pic_01.png"
+                    if img_path.exists():
+                        st.image(img_path)
+                    with c2:
+                        cleft, cright = st.columns([2, 3], gap='medium')
+                        with cleft:
+                            st.write("**Reminders**")
+                            st.write("- `Distance from a point to a line`")
+                            st.write(r"For any point $D \left( x_0, y_0 \right)$ and line $\Delta: a x + by + c = 0$, then")
+                            st.latex(r" d(D, \Delta) = \frac{ \Big\vert a x_0 + b y_0 + c \Big\vert }{\sqrt{a^2 + b^2}} ")
+                            st.write("- `Expectation of any equation w.r.t uniform rvs`")
+                            st.latex(r" \mathbb{E}_{\Omega (x, y)} f(x, y) \; = \; \dfrac{1}{\vert \Omega(x, y) \vert} \iint_{\Omega} f(x, y) \, dx \, dy ")
+                            st.write(r"Suppose that we have $D(x, y)$ inside the `triangle` where $A(0, 0), B(0, 45)$ and $C(60, 0)$, then we must to determine the `GOAL`:")
+                            st.latex(r" \mathbb{E}_{\Omega} \left( x + y + d(D, \Delta) \right) ")
+                            st.write("where")
+                            st.latex(r"\Omega = (ABC) = \lbrace (x, y) : 0 \leq x \leq 60, \; 0 \leq y \leq \Delta \rbrace")
+                        with cright:
+                            st.write("Here, we have")
+                            st.latex(r" \Delta \; : \; 3x - 4 y - 180 = 0 ")
+                            st.write("which implies that")
+                            st.latex(r"  d(D, \Delta) = \left \vert \dfrac{3x + 4y - 180 }{\sqrt{3^2 + 4^2}} \right \vert = 36 - \frac{3}{5} x - \frac{4}{5} y \qquad \forall D(x, y) \in ( ABC ) ")
+                            st.write("Therefore")
+                            st.latex(r" \begin{array}{ccl}  \mathbb{E}_{\Omega} \left( x + y + d(D, \Delta) \right) &=& \mathbb{E}_{\Omega} \left[ x + y + \left( 36 - \frac{3}{5}x - \frac{4}{5} y \right) \right] \\ &=& 36 \quad + \quad \dfrac{1}{5} \cdot \mathbb{E}_{\Omega} \left( 2x + y \right) \\ &=& 36 + \dfrac{1}{5} \cdot \dfrac{1}{S_{ABC}} \displaystyle \int_0^{60} \int_0^{\frac{1}{4}(180 - 3x)} (2x+y) \, dy \, dx \\ \\ &=& 36 + \dfrac{1}{5} \cdot \dfrac{1}{1350} \displaystyle \underset{74250}{\underbrace{\int_0^{60} \left[ 90x - \frac{3}{2}x^2 + \dfrac{(180 - 3x)^2}{32} \right] dx}} \; = \; 47 \end{array} ")
+                            st.success("Hence, the final result is 47.")
+
         with st.expander('**:green[Câu 2]**'):
-            c1, c2 = st.columns([1.1, 2.5], gap='medium')
+            c1, c2 = st.columns([1.21, 2.44], gap='medium')
             with c1:
                 st.write("""
                             Three `riflemen` $A$, $B$, and $C$ take turns shooting at a target. 
                             - The first rifleman to hit the target gets 2002 dollars. 
                             - $A$ shoots first, $B$ second, and $C$ third, after which the cycle repeats again with $A$, 
-                            until one of the riflemen hits the target. Each hits the target with probability 0.5. 
+                            until one of the riflemen hits the target. 
+                            - Each hits the target with probability 0.5. 
 
                             What is rifleman $A$'s `expected winnings` in dollars?                
                         """, unsafe_allow_html=True)
+                trig_key = f"see_answer_{level}_{topic}_2"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    st.write('**:green[SOLUTION]**')
+                    st.write(" Firstly, we denote that:")
+                    st.write(r"- $W_n^A, W_n^B, W_n^C$ are respectively the events that players $A, B$, and $C$ hit the target on the $n-$`th turn`.")
+                    st.write(r"- $L_n^A, L_n^B, L_n^C$ are respectively the events that players $A, B$, and $C$ have **consecutively lost the previous $n$ rounds**.") 
+                    st.write("By these notation and the given assumptions, we obtain")
+                    st.write(r"$\qquad \qquad P\left( W_n^X \right) \, = \frac{1}{2}, \quad P \left( L_n^X \right) \, = \, \left( \frac{1}{2} \right)^n \;$")
+                    st.write(r'$\qquad \qquad \qquad \qquad \qquad \qquad \quad \quad \forall n \in \mathbb{N} , X \in \lbrace A, B, C \rbrace.$')
+                    with c2:
+                        st.write(r"- For player $A$ to secure victory in any given $k-$`th round`, players $B$ and $C$ must have lost in all preceding rounds; that is,")
+                        st.latex(r" \begin{array}{ccl} P(A \text{ win}) &=& P\left[ \bigcup_{n=1}^{\infty} \left( W_n^A \; \cap \; L_{n-1}^A \; \cap \; L_{n-1}^B \; \cap \; L_{n-1}^C \right)\right] \\ \\ &=& \displaystyle \sum_{n=1}^{\infty} \left[ P\left( W_n^A \right) \cdot P\left( L_{n-1}^A \right) \cdot P\left( L_{n-1}^B \right) \cdot P\left( L_{n-1}^C \right) \right] \\ \\ &=& \displaystyle \sum_{n=1}^{\infty} \left[ \quad \frac{1}{2} \quad \cdot \quad \left(  \frac{1}{2} \right)^{n-1} \cdot \left(  \frac{1}{2} \right)^{n-1}\cdot \left(  \frac{1}{2} \right)^{n-1} \right] &=& \dfrac{1}{2} \displaystyle \cdot \sum_{k=0}^{\infty} \frac{1}{8^k} &=& \dfrac{1}{2} \cdot \dfrac{1}{1 - \frac{1}{8}} &=& \dfrac{4}{7} \end{array} ")
+                        st.write("Likewise,")
+                        st.latex(r" \begin{array}{ccl}  P(B \text{ win}) &=& P\left[ \bigcup_{n=1}^{\infty} \left( W_n^B \; \cap \; L_{n}^A \; \cap \; L_{n-1}^B \; \cap \; L_{n-1}^C \right)\right] \\  &=& \displaystyle \sum_{n=1}^{\infty} \left[ P\left( W_n^B \right) \cdot P\left( L_{n}^A \right) \cdot P\left( L_{n-1}^B \right) \cdot P\left( L_{n-1}^C \right) \right] \\ &=& \displaystyle \sum_{n=1}^{\infty} \left[ \quad \frac{1}{2} \quad \cdot \quad \left(  \frac{1}{2} \right)^{n} \cdot \left(  \frac{1}{2} \right)^{n-1}\cdot \left(  \frac{1}{2} \right)^{n-1} \right] &=& \dfrac{1}{4} \displaystyle \cdot \sum_{k=0}^{\infty} \frac{1}{8^k} &=& \dfrac{2}{7} \\ \\ P(C \text{ win}) &=& P\left[ \bigcup_{n=1}^{\infty} \left( W_n^C \; \cap \; L_{n}^A \; \cap \; L_{n}^B \; \cap \; L_{n-1}^C \right)\right] \\ &=& \displaystyle \sum_{n=1}^{\infty} \left[ \quad \frac{1}{2} \quad \cdot \quad \left(  \frac{1}{2} \right)^{n} \cdot \left(  \frac{1}{2} \right)^{n}\cdot \left(  \frac{1}{2} \right)^{n-1} \right] &=& \displaystyle \sum_{n=1}^{\infty} \frac{1}{8^n} &=& \dfrac{1}{7} \end{array} ")
+                        st.write(r"So the **:green[expected winnings (in dollars)]** that **player $A$** was $\color{Green} \boxed{2002 \cdot P(A \text{ win}) \; \approx \; 1144 }$")
 
         with st.expander('**:green[Câu 3]**'):
             c1, c2 = st.columns([1, 2.25], gap='medium')
@@ -1935,7 +2161,7 @@ elif topic == "XSTK":
                         """, unsafe_allow_html=True)
 
         with st.expander('**:green[Câu 2]**'):
-            c1, c2 = st.columns([1, 2], gap='medium')
+            c1, c2 = st.columns([1, 2.44], gap='medium')
             with c1:
                 st.write("""
                             - A bug crawls along the edges of a regular tetrahedron ABCD with edges length 1. 
@@ -1943,6 +2169,39 @@ elif topic == "XSTK":
                             
                             Find the **probability** that after it has crawled a distance 7 it is again at A.
                         """, unsafe_allow_html=True)
+                trig_key = f"see_answer_{level}_{topic}_2"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    st.write('**:green[SOLUTION]**')
+                    st.write("Suppose that the bug is starting at $A$")
+
+                    img_path = Path(__file__).parent / "assets" / "XsTk/ehar" / f"pic_02.png"
+                    _, c, _ = st.columns([1, 2, 1])
+                    with c:
+                        if img_path.exists():
+                            st.image(img_path)
+
+                    with c2:
+                        st.write('')
+                        st.write('')
+                        cleft, cright = st.columns([5, 6], gap='medium')
+                        with cleft:
+                            st.write("Denote that")
+                            st.write(r"- $S_n$ is the be the vertex after $n$ `th step` with distance $n$ since each edge has length 1, and")
+                            st.write(r"- $a_n, b_n$ respectively the probability that the bug is on one of $B, C , D$ but starting at $A$ in the first step, that meant")
+                            st.latex(r" \begin{array}{ccl} a_n &=& P\left( S_n = A \Big \vert S_0 = A \right) \\ \\ b_n &=& P\left( S_n \in \lbrace B, C, D \rbrace | S_0 = A \right) \end{array} ")
+                            st.write("- Clearly, we have")
+                            st.latex(r" a_0 \, = \, 1 \; , \qquad b_0 \, = \, 0 \; , \quad a_n \, + \, b_n \, = \, 1 ")
+                            st.write(r"- From any `non` $A$ vertex, ($B, C$, or $D$), the bug has $3$ choices and exactly one leads to $A$, so")
+                            st.latex(r"  a_{n+1} \; = \; \frac{1}{3} b_n ")
+                        with cright:
+                            st.write(r"- From $A$, the bug must leave $A$ (probability $1$) to one of $B, C, D$.")
+                            st.write(r'$\quad$ Also, from a non-$A$ vertex, it stays in $B,C,D$ with probability $\dfrac{2}{3}$ (going to the other two non-vertices). So')
+                            st.latex(r" b_{n+1} \; = \; a_n \, + \, \frac{2}{3} b_n ")
+                            st.write(r"Replacing $b_n \; = \; 1 \, - \, a_n$, we obtain")
+                            st.latex(r" \left\lbrace \begin{array}{ccl} a_n &=& \dfrac{1}{3} (1 - a_n) \\ \\ a_0 &=& 1 \end{array} \right. ")
+                            st.write(r"At **distance $7$**, the probability the bug is back at $A$ is")
+                            st.latex(r'\color{Green} \boxed{a_7 \; = \; \frac{182}{729} \; \approx \; 0.24966}')
 
         with st.expander('**:green[Câu 3]**'):
             c1, c2 = st.columns([1, 2.5], gap='medium')
@@ -3204,31 +3463,118 @@ elif topic == 'Vi Tích phân':
                                     \end{align*}
                                 ''')
 
-        with st.expander('**:green[Câu 3]**'):
-            c1, c2 = st.columns([1, 3], gap='medium')
+        with st.expander("**:green[Câu 3 (King's property)]**"):
+            c1, c2 = st.columns([1, 2.44], gap='medium')
             with c1:
                 st.write('Tính')
-                st.write('$\\qquad \\qquad \\displaystyle \\int_0^{\\pi / 4} \\log (1 + \\tan x) dx$')
+                st.write('$\\qquad \\qquad \\displaystyle I \\; = \\; \\int_0^{\\pi / 4} \\log (1 + \\tan x) dx$')
+                trig_key = f"see_answer_{level}_{topic}_3"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    st.write('**:green[SOLUTION]**')
+                    st.write('''
+                                Bài toán này sẽ trở nên đơn giản hơn nếu ta sử dụng **:blue[King's property]**.
+                                Theo đó, với bất kỳ $f$ đối xứng trên $(a, b)$, tức là
+
+                                $\\qquad \\qquad \\color{Red} f(x) = f(a+b-x) \\qquad \\forall x \\in (a, b)$ 
+
+                                thì 
+
+                                $\\qquad \\qquad \\color{Red} \\displaystyle \\int_a^b f(x) \\,dx \\; = \\; \\int_a^b f(a+b-x) \\,dx$
+
+                                Trong bài toán này, 
+                                
+                                $\\qquad \\quad \\quad a=0$, $b=\\dfrac{\\pi}{4}$ và $f(x) = \\ln (1 + \\tan x)$
+                            ''')
+                    with c2:
+                        cleft, cright = st.columns([6, 5], gap='medium')
+                        with cleft:
+                            st.write('')
+                            st.write('')
+                            st.write('')
+                            st.write('')
+                            st.write('Đặt $t = \\dfrac{\\pi}{4} - x$, khi đó:')
+                            st.write('$\\qquad \\qquad \\qquad \\displaystyle I = \\int_0^{\\pi/4} \\ln\\left(1+\\tan\\left(\\frac{\\pi}{4}-x\\right)\\right)dx$')
+                            st.write('Ngoài ra, áp dụng công thức $\\tan (\\alpha - \\beta)$, ta được:')
+                            st.write('$\\qquad \\qquad \\qquad \\qquad \\displaystyle \\boxed{\\tan\\left(\\frac{\\pi}{4}-x \\right) \\; = \\; \\frac{1-\\tan x}{1+\\tan x} }$')
+                            st.write('suy ra')
+                            st.write('$\\qquad \\qquad \\begin{array}{rcl} \\displaystyle \\ln \\left( 1+\\tan\\left( \\frac{\\pi}{4}-x \\right) \\right) &=&  \\displaystyle \\ln \\left( 1 + \\frac{1 - \\tan x}{1 + \\tan x} \\right) \\\\ \\\\ &=& \\displaystyle \\ln \\left( \\frac{2}{1 + \\tan x} \\right) \\\\ \\\\ &=& \\ln 2 - \\ln \\left( 1 + \\tan x \\right) \\end{array}$')
+                        with cright:
+                            st.write('')
+                            st.write('')
+                            st.write('')
+                            st.write('')
+                            st.write('Do đó')
+                            st.write('$\\qquad \\qquad \\begin{array}{rcl} I &=& \\displaystyle \\int_0^{\\pi / 4} \\left( \\ln 2 - \\ln \\left( 1 + \\tan x \\right) \\right) dx \\\\ \\\\ &=& \\displaystyle \\quad \\dfrac{\\pi \\cdot \\ln 2}{4} \\, - \\, I \\end{array}$')
+                            st.write('dẫn đến')
+                            st.write('$\\qquad \\qquad \\qquad \\qquad \\quad 2I \\; = \\; \\dfrac{\\pi \\cdot \\ln 2}{4}$')
+                            st.write('Vậy')
+                            st.write('$\\qquad \\qquad \\qquad \\qquad \\quad \\boxed{I \\; = \\; \\dfrac{\\pi \\cdot \\ln 2}{8} }$')
 
         with st.expander('**:green[Câu 4]**'):
-            c1, c2 = st.columns([1, 3], gap='medium')
+            c1, c2 = st.columns([1, 2], gap='large')
             with c1:
                 st.write('Tính')
                 st.write('$\\qquad \\qquad \\displaystyle \\dfrac{d}{dx} \\left( \\sinh x + \\cosh x \\right) dx$')
+                trig_key = f"see_answer_{level}_{topic}_4"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    st.write('**:green[SOLUTION]**')
+                    st.write('$\\quad$ Nhắc lại định nghĩa một số hàm **:red[hyperbolic]** được sử dụng trong bài này qua các hàm mũ $e^x$ và $e^{-x},$')
+                    st.write('$\\qquad \\qquad \\boxed{\\sinh x = \\dfrac{e^x - e^{-x}}{2}}\\;$ và $\\; \\boxed{\\cosh x = \\dfrac{e^x + e^{-x}}{2}}$')
+                    with c2:
+                        st.write('')
+                        st.write('Đầu tiên, ta có')
+                        st.write('$\\qquad \\qquad \\dfrac{d}{dx} \\left( \\sinh x \\right) \\; = \\; \\dfrac{d}{dx} \\left( \\dfrac{e^x - e^{-x}}{2} \\right) \\; = \\; \\dfrac{1}{2} \\cdot \\dfrac{d}{dx} \\left( e^{x} - e^{-x} \\right) \\; = \\; \\dfrac{1}{2} \\cdot \\left( e^{x} + e^{-x} \\right) \\; = \\; \\cosh x$')
+                        st.write('tương tự,')
+                        st.write('$\\qquad \\qquad \\dfrac{d}{dx} \\left( \\cosh x \\right) \\; = \\; \\dfrac{d}{dx} \\left( \\dfrac{e^x + e^{-x}}{2} \\right) \\; = \\; \\dfrac{1}{2} \\cdot \\dfrac{d}{dx} \\left( e^{x} + e^{-x} \\right) \\; = \\; \\dfrac{1}{2} \\cdot \\left( e^{x} - e^{-x} \\right) \\; = \\; \\sinh x$')
+                        st.write('Do đó,')
+                        st.write('$\\qquad \\qquad \\qquad \\qquad \\qquad \\qquad \\boxed{\\dfrac{d}{dx} \\left( \\sinh x + \\cosh x \\right) dx \\; = \\; \\sinh x + \\cosh x}$')
 
         with st.expander('**:green[Câu 5]**'):
-            c1, c2 = st.columns([1, 3], gap='medium')
+            c1, c2 = st.columns([1, 2], gap='medium')
             with c1:
                 st.write('Tính')
-                st.write('$\\qquad \\quad \\displaystyle \\int_1^3 \\dfrac{dx}{e^x - 1} dx$')
+                st.write('$\\qquad \\qquad \\qquad \\displaystyle I \\; = \\;\\int_1^3 \\dfrac{dx}{e^x - 1} dx$')
+                trig_key = f"see_answer_{level}_{topic}_5"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    st.write('**:green[SOLUTION]**')
+                    st.write('Bài toán sẽ trở nên dễ dàng nếu bạn nhìn thấy cách :blue[biến đổi hàm dưới dấu tích phân]')
+                    st.write('$\\qquad \\qquad \\quad \\color{Blue} \\boxed{\\dfrac{1}{e^x - 1} = \\dfrac{e^{-x}}{1 - e^{-x}} \\quad \\forall x \\in (1, 3)}$')
+                    st.write('trước khi **:red[đặt ẩn phụ]**')
+                    st.write('$\\qquad \\qquad \\qquad \\qquad \\qquad \\color{Red} \\boxed{t = 1 - e^{-x}}$')
+                    with c2:
+                        st.write('')
+                        st.write('')
+                        st.write('Lúc này, ta có')
+                        st.write('$\\qquad \\qquad \\qquad \\qquad \\qquad dt = e^{-x} dx$')
+                        st.write('''
+                                    Tiếp theo, đổi cận tích phân:
+                                    - Khi $x = 1 \\quad \\Longrightarrow \\; t = 1 - e^{-1} = \\dfrac{e-1}{e}$
+                                    - Khi $x = 3 \\quad \\Longrightarrow \\; t = 1 - e^{-3} = \\dfrac{e^3-1}{e^3}$
+                                ''')
+                        st.write('Do đó')
+                        st.write('$\\qquad \\qquad \\quad \\begin{array}{rcl} I \\; = \\; \\displaystyle \\int_{ (e-1)/e }^{ (e^3 - 1)/e^3 } \\dfrac{1}{t} \\, dt \\; = \\; \\ln \\left( \\dfrac{e^3 - 1}{e^3} \\right) - \\ln \\left( \\dfrac{e - 1}{e} \\right) &=& \\ln \\left( \\dfrac{e^3 - 1}{e^3} \\cdot \\dfrac{e-1}{e} \\right) \\\\ \\\\ &=& \\ln \\left( \\dfrac{e^3-1}{e-1} \\right) - \\ln e^2 \\; = \\; \\boxed{\\ln \\left( e^2 + e + 1 \\right) \\, - \\, 2} \\end{array}$')
 
         with st.expander('**:green[Câu 6]**'):
-            c1, c2 = st.columns([1, 2.5], gap='medium')
+            c1, c2 = st.columns([1.21, 2.44], gap='medium')
             with c1:
                 st.write('Tính')
-                st.write('$\\qquad \\qquad \\quad \\displaystyle \\iint_{D} \\left( x + 2y \\right) dx dy$')
+                st.write('$\\qquad \\qquad \\qquad \\displaystyle I \\; = \\; \\iint_{D} \\left( x + 2y \\right) dx dy$')
                 st.write('trong đó')
-                st.write('$\\quad D = \\lbrace (x,y) \\in \\mathbb{R}^2 : x > 0, \\; y > 0 \\; x + y < 3 \\rbrace$')
+                st.write('$\\qquad D = \\lbrace (x,y) \\in \\mathbb{R}^2 : x > 0, \\; y > 0, \\; x + y < 3 \\rbrace$')
+                trig_key = f"see_answer_{level}_{topic}_6"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    st.write('**:green[SOLUTION]**')
+                    st.write('Từ định nghĩa của $D$, ta được:')
+                    st.write('$\\qquad \\qquad \\boxed{0 < x < 3} \\quad$ và $\\quad \\boxed{0 < y < 3 - x}$')
+                    with c2:
+                        st.write('')
+                        st.write('')
+                        st.write('Ta có')
+                        st.write('$\\qquad \\qquad \\begin{array}{rcl} I \\; = \\; \\displaystyle \\int_0^3 \\int_0^{3-x} (x + 2y) \\, dy \\, dx &=& \\displaystyle \\int_0^3 \\left( \\int_0^{3-x} (x+2y) \\, dy \\right) dx \\\\ \\\\ &=& \\displaystyle \\int_0^3 \\left( xy + y^2 \\right) \\Big \\vert_{0}^{3-x} dx \\\\ \\\\ &=& \\displaystyle \\int_0^3 \\left( x(x+3) + (x + 3)^2 \\right) dx \\\\ \\\\ &=& \\displaystyle \\int_0^3 (9 - 3x) \\, dx \\\\ \\\\ &=& \\boxed{\\dfrac{27}{2}} \\end{array}$')
 
         with st.expander('**:green[Câu 7]**'):
             c1, c2 = st.columns([1, 2.5], gap='medium')
@@ -3462,13 +3808,13 @@ elif topic == 'Set theory & Modulo':
                     st.write("Muốn sau khi bỏ $a$ khỏi $A$ và bỏ $b$ khỏi $B$ thì hai trung bình bằng nhau, ta giải:")
                     st.latex(r"""
                                 \begin{cases}
-                                \dfrac{S_A - a}{n_A - 1} = \mu_A \\[8pt]
-                                \dfrac{S_B - b}{n_B - 1} = \mu_B
+                                    \dfrac{S_A - a}{n_A - 1} = \mu_A \\[8pt]
+                                    \dfrac{S_B - b}{n_B - 1} = \mu_B
                                 \end{cases}
-                                \implies
+                                    \implies
                                 \begin{cases}
-                                a = S_A - 1013 \times 1011 = 1 \\[6pt]
-                                b = S_B - 1012 \times 1011 = 2024
+                                    a = S_A - 1013 \times 1011 = 1 \\[6pt]
+                                    b = S_B - 1012 \times 1011 = 2024
                                 \end{cases}
                             """)
                     st.success("Vậy đáp án là **A. (1, 2024)**")
@@ -3576,12 +3922,61 @@ elif topic == 'Giải tích phức':
             with c1:
                 st.write('Tìm $z \\in \\mathbb{C}$ thỏa')
                 st.write('$\\qquad \\quad \\begin{cases} \\left \\vert z - (2 + i) \\right \\vert = \\sqrt{10} \\\\ \\\\ \\qquad z \\cdot \\overline{z} \\quad = \\quad 25 \\end{cases}$')
+                trig_key = f"see_answer_{level}_{topic}_2"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+
+                if see_answer:
+                    st.write('**:green[SOLUTION]**')
+                    st.write('''
+                                $\\quad$ Đặt 
+                                
+                                $\\qquad \\qquad \\qquad z = x + iy$ 
+                                
+                                với $x, y \\in \\mathbb{R}$
+                            ''')
+                    with c2:
+                        st.write('')
+                        st.write('')
+                        st.write('')
+                        st.write(r'''
+                                    Khi đó:
+
+                                    $\qquad \qquad \quad \begin{cases} z \cdot \overline{z} = x^2 + y^2 \\ \\ z - (2+i) = (x-2) + i(y-1) \end{cases} \quad$
+                                    $\Longrightarrow \quad \begin{cases} \qquad x^2 + y^2 \quad = \quad 25 \\ \\ \sqrt{(x-2)^2 + (y-1)^2} = \sqrt{10} \end{cases}$
+                                    $\Longrightarrow \quad \begin{cases} \quad x^2 + y^2 \quad = \quad 25 \\ \\ \; x^2 + y^2 - 4x - 2y + 5 = 10 \end{cases}$
+
+                                    từ đó, ta được
+                                ''')
+                        st.write("$\\qquad \\qquad \\qquad \\quad \\quad \\begin{cases} \\; x^2 + y^2 \\; = \\; 25 \\\\ \\\\ \\; 4x + 2y \\; = \\; 20 \\end{cases} \\quad \\Longrightarrow \\quad \\begin{cases} \\; x^2 + y^2 \\; = \\; 25 \\\\ \\\\ \\; y \\; = \\; 10 - 2x \\end{cases} \\quad \\Longrightarrow \\quad \\begin{cases} \\quad y \\; = \\; 10 - 2x \\\\ \\\\ \\; x^2 - 8x + 15 \\, = \\, 0 \\end{cases} \\quad \\Longrightarrow \\quad \\begin{array}{c} (x,y) = (3, 4) \\\\ \\text{hoặc} \\\\ (x,y) = (5, 0) \\end{array}$")
+                        st.write('Do đó, $\\boxed{z = 5}$ hoặc $\\boxed{z = 3 + 4i}$')
 
         with st.expander('**:green[Câu 3]**'):
-            c1, c2 = st.columns([1, 3])
+            c1, c2 = st.columns([1, 3.33], gap='medium')
             with c1:
                 st.write('Tính $\\left \\vert z_1 \\right \\vert^3 + \\left \\vert z_2 \\right \\vert^3$, biết rằng $z_1, z_2$ là các nghiệm của')
                 st.write('$\\qquad \\qquad \\quad z^2 + 2z + 10 \\, = \\, 0$')
+                trig_key = f"see_answer_{level}_{topic}_3"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+
+                if see_answer:
+                    with c2:
+                        st.write('**:green[SOLUTION]**')
+                        cleft, cright = st.columns([1, 3], gap='medium')
+                        with cleft:
+                            st.write('Ta có')
+                            st.write('$\\qquad \\qquad \\quad \\Delta \\; = \\; -9$')
+                            st.write('nên')
+                            st.write('$\\qquad \\qquad z_{1, 2} \\; = \\; -1 \\pm 3i$')
+                        with cright:
+                            st.write('''
+                                        Khi đó,
+
+                                        $\\qquad \\qquad \\qquad \\qquad \\qquad |z_1| \\; = \\; |z_2| \\; = \\; \\sqrt{10}$
+
+                                        như vậy
+
+                                        $\\qquad \\qquad \\qquad \\qquad \\quad \\boxed{|z_1|^3 + |z_2|^3 \\, = \\, 20 \\sqrt{10}}$
+                                    ''')
 
         with st.expander('**:green[Câu 4]**'):
             c1, c2 = st.columns([1, 3])
