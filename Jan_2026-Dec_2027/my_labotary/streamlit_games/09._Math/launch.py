@@ -104,17 +104,35 @@ if topic == "zMixed multipletopics":
 
         with st.expander("**:green[Câu 2]**"):
             st.write('Từ bốn số $6,7,8,9$; hãy tìm cặp số có $2$ chữ số khác nhau sao cho tích đó là lớn nhất')
-            c1, c2 = st.columns([1.2, 3], gap='medium')
-            with c1:                
+            st.write('--------')
+            c1, c2 = st.columns([0.8, 2.88], gap='large')
+            with c1:
                 trig_key = f"see_answer_{level}_{topic}_2"
                 see_answer = st.button("Xem lời giải", key=hash(trig_key))
                 if see_answer:
-                    with c2:
-                       st.write('**:green[SOLUTION]**')
+                    st.write('''
+                                **:green[SOLUTION]**
 
+                                $\\quad$ Để tích của hai số có hai chữ số đạt giá trị lớn nhất, ta ưu tiên chọn hai chữ số lớn nhất là 
+                                $9$ và $8$ làm chữ số **:blue[hàng chục]**.
+                            ''')
+                    with c2:
+                        cleft, cright = st.columns([2, 3], gap='medium')
+                        with cleft:
+                            st.write('Do đó, hai số cần tìm có dạng:')
+                            st.write(r'$\qquad \qquad \begin{cases} \; X = \overline{9a} = 90 + a\\[4pt] \; Y = \overline{8b} = 80 + b \end{cases}$')
+                            st.write(r'trong đó $a, b \in \lbrace 6, 7 \rbrace$')
+                            st.write('- Nếu sử dụng phương pháp vét cạn ngay lúc này ta sẽ nhận được cặp số cần tìm là:')
+                            st.write(r'$\qquad \qquad \qquad \color{Green} \boxed{X=96} \;$ và $\; \color{Green} \boxed{Y=87}$')
+                        with cright:
+                            st.write('- Còn nếu **:red[điên rồ]** hơn (không muốn dò tìm so sánh), lưu ý rằng mục đích của chúng ta là xác định')
+                            st.write(r'$\qquad \qquad \qquad \displaystyle \argmax_{a, b \in \lbrace 6, 7 \rbrace } \; (X \cdot Y) = (7200 + ab) + \argmax_{a, b \in \lbrace 6, 7 \rbrace } \; (90b + 80a)$')
+                            st.write(r'$\qquad$ Như vậy, điều này tương đương với tìm $a, b$ sao cho')
+                            st.write(r'$\qquad \qquad \qquad \qquad \qquad \qquad \qquad (90a + 80b) \to \max$')
+                            st.write(r'$\qquad$ Do đó, $a$ phải đạt giá trị lớn nhất trong tập giá trị còn lại nên $\boxed{a = 7, \; b = 6}$')
 
         with st.expander('**:green[Câu 3]**'):
-            c1, c2 = st.columns([1.2, 3], gap='medium')
+            c1, c2 = st.columns([1, 3], gap='medium')
             with c1:
                 st.write("""
                             A pedestrian starts walking from town A to town B. At the same time, another pedestrian starts walking from town B to town A. 
@@ -124,27 +142,93 @@ if topic == "zMixed multipletopics":
                             How many hours had each walked before passing each other?
                         """,
                         unsafe_allow_html=True)
+                trig_key = f"see_answer_{level}_{topic}_3"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    with c2:
+                        st.write('**:green[SOLUTION]**')
+                        cleft, cright = st.columns([2.1, 1])
+                        with cleft:
+                            st.write(r"""
+                                        Let 
+                                        - $v_A, v_B$ be the velocities of the persons departing from towns A and B, respectively.
+                                        - $t$ be the time interval from when both people start until they meet at noon (12:00) at some place, denoted $C$
+                                    """)
+                            st.write("Then")
+                            st.latex(r" \left. \begin{array}{ccl} s_{AC} &=& v_A \cdot t &=& 4 v_B \\ s_{BC} &=& 9 \cdot v_A &=& t \cdot v_B \end{array} \right\rbrace \quad \Rightarrow \quad t = 6 ")
+                        with cright:
+                            img_path = Path(__file__).parent / "assets" / "zMultp/easy" / f"pic_03.png"
+                            if img_path.exists():
+                                st.image(img_path)
+                            st.success("So, the starting time is at **6:00**")
 
         with st.expander('**:green[Câu 4]**'):
-            c1, c2 = st.columns([1.1, 3], gap='medium')
+            c1, c2 = st.columns([6, 1], gap='medium')
             with c1:
                 st.write("""
                             Two boats are crossing the river from opposite sides. 
                             - When they first meet, they are 720 feet from the near shore.
                             - When they reach the opposite shores, they stop for 10 minutes and cross the river again, but this time they meet 400 ft from the far shore. 
 
-                            How wide is the river?""",
-                        unsafe_allow_html=True)
+                            How wide is the river?
+
+                            -------
+                        """, unsafe_allow_html=True)
+            with c2:
+                st.write('')
+                st.write('')
+                trig_key = f"see_answer_{level}_{topic}_4"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+
+            if see_answer:
+                cleft, cright = st.columns([1.2, 1.9], gap='large')
+                with cleft:
+                    st.write(r""" 
+                                **:green[SOLUTION]**
+                                
+                                Let
+                                - $d$ is the width of the river
+                                - $t_1$ is the time that 2 boats meet in the first time
+                                - $v_A, v_B$ is the speed of boat which started from A, B in the first time respectively
+                            """)
+                    img_path = Path(__file__).parent / "assets" / "zMultp/easy" / f"pic_04.png"
+                    if img_path.exists():
+                        st.image(img_path)                    
+                with cright:
+                    st.write("Then")
+                    st.write(r"$\qquad \qquad \qquad \qquad \qquad \qquad \qquad t_1 = \dfrac{720}{v_A} = \dfrac{d - 720}{v_B} \quad \Rightarrow \quad \dfrac{v_A}{v_B} \, = \, \dfrac{d}{d - 720}$")
+                    st.write("Since they reach the opposite shores, they stop for 10 minutes and cross the river again, but this time they meet 400 ft from the far shore, then")
+                    st.latex(r" \left\lbrace \begin{array}{l} \left\lbrace \begin{array}{ccl}  t_{2, A} &=& \dfrac{d}{v_A} + 10 + \dfrac{400}{v_A} &=& 10 + \dfrac{400 + d}{v_A} \\ \\ t_{2, B} &=& \dfrac{d}{v_B} + 10 + \dfrac{d - 400}{v_B} &=& 10 + \dfrac{2d - 400}{v_B} \end{array} \right. \\ \quad t_{2,A} \quad = \quad t_{2, B} \end{array} \right. \; \Rightarrow \; \frac{v_A}{v_B} = \frac{d+400}{2d-400} ")
+                    st.success(r"Therefore, the width of the river is $1280$ ft.")
 
         with st.expander('**:green[Câu 5]**'):
-            c1, c2 = st.columns([1.2, 3], gap='medium')
+            c1, c2 = st.columns([1, 4], gap='medium')
             with c1:
                 st.write("What is the `minimal natural number` that ends with digit 4 such that moving its last digit to the first position (i.e. 1234 => 4123) increases it exactly `fourfold`?")
+                trig_key = f"see_answer_{level}_{topic}_5"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    with c2:
+                        st.write('**:green[SOLUTION]**')
+                        cleft, cright = st.columns([7, 8])
+                        with cleft:
+                            st.write("Denote that:")
+                            st.write(r"- $N$ is the `smallest number` that we want to find")
+                            st.write(r"- $x$ is the number formed by all digits of $N$ except the `last digit 4`")
+                            st.write(r"- $M$ is the number which be changed the `last digit (4)`")
+                            st.write(r"- $k$ is is the number of digits in $x$")
+                        with cright:
+                            st.write("Then we have these following relations:")
+                            st.write(r"$\qquad \left \lbrace \begin{array}{c} N &=& 10 x + 4 \\ M &=& 4 N &=& 4 \cdot 10^k + x \end{array} \right. \; \Rightarrow \; 39 x = 4*10^k - 16$")
+                            st.write(r"By arguments of the smallest-number, we will find the smallest $k$ such that satisfied the modulo of $39$, and we found $k = 5$, which implies that")
+                            st.write(r'$\qquad \qquad \qquad \qquad \qquad x = (4*10^5 - 16)/39 = 10256$')
+                            st.success(r"Therefore $N = 102564$")
 
         with st.expander('**:green[Câu 6]**'):
-            c1, c2 = st.columns([1.2, 3], gap='medium')
+            c1, c2 = st.columns([1, 3], gap='medium')
             with c1:
-                st.write("Find all possible 2 positive integers $a, b$ such that $ \\dfrac{1}{a} + \\dfrac{1}{b} = \\dfrac{1}{17}$")
+                st.write("Find all possible 2 positive integers $a, b$ such that")
+                st.write('$\\qquad \\qquad \\qquad \\dfrac{1}{a} + \\dfrac{1}{b} = \\dfrac{1}{17}$')
 
         with st.expander('**:green[Câu 7]**'):
             c1, c2 = st.columns([1.2, 3], gap='medium')
@@ -545,7 +629,7 @@ elif topic == 'DSA':
                         st.success('Như vậy, giá trị của $S = S_{100}$ sẽ là $2500 - 2 \\times 50 = 2400.$')
 
         with st.expander("**:green[Câu 3]**"):
-            c1, c2 = st.columns([1, 2], gap='medium')
+            c1, c2 = st.columns([0.9, 2.38], gap='large')
             with c1:
                 st.write('''
                         What is the value of the variable A after running the following program?
@@ -567,7 +651,48 @@ elif topic == 'DSA':
                 see_answer = st.button("Xem lời giải", key=hash(trig_key))
                 if see_answer:
                     with c2:
-                        st.write("**:green[SOLUTION]**")
+                        cleft, _, cright, _ = st.columns([2.88, 0.1, 2.44, 0.1], gap='small')
+                        with cleft:
+                            st.write("**:green[SOLUTION]**")
+                            st.write(r'''
+                                        Nhìn vào thuật toán, ý tưởng sẽ tương đương với luồng sau:
+                                        - Cho các số chạy từ $B=2$ đến $29$
+                                        - Đếm xem có bao nhiêu số nguyên tố
+                                        - Cứ mỗi lần xuất hiện số nguyên tố thì giá trị của $A$ được tăng thêm $81$
+
+                                        Dễ dàng thấy được có $n = 10$ số nguyên tố trong khoảng $[2, 29]$, gồm:
+
+                                        $\qquad \qquad \qquad \qquad 2, 3, 5, 7, 11, 13, 17, 19, 23, 29$
+
+                                        Mà giá trị ban đầu của $A = 0$, như vậy sau khi kết thúc chương trình, 
+                                        
+                                        Do đó:
+
+                                        $\qquad \qquad \qquad \qquad \qquad \boxed{A = n \cdot 81 = 810}$
+                                    ''')
+                        with cright:
+                            st.write(''' 
+                                        Ta sẽ mô phỏng nó hoàn toàn với Python với script đầy đủ như sau:
+                                        ```python
+                                        A = 0
+                                        B = 2
+
+                                        def is_prime(n):
+                                            if n < 2:
+                                                return False
+                                            for i in range(2, int(n ** 0.5) + 1):
+                                                if n % i == 0:
+                                                    return False
+                                            return True
+
+                                        while B < 30:
+                                            if is_prime(B):
+                                                A += 81
+                                            B += 1
+
+                                        print(A)
+                                        ```
+                                    ''')
 
         with st.expander("**:green[Câu 4]**"):
             c1, c2 = st.columns([1.75, 3], gap='medium')
@@ -1105,7 +1230,7 @@ if topic == "Lượng giác":
 elif topic == 'Graph theory':
     if level == 'Dễ':
         with st.expander('**:green[Câu 1]**'):
-            c1, c2 = st.columns([2, 3.2], gap='medium')
+            c1, c2 = st.columns([1, 2], gap='large')
             with c1:
                 st.write('A city is composed of 3 parallel east-west streets and 4 parallel north-south streets:')
                 st.markdown("""
@@ -1147,17 +1272,36 @@ elif topic == 'Graph theory':
                 st.write(''' 
                             - There are 12 intersections and 17 street segments. 
                             - A policeman needs to visit every street segment, but he wants to take the shortest path. 
-                            The policeman can start at any intersection, and he can only traverse streets, going from one intersection to another.
+                            - The policeman can start at any intersection, and he can only traverse streets, going from one intersection to another.
 
                             How many street segments are there in the shortest path that visits each street segment at least once? 
                         ''')
+                trig_key = f"see_answer_{level}_{topic}_1"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
             with c2:
                 cleft, cright = st.columns([3, 5])
-                with cleft:
-                    trig_key = f"see_answer_{level}_{topic}_1"
-                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
-
                 if see_answer:
+                    with cleft:
+                        st.write(r'''
+                                    **:green[SOLUTION]**
+
+                                    We have $6$ **:green[odd-degree vertices]** 
+                                    
+                                    $\qquad \qquad E, H, B, C, J, K$
+                                    
+                                    with $12$ intersections (look at the image on the right)
+
+                                    Euller said: :blue["Only if all vertex are even degree, Eulerian path is possible, this is, 
+                                    cross one side once."], and we have 6 odd-degree vertices
+
+                                    To find an Euler path in this graph, we must **:blue[add two edges]** to connect two pairs of neighbour 
+                                    odd-vertex so they become even-degree vertex.
+
+                                    Therefore, the final answers is 
+                                    
+                                    $\qquad \qquad \qquad \color{Blue} \boxed{17 + 2 = 19}$
+                                ''')
+
                     with cright:
                         img_path = Path(__file__).parent / "assets" / "graph_theory/easy" / f"pic_01.png"
                         if img_path.exists():
@@ -1484,54 +1628,251 @@ elif topic == "Giới hạn":
                             st.write('Như vậy,')
                             st.write('$\\qquad \\qquad \\qquad \\qquad \\displaystyle \\lim_{n \\to \\infty} \\left( \\dfrac{n-3}{n+3} \\right)^n \\, = \\, \\lim_{n \\to \\infty} \\left( 1 - \\dfrac{6}{n+3} \\right)^n \\, = \\, e^{-6}$')
 
-        with st.expander('**:green[Câu 2]**'):
-            c1, c2 = st.columns(2)
+        with st.expander("**:green[Câu 2 (L'Hopital rule)]**"):
+            c1, c2 = st.columns([1.2, 4], gap='large')
             with c1:
-                st.write('Tính $\\displaystyle \\lim_{x \\to 0} \\dfrac{\\exp({x^2}) - \\cos x}{x^2}$')
+                st.write('Tính:')
+                st.write('$\\qquad \\quad \\displaystyle L = \\lim_{x \\to 0} \\dfrac{\\exp({x^2}) - \\cos x}{x^2}$')
                 trig_key = f"see_answer_{level}_{topic}_2"
                 see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    st.write('**:green[SOLUTION]**')
+                    st.write(r"""
+                                Nhắc lại **:blue[quy tắc L'Hopital (L'Hopital rule)]** khi tính giới hạn của :orange[dạng vô định] từ tỷ số
+                                của $2$ hàm số $f(x), g(x)$ như $\dfrac{0}{0}$ hoặc $\dfrac{\infty}{\infty}$
+                            """)
+                    with c2:
+                        cleft, cright = st.columns([1.7, 3.2], gap='medium')
+                        with cleft:
+                            st.write(r'''
+                                        Theo đó, nếu $f, g$ là các hàm số thỏa mãn các điều kiện sau:
+                                        - $f, g$ là các hàm liên tục và khả vi
+                                        - $f(a) = g(a) = 0$ hoặc $f(a) = g(a) = \infty$
+                                        - $g'(x) \neq 0$
+                                        - $\lim_{x \to a} \dfrac{f'(x)}{g'(x)}$ tồn tại
+
+                                        thì
+
+                                        $\qquad \qquad \qquad \displaystyle \boxed{\lim_{x \to a} \dfrac{f(x)}{g(x)} = \lim_{x \to a} \dfrac{f'(x)}{g'(x)} }$
+                                    ''')
+                        with cright:
+                            st.write(r'''
+                                        Trong bài toán này, ta đặt:
+                                        - $f(x) = \exp({x^2}) - \cos x \; \Rightarrow \; f'(x) = 2x e^{x^2} + \sin x \; \Rightarrow \; f^{''}(x) = 2(2x^2 + 1)e^{x^2} + \cos x$ 
+                                        - $g(x) = x^2 \quad \Longrightarrow \quad g'(x) = 2x \quad \Longrightarrow \quad g^{''}(x) = 2$
+
+                                        Lúc này
+
+                                        $\qquad \qquad \qquad \qquad f'(0) = g'(0) = 0 \quad$ nhưng $\quad f''(0)=3, \; g''(0) = 2$
+
+                                        do đó,
+
+                                        $\qquad \qquad \qquad \qquad \qquad \color{Blue} \displaystyle \boxed{L = \lim_{x \to 0} \dfrac{f'(x)}{g'(x)} = \lim_{x \to a} \dfrac{f''(x)}{g''(x)} = \dfrac{3}{2}}$
+                                    ''')
 
         with st.expander('**:green[Câu 3]**'):
-            c1, c2 = st.columns(2)
+            c1, c2 = st.columns([1, 4.6], gap='large')
             with c1:
-                st.write('Tính $\\displaystyle \\lim_{x \\to \\infty} \\dfrac{\\log (\\sin x)}{\\log x}$')
+                st.write('Tính:')
+                st.write('$\\qquad \\qquad \\displaystyle \\lim_{x \\to 0} \\left( x^2 \\, \\sin \\dfrac{1}{x^2} \\right)$')
+                st.write("mà không cần dùng đến L'Hopital. ")
                 trig_key = f"see_answer_{level}_{topic}_3"
                 see_answer = st.button("Xem lời giải", key=hash(trig_key))
 
+                if see_answer:
+                    with c2:
+                        cleft, cright = st.columns([3, 2], gap='medium')
+                        with cleft:
+                            st.write('**:green[SOLUTION]**')
+                            st.write(r'''
+                                        **:blue[Định lý giới hạn kẹp]** (hay còn được biết đến với tên :blue[Squeeze Theorem / Sandwich property]). 
+                                        
+                                        Cho các hàm số liên tục $f, g, h$ xác định trên miền $I$; giả sử tồn tại $L$ sao cho:
+                                        
+                                        $\qquad \qquad \quad g(x) \leq f(x) \leq h(x)$ 
+                                        
+                                        và 
+                                        
+                                        $\qquad \qquad \quad \displaystyle \lim_{x \to a} h(x) = \lim_{x \to a} g(x) = L$ 
+
+                                        thì
+
+                                        $\qquad \qquad \qquad \qquad \qquad \qquad \displaystyle \lim_{x \to a} f(x) = L$
+                                    ''')
+                        with cright:
+                            st.write('Ta có')
+                            st.write(r'$\qquad \qquad \quad -1 \; \leq \; \sin \left( \tfrac{1}{x^2} \right) \; \leq \; 1$')
+                            st.write('dẫn đến')
+                            st.write(r'$\qquad \qquad -x^2 \; \leq \; x^2 \sin \left( \tfrac{1}{x^2} \right) \; \leq \; x^2$')
+                            st.write('Mà')
+                            st.write(r'$\qquad \qquad \qquad \displaystyle \lim_{x \to 0} (-x^2) = \lim_{x \to 0} x^2 = 0$') 
+                            st.write('Vậy')
+                            st.write(r'$\qquad \qquad \qquad \displaystyle \boxed{\lim_{x \to 0} \left( x^2 \, \sin \dfrac{1}{x^2} \right) = 0}$')
+
         with st.expander('**:green[Câu 4]**'):
-            c1, c2 = st.columns(2)
+            c1, c2 = st.columns([1, 4.11], gap='large')
             with c1:
-                st.write('Tính $\\displaystyle \\lim_{x \\to 0} \\dfrac{\\sin x - \\tan x}{x^3}$')
+                st.write('Tính')
+                st.write('$\\qquad \\qquad \\displaystyle \\lim_{x \\to 0} \\dfrac{\\sin x - \\tan x}{x^3}$')
                 trig_key = f"see_answer_{level}_{topic}_4"
                 see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    with c2:
+                        cleft, cmid, cright = st.columns([1.8, 3.9, 3.2], gap='medium')
+                        with cleft:
+                            st.write(r"""
+                                        **:green[SOLUTION]**
+
+                                        Đặt:
+                                        - $f(x) = \sin x - \tan x$
+                                        - $g(x) = x^3$
+                                    """)
+                        with cmid:
+                            st.write(r"""
+                                        Khi đó
+                                        - $f'(0) = g'(0) = 0$
+                                        - $f''(0) = g''(0) = 0$
+                                        - $f'''(x) = \dfrac{-4 \sin^2 x - \cos^5 x - 2}{\cos^4 x} \quad$ và $\quad g'''(x) = 6$
+                                    """)
+                        with cright:
+                            st.write('')
+                            st.write("Áp dụng quy tắc L'Hopital, ta được")
+                            st.write(r"$\qquad \displaystyle \boxed{\lim_{x \to 0} \dfrac{\sin x - \tan x}{x^3} = \lim_{x \to 0} \dfrac{f'''(0)}{g'''(0)} = \dfrac{-1}{2} }$")
 
         with st.expander('**:green[Câu 5]**'):
-            c1, c2 = st.columns(2)
+            c1, c2 = st.columns([0.9, 4.11], gap='medium')
             with c1:
-                st.write('Tính $\\displaystyle \\lim_{n \\to \\infty} \\left( \\sum_{k=1}^n \\dfrac{1}{k(k+1)} \\right)$')
+                st.write('Tính:')
+                st.write('$\\qquad \\quad \\displaystyle \\lim_{n \\to \\infty} \\left( \\sum_{k=1}^n \\dfrac{1}{k(k+1)} \\right)$')
+                trig_key = f"see_answer_{level}_{topic}_5"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    with c2:
+                        cleft, cmid, cright = st.columns([0.8, 2, 0.7], gap='medium')
+                        with cleft:
+                            st.write('**:green[SOLUTION]**')
+                            st.write(r'Đặt $\displaystyle  S_n \; = \; \sum_{k=1}^n \; a_k$, trong đó:')
+                            st.write(r'$\qquad a_k \; = \; \dfrac{1}{k(k+1)}$')
+                            st.write('Khi đó, $S_n$ là chuỗi hội tụ nên giới hạn (của tổng chuỗi) này tồn tại.')
+                        with cmid:
+                            st.write('')
+                            st.write('Hơn nữa, ta thấy rằng')
+                            st.write(r'$\qquad \qquad \qquad \qquad \qquad a_k \; = \; \dfrac{1}{k} - \dfrac{1}{k+1} \quad \forall k \geq 1, \; k \in \mathbb{N}$')
+                            st.write('suy ra,')
+                            st.write(r'$\qquad \displaystyle \sum_{k=1}^n \dfrac{1}{k(k+1)} \, = \, \left( 1 - \dfrac{1}{2} \right) + \left( \dfrac{1}{2} - \dfrac{1}{3} \right) + \cdots + \left( \dfrac{1}{n} - \dfrac{1}{n+1} \right) \; = \; \dfrac{n}{n+1}$')
+                        with cright:
+                            st.write('')
+                            st.write('')
+                            st.write('Do đó:')
+                            st.write(r'$\qquad \color{Blue} \displaystyle \boxed{ \lim_{n \to \infty} S_n \; = \; 1 }$')
 
     elif level == 'Khó':
         with st.expander('**:green[Câu 1]**'):
-            c1, c2 = st.columns(2)
+            c1, c2 = st.columns([1, 4.5], gap='large')
             with c1:
-                st.write('Tính $\\displaystyle \\lim_{n \\to \\infty} \\left( \\sum_{k=1}^n \\dfrac{k^2}{n^3} \\right)$')
+                st.write('Tính')
+                st.write('$\\qquad \\displaystyle \\lim_{n \\to \\infty} \\left( \\sum_{k=1}^n \\dfrac{k^2}{n^3} \\right)$')
+                trig_key = f"see_answer_{level}_{topic}_1"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    with c2:
+                        cleft, cright = st.columns([6, 5.6], gap='medium')
+                        with cleft:
+                            st.write('**:green[SOLUTION]**')
+                            st.write('Ta thấy rằng $n^3$ bên trong tổng chuỗi hoàn toàn độc lập với $k$, do đó:')
+                            st.write(r'$\qquad \qquad \qquad \displaystyle \sum_{k=1}^n \dfrac{k^2}{n^3} = n^{-3} \cdot \left( \sum_{k=1}^n k^2 \right) \; = \; \dfrac{n (n+1) (2n + 1)}{6n^3}$')
+                            st.write('bởi đẳng thức sau (dễ dàng chứng minh được bằng phương pháp quy nạp)')
+                            st.write(r'$\qquad \qquad \qquad \qquad \quad \displaystyle \sum_{k=1}^n \, k^2 \; = \; \dfrac{n(n+1)(2n+1)}{6}$')
+                        with cright:
+                            st.write('')
+                            st.write('Mà')
+                            st.write(r'$\qquad \displaystyle \lim_{n \to \infty} \dfrac{n (n+1) (2n + 1)}{6n^3} \, = \, \dfrac{1}{6} \cdot \lim_{n \to \infty} \left( 1 + \dfrac{1}{n} \right) \cdot \left( 2 + \dfrac{1}{n} \right) \, = \, \dfrac{1}{3}$')
+                            st.write('Do đó')
+                            st.latex(r'\displaystyle \boxed{\lim_{n \to \infty} \sum_{k=1}^n \dfrac{k^2}{n^3} \; = \; \dfrac{1}{3}}')
 
         with st.expander('**:green[Câu 2]**'):
-            c1, c2 = st.columns(2)
+            c1, c2 = st.columns([1, 5], gap='large')
             with c1:
-                st.write('Tính $\\displaystyle \\lim_{n \\to \\infty} \\left( \\sum_{k=1}^n \\dfrac{k^3}{n^4} \\right)$')
+                st.write('Tính')
+                st.write('$\\qquad \\displaystyle \\lim_{n \\to \\infty} \\left( \\sum_{k=1}^n \\dfrac{k^3}{n^4} \\right)$')
+                trig_key = f"see_answer_{level}_{topic}_2"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    with c2:
+                        st.write('**:green[SOLUTION]**')
+                        cleft, cright = st.columns([6, 5.6], gap='medium')
+                        with cleft:
+                            st.write(r'''
+                                        Bằng lập luận tương tự như câu 1 phía trên, tuy nhiên ở đây ta có một thay đổi nhỏ trong đắng thức:
+
+                                        $\qquad \qquad \qquad \qquad \quad \displaystyle \sum_{k=1}^n \, k^3 \; = \; \dfrac{n^2(n+1)^2}{4}$
+                                    ''')
+                        with cright:
+                            st.write('Do đó (cũng với các thủ thuật tương tự), ta được:')
+                            st.latex(r'\displaystyle \boxed{\lim_{n \to \infty} \sum_{k=1}^n \dfrac{k^3}{n^4} \; = \; \dfrac{1}{4}}')
 
     elif level == 'Cực khó':
         with st.expander('**:green[Câu 1]**'):
-            st.write("Below is a list of asymptotic complexities of eight functions, each with input of length N:")
-            options = [ "A. O(N^3)", "B. O(Log(N))", "C. O(Sqrt(N))", "D. O(N * log(N))", 
-                        "E. O(2^N)", "F. O(N^N)", "G. O(N!)", "H. O(Log(Log(N)))"] 
-            columns = st.columns(4)
-            for i, col in enumerate(columns):
-                with col:
-                    st.write(options[2 * i])
-                    st.write(options[2 * i + 1])
-            st.write("Sort the functions by order of growth, with slower-growing functions first. Your solution should be a sequence of letters corresponding to the functions above. For example, `BACFDEHG`. ")
+            c1, c2 = st.columns([1.8, 5], gap='medium')
+            with c1:
+                st.write("Below is a list of asymptotic complexities of eight functions, each with input of length N:")
+                c11, c12 = st.columns(2, gap='small')
+                with c11:
+                    st.write('''
+                                - A. O(N^3)
+                                - C. O(Sqrt(N))
+                                - E. O(2^N)
+                                - G. O(N!)
+                            ''')
+                with c12:
+                    st.write('''
+                                - B. O(Log(N))
+                                - D. O(N * log(N))
+                                - F. O(N^N)
+                                - H. O(Log(Log(N)))
+                            ''') 
+                st.write("""
+                            Sort the functions by order of growth, with slower-growing functions first. 
+                            
+                            Your solution should be a sequence of letters corresponding to the functions above. 
+                            
+                            For example, `BACFDEHG`.
+                        """)
+                trig_key = f"see_answer_{level}_{topic}_1"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    with c2:
+                        cleft, cright = st.columns([2.44, 3.2], gap='medium')
+                        with cleft:
+                            st.write('**:green[SOLUTION]**')
+                            st.write("- Đầu tiên, ta có nhóm hội tụ cực nhanh (mũ và lũy thừa)")
+                            st.latex(r"n^n \; \gg \; n! \; \gg \; 2^n \; \gg \; n^3")
+                            st.write("- Kế đến (nhóm hội tụ xung quanh bậc tuyến tính),") 
+                            st.latex(r"n^3 \; \gg \; n*\log(n) \; \gg \; \sqrt{n}")
+                            st.write("- Cuối cùng (nhóm hội tụ chậm dưới bậc căn thức),") 
+                            st.latex(r"\sqrt{n} \; \gg \; \log(n) \; \gg \; \log(\log n)")
+                            st.success("Do đó, thứ tự sắp xếp đúng (tăng dần) sẽ là **HBCDAEGF**")
+                        with cright:
+                            st.write(r'''
+                                        Thật vậy, 
+                                        - Vì $n > k, \; \forall k = \overline{1, n}$ nên do đó tích của chúng 
+                                        
+                                        $\qquad \qquad \displaystyle \left( \prod_{k=1}^n \, n \right) \; > \; \left( \prod_{k=1}^n \, k \right) \Rightarrow \boxed{n^n \; \gg \; n!}$
+                                        
+                                        - Ngoài ra, dễ dàng thấy được 
+                                        
+                                        $\qquad \quad \boxed{n! \; > \; 2^n, \quad n \geq 4} \;$ và $\; \boxed{2^n \; > \; n^3, \quad \forall n \geq 10}$
+                                        - Hơn nữa, vì $n > \sqrt{n}$ và $n > \log n$ với mọi $n > 0$ nên hiển nhiên
+                                        
+                                        $\qquad \qquad \qquad \boxed{n^3 \; \gg \; n \cdot \log n} \;$ và $\; \boxed{n*\log(n) \; \gg \; \sqrt{n}}$
+                                        - Cuối cùng, dùng L'Hoptial ta thấy 
+
+                                        $\qquad \qquad \displaystyle \lim_{n \to \infty} \dfrac{\sqrt{n}}{\log n} \; = \; \lim_{n \to \infty} \dfrac{1 / (2\cdot\sqrt{n})}{1 / n} = \infty \quad \Rightarrow \quad \boxed{\sqrt{n} \; \gg \; \log n}$
+
+                                        và bằng tính đơn điệu của hàm $\log$
+
+                                        $\qquad \qquad \qquad \displaystyle x \, > \, \log x, \quad \forall x \quad \Rightarrow \quad \boxed{\log(n) \; \gg \; \log(\log n)}$
+                                    ''')
 
 elif topic == "XSTK":
     if level == "Dễ":
@@ -3047,11 +3388,9 @@ elif topic == "Brainteaster":
                         st.image(img_path)
 
                 with cright:
+                    st.write('So, we need to find')
+                    st.write(r'$\qquad \qquad \qquad \left[ \begin{array}{c} \; \vert 6 t - 0.5 t \vert &=& \dfrac{\pi}{2} + 2k\pi \\ \\ \; \vert 6 t - 0.5 t \vert &=& \dfrac{3\pi}{2} + 2k\pi \end{array} \right. \quad , \qquad k \in \mathbb{Z}, \quad t \in \left[ \underset{00:00}{\underbrace{0}} \; , \; \underset{23:59}{\underbrace{1439}} \right]$')
                     st.write(r"""
-                                So, we need to find
-
-                                $\qquad \qquad \qquad \left[ \begin{array}{c} \; \vert 6 t - 0.5 t \vert &=& \dfrac{\pi}{2} + 2k\pi \\ \\ \; \vert 6 t - 0.5 t \vert &=& \dfrac{3\pi}{2} + 2k\pi \end{array} \right. \quad , \qquad k \in \mathbb{Z}, \quad t \in \left[ \underset{00:00}{\underbrace{0}} \; , \; \underset{23:59}{\underbrace{1439}} \right]$
-
                                 where $t$ is the `timestamp in minutes` from `00:00` to `23:59`. 
                                 
                                 Now, convert the `left-hand-side` to `radian`, we have
@@ -3059,13 +3398,12 @@ elif topic == "Brainteaster":
                                 $\qquad \qquad \qquad \qquad \qquad \vert 6 \, t - 0.5 \, t \vert \; = \; \left| (5.5) \cdot \dfrac{\pi}{180} \right| \cdot t \; = \; \dfrac{11 \pi }{360} \cdot t$
 
                                 Therefore, the `equation` becomes
-
-                                $\qquad \qquad \qquad \left[ \begin{array}{ccl} t &=& \dfrac{180 + 720 k}{11} \qquad [ \; 22 \text{ solutions } ] \\ \\ t &=& \dfrac{540 + 720 k}{11} \qquad [ \; 22 \text{ solutions } ] \end{array} \right. \qquad , \; k \in \mathbb{Z}, \quad t \in [0, 1439]$
                             """)
+                    st.write(r"$\qquad \qquad \qquad \left[ \begin{array}{ccl} t &=& \dfrac{180 + 720 k}{11} \qquad [ \; 22 \text{ solutions } ] \\ \\ t &=& \dfrac{540 + 720 k}{11} \qquad [ \; 22 \text{ solutions } ] \end{array} \right. \qquad , \; k \in \mathbb{Z}, \quad t \in [0, 1439]$")
                     st.success(r"Hence, the number of times formed a right angle is $44$.")
 
         with st.expander('**:green[Câu 2]**'):
-            c1, c2 = st.columns([1, 3])
+            c1, c2 = st.columns([2, 7], gap='large')
             with c1:
                 st.write("""
                             If 
@@ -3076,6 +3414,24 @@ elif topic == "Brainteaster":
                         
                             then what three-digit string corresponds to **:yellow[YELLOW]**?
                         """)
+                trig_key = f"see_answer_{level}_{topic}_2"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    with c2:
+                        st.write('**:green[SOLUTION]**')
+                        cleft, cright = st.columns([3.5, 2], gap='medium')
+                        with cleft:
+                            st.write(r"- We know that :violet[PURPLE] is combined between :red[RED] and :blue[BLUE], then which operator $F$ will be satisfied this?")
+                            st.write(r"$\qquad \qquad \qquad \qquad \text{AND}(110, 101) = 100 \quad \text{XNOR}(110, 101) = 100$")
+                            st.write("By the logical operations above, then we have **AND** vs **XNOR**. So next we must select which one is valid based on the assumption **WHITE** *is combined by 3 basic colors :red[RED], :green[GREEN], :blue[BLUE]*, now we must find :green[GREEN] ")
+                            st.write(r"- Fisrtly, suppose that $F$ is **AND** operator, and GREEN = $xyz$, then ")
+                            st.write(r"$\qquad \qquad \qquad 000 = \text{AND}( 101, 110, xyz ) \Rightarrow \; xyz \in \lbrace 011, 010, 001 \rbrace$")
+                        with cright:
+                            st.write("So we will skip this case")
+                            st.write(r"- Next, suppose that $F$ is *XNOR* operator, and GREEN = $xyz$, then ")
+                            st.write(r"$\qquad \qquad 000 = \text{XNOR}( 101, 110, xyz )$")
+                            st.write(r'$\qquad \quad \Rightarrow \; xyz = 011$')
+                            st.success("Hence, **YELLOW** is **XNOR(BLUE, GREEN) = 010**") 
 
         with st.expander('**:green[Câu 3]**'):
             c1, c2 = st.columns([1, 3])
@@ -3093,7 +3449,7 @@ elif topic == "Brainteaster":
 
     elif level == 'Khó':
         with st.expander('**:green[Câu 1]**'):
-            c1, c2 = st.columns([1, 3])
+            c1, c2 = st.columns([1, 3], gap='medium')
             with c1:
                 st.write("""
                             A sultan has captured 50 wise men. He has a glass currently standing bottom down. 
@@ -3106,6 +3462,39 @@ elif topic == "Brainteaster":
 
                             Design a strategy that lets the wise men go free.
                         """, unsafe_allow_html=True)
+                trig_key = f"see_answer_{level}_{topic}_1"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    with c2:
+                        st.write('**:green[SOLUTION]**')
+                        cleft, cright = st.columns([7, 9], gap='medium')
+                        with cleft:
+                            st.write("""
+                                        For the strategy to work, one wise man, let's call him the **spokesman**, will state that *everyone has been called*. 
+                                        
+                                        Then, what does that tell us?
+                                        - 1. All the other 49 wise men are equivalent (symmetric)
+                                        - 2. The spokesman will be different
+                                    """)
+                            img_path = Path(__file__).parent / "assets" / "br_logical/hard" / f"pic_01.png"
+                            if img_path.exists():
+                                st.image(img_path)
+
+                        with cright:
+                            st.write("So naturally those 49 equivalent wise men SHOULD act in the same way and the spokesman SHOULD act differently")
+                            st.success(r"""
+                                            And here is our strategies:
+                                            
+                                            $\diamond$ Everyone of 49 wisemen                            
+                                            - **SHOULD flip** the glass **upside down** the **first time** that he sees the glass `bottom down`                          
+                                            - and DO-NOTHING if the glass is already `upside down` or he has flipped the glass once.
+                                            
+                                            $\diamond$ The spokesman 
+                                            - **SHOULD flip** the glass **bottom down** each time he sees tha glass `upside down`
+                                            - and **DO NOTHING** if the glass is already `bottom-down`
+                                            
+                                            After he does the $49^{\text{th}}$ flip, that meant all 49 wisemen have been called, then he can declare that all the wiseman have been called
+                                        """)
 
 elif topic == 'Dãy & chuỗi số':
     if level == 'Dễ':
@@ -3979,29 +4368,165 @@ elif topic == 'Giải tích phức':
                                     ''')
 
         with st.expander('**:green[Câu 4]**'):
-            c1, c2 = st.columns([1, 3])
+            c1, c2 = st.columns([1, 3], gap='medium')
             with c1:
                 st.write('Tìm Im$(z)$ biết rằng')
                 st.write('$\\qquad \\quad \\overline{z} \\, = \\, \\left( \\sqrt{2} + i \\right)^2 \\cdot \\left( 1 - i \\sqrt{2} \\right)$')
+                trig_key = f"see_answer_{level}_{topic}_4"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    with c2:
+                        st.write("**:green[SOLUTION]**")
+                        cleft, cright = st.columns([2, 1], gap='medium')
+                        with cleft:
+                            st.write('Ta có')
+                            st.write(r'$\qquad \qquad \qquad \left( \sqrt{2} + i \right)^2 \, = \, (2 + i^2) + 2i\sqrt{2} \, = \, 1 + 2i\sqrt{2}$')
+                            st.write('suy ra')
+                            st.write(r'$\qquad \qquad \overline{z} \, = \, \left( 1 + 2i\sqrt{2} \right) \left( 1 - i\sqrt{2} \right) \, = \, 1 - i\sqrt{2} + 2i\sqrt{2} + 4 \, = \, 5 + i\sqrt{2}$')
+                        with cright:
+                            st.write('Bằng định nghĩa số phức liên hợp, ta được')
+                            st.write(r'$\qquad \qquad z \; = \; 5 - i\sqrt{2}$')
+                            st.write(r'Do đó, phần ảo Im$(z) = -\sqrt{2}$')
 
         with st.expander('**:green[Câu 5]**'):
             c1, c2 = st.columns([1, 3])
             with c1:
                 st.write('Tính $\\left \\vert \\overline{z} + i z \\right \\vert$ biết rằng')
                 st.write('$\\qquad \\qquad \\overline{z} \\, = \\, \\dfrac{\\left( 1 - i \\sqrt{3} \\right)^3}{1 - i}$')
+                trig_key = f"see_answer_{level}_{topic}_5"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    with c2:
+                        st.write("**:green[SOLUTION]**")
+                        cleft, cright = st.columns(2, gap='medium')
+                        with cleft:
+                            st.write('Dễ thấy rằng')
+                            st.write(r'$\qquad \begin{array}{rcl} \left( 1 - i \sqrt{3} \right)^3 &=& 1 - 3i \sqrt{3} + 3 \cdot (i \sqrt{3})^2 - (i \sqrt{3})^3 \\[6pt] &=& 1 - 3i \sqrt{3} - 9 + 3i\sqrt{3} \\[6pt] &=& -8 \end{array}$')
+                            st.write('suy ra')
+                            st.write(r'$\qquad \qquad \overline{z} \, = \, \dfrac{-8}{1 - i} \, = \, \dfrac{-8 \cdot (1 + i)}{1 - i^2} \; = \; -4 - 4i$')
+                        with cright:
+                            st.write('Do đó')
+                            st.write(r'$\qquad \qquad \qquad \quad z = -4 + 4i$')
+                            st.write('và')
+                            st.write(r'$\qquad \qquad \qquad \overline{z} + iz \; = \; -8 - 8i$')
+                            st.write('Như vậy')
+                            st.write(r'$\qquad \qquad \qquad \boxed{\color{Green} \Big\vert \overline{z} + i z \Big\vert = 8 \sqrt{2}}$')
 
     elif level == 'Trung bình':
-        with st.expander('**:green[Câu 1]**'):
-            c1, c2 = st.columns([1, 4])
+        with st.expander("**:green[Câu 1 (hàm giải tích - Holomorphic function)]**"):
+            c1, c2 = st.columns([1.21, 2.88], gap='small')
             with c1:
-                st.write('Tính $\\displaystyle \\int_{-\\infty}^{\\infty} \\dfrac{\\cos x}{x^2 + 1} dx$')
+                st.write('Cho hàm số')
+                st.write(r'$\qquad \qquad f(z) = x^2-y^2 + 2ixy + 3x + 3iy$')
+                st.write('với $z = x + iy$')
+                st.write('CMR $f$ là hàm chỉnh hình (Holomorphic function)')
+                trig_key = f"see_answer_{level}_{topic}_1"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    with c2:
+                        st.write('**:green[SOLUTION]**')
+                        cleft, cright = st.columns([2.38, 2.88], gap='medium')
+                        with cleft:
+                            st.write('**Reminder**. Mọi hàm số')
+                            st.write(r'$\qquad \qquad \qquad \quad f(x, y) \, := \, u(x, y) + i v(x, y)$')
+                            st.write('được gọi là :blue[giải tích được, hay hàm chỉnh hình (holomorphic function)] nếu nó thỏa :green[phương trình Cauchy–Riemann]')
+                            st.write(r'$\qquad \quad \qquad \qquad \quad \quad \color{Green} \begin{cases} u_x \; = \; v_y \\[5pt] u_y \; = - v_x \end{cases}$')
+                        with cright:
+                            st.write('Trở lại bài toán, với')
+                            st.write(r'$\qquad \qquad \quad u(x, y) = (x^2 - y^2 + 3x) \;$ và $\; v(x, y) = 2xy + 3y$')
+                            st.write('Khi đó')
+                            st.write(r'$\qquad \diamond \; u_x(x, y) = 2x + 3 \;$ và $\; u_y(x, y) = -2y$')
+                            st.write(r'$\qquad \diamond \; v_x(x, y) = 2y \;$ và $\; v_y(x, y) = 2x + 3$')
+                            st.write('Do đó $f$ là hàm chỉnh hình')
 
-        with st.expander('**:green[Câu 2]**'):
-            c1, c2 = st.columns([1, 4])
+        with st.expander("**:green[Câu 2 (Định lý thặng dư - Residual theorem)]**"):
+            c1, c2 = st.columns([1.4, 5], gap='medium')
             with c1:
-                st.write('Tính $\\displaystyle \\int_0^{\\infty} \\dfrac{x \\sin x}{x^2 + 4} dx$')
+                st.write('Tính:')
+                st.write(r"$\qquad \displaystyle I \, = \, \int_{-\infty}^{\infty} \dfrac{\cos x}{x^2 + 1} dx$")
+                trig_key = f"see_answer_{level}_{topic}_2"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    st.write('**:blue[Reminder 1. Công thức Euller:]**')
+                    st.write(r'$\qquad e^{iz} \, = \, \cos z + i \sin z$')
+                    img_path = Path(__file__).parent / "assets" / "complex/medium" / f"pic_03.png"
+                    if img_path.exists():
+                        st.image(img_path)
+
+                    with c2:
+                        st.write("**:green[SOLUTION]**")
+                        cleft, cmid, cright = st.columns([1, 0.8, 1], gap='medium')
+                        with cleft:
+                            st.write(r'''
+                                        **:blue[Reminder 2. Residual Theorem:]** Cho $f(z)$ là :orange[hàm giải tích] trên miền đơn liên $D$, 
+                                        ngoại trừ hữu hạn điểm kỳ dị cô lập $z_1, \ldots, z_n$
+
+                                        Giả sử $C$ là một đường cong kín, đơn, định hướng dương (ngược chiều kim đồng hồ), nằm trong $D$ và 
+                                        không đi qua các điểm kỳ dị.
+
+                                        Khi đó:
+
+                                        $\qquad \quad \boxed{ \oint_C f(z)\,dz = 2\pi i\sum_{k=1}^{n} \operatorname{Res}(f,z_k)}$
+
+                                        trong đó:
+                                        - nếu $z_0$ là điểm cực đơn (simple pole) thì
+
+                                        $\qquad \qquad \boxed{ \operatorname{Res}(f,z_0) = \lim_{z\to z_0}(z-z_0)f(z)}$
+                                    ''')
+                        with cmid:
+                            st.write('Trở lại bài toán này, đầu tiên ta có:')
+                            st.write(r'$\qquad \displaystyle \int_{\mathbb{R}} \dfrac{\cos x}{x^2 + 1} dx = \int_{\mathbb{R}} \dfrac{e^{iz}}{1 + z^2} dz$')
+                            st.write('thật vậy,')
+                            st.write(r'$\qquad \qquad \; \displaystyle \int_{\mathbb{R}} \dfrac{\sin z}{1+z^2} \, = \, 0$')
+                            st.write('vì hàm dưới dấu tích phân là :red[hàm lẻ (odd function)] nên tích phân bị triệt tiêu trên miền đối xứng.')
+                            st.write('Để áp dụng **Định lý thặng dư**, ta đặt')
+                            st.write(r'$\qquad \qquad f(z) = \dfrac{e^{iz}}{1 + z^2}$')
+                        with cright:
+                            st.write(r'$\quad$ Dễ thấy rằng $f$ có $2$ điểm kỳ dị $z_1 = i$ và $z_2 = -i$')
+                            st.write(r'- Tại $z_1 = i$, ta có:')
+                            st.write(r'$\qquad \qquad \begin{array}{rcl} \operatorname{Res}(f, i) &=& \displaystyle \lim_{z\to i}(z-i)f(z) \\[5pt] &=&  \displaystyle \lim_{z\to i} \dfrac{e^{iz}}{z + i} \; = \; \dfrac{e^{-1}}{2i} \end{array}$')
+                            st.write(r'- Với $z_2 = -i$, thì $z_2$ **không nằm trong nửa đường tròn phía trên mặt phẳng phức**, do đó **không được tính vào tổng residue**')
+                            st.write(r'$\quad$ Như vậy,')
+                            st.write(r'$\qquad \qquad \qquad \boxed{I \; = \; 2 \pi i \cdot \operatorname{Res}(f, i) \; = \; \dfrac{\pi}{e}}$')
 
         with st.expander('**:green[Câu 3]**'):
+            c1, c2 = st.columns([1.21, 2.44], gap='medium')
+            with c1:
+                st.write('Tính:')
+                st.write(r'$\qquad \qquad \qquad \qquad \displaystyle \int_0^{\infty} \dfrac{1}{(x^2 + 4)(x^2 + 1)^2} dx$')
+                trig_key = f"see_answer_{level}_{topic}_3"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    st.write(r'**:blue[Reminder]**. Tính Residue với trường hợp điểm cực bậc cao (chẳng hạn $z_0$ bậc $m \geq 2$)')
+                    st.latex(r'\color{Blue} \boxed{\operatorname{Res}(f,z_0) = \frac{1}{(m-1)!} \lim_{z\to z_0} \frac{d^{m-1}}{dz^{m-1}} \left[(z-z_0)^m f(z)\right]}')
+                    with c2:
+                        cleft, cright = st.columns([1.2, 2], gap='medium')
+                        with cleft:
+                            st.write("**:green[SOLUTION]**")
+                            st.write('Xét hàm số')
+                            st.write(r'$\qquad \qquad f(z) = \dfrac{1}{(z^{2}+1)^{2}(z^{2}+4)}$')
+                            st.write(r'''
+                                        có các điểm kỳ dị:
+                                        - $z_1 = i \;$ (bậc $2$)
+                                        - $z_2 = 2i \,$ (bậc $2$)
+                                        - $z_3 = -i \,$ và $\, z_4 = -2i$ : nhưng $2$ điểm này nằm ở nửa mặt phẳng dưới (kệ mẹ nó).
+
+                                        Áp dụng định lý thặng dư:
+                                    ''')
+                            st.write(r'$\qquad \quad I = 2\pi i \Bigl( \operatorname{Res}(f,i) + \operatorname{Res}(f,2i) \Bigr).$')
+                        with cright:
+                            st.write('- Thặng dư tại cực đơn $z=2i$,')
+                            st.write(r'$\qquad \displaystyle \qquad \operatorname{Res}(f,2i) = \lim_{z\to 2i}(z-2i)f(z) = \lim_{z\to 2i} \frac{1}{(z+2i)\cdot(z^2+1)^2} = \frac{1}{36i}$')
+                            st.write(r'- Thặng dư cực bậc $m=2$ tại $z=i$, áp dụng công thức')
+                            st.write(r'$\qquad \qquad \displaystyle \operatorname{Res}(f,i) \, = \, \lim_{z\to i} \dfrac{d}{dz} \left( (z-i)^2 f(z) \right) \, = \, \lim_{z\to i} \dfrac{d}{dz} \frac{1}{(z+i)^{2}(z^{2}+4)}$')
+                            st.write(r'đặt $g(z) = \tfrac{1}{(z+i)^{2}(z^{2}+4)}$,')
+                            st.write(r"$\qquad \qquad \quad \Rightarrow \; \displaystyle g'(z) \, = \, -\frac{2(z+i)(z^{2}+4) + (z+i)^{2}\cdot 2z}{(z+i)^{4}(z^{2}+4)^{2}},$")
+                            st.write('Thay $z = i$, ta được')
+                            st.write(r"$\qquad \qquad \qquad \qquad \qquad \operatorname{Res}(f,i) \, = \, g'(i) = \dfrac{-5}{36i}$")
+                            st.write('Do đó,')
+                            st.write(r"$\qquad \displaystyle \boxed{I = 2\pi i \Bigl( \operatorname{Res}(f,i) + \operatorname{Res}(f,2i) \Bigr) = 2\pi i \cdot \left( \frac{1}{36i} + \dfrac{-5}{36i} \right) = \dfrac{-2\pi}{9} }$")
+
+        with st.expander('**:green[Câu 4]**'):
             c1, c2 = st.columns([1, 3])
             with c1:
                 st.write('Tìm giá trị $n \\in \\mathbb{N}$ nhỏ nhất để')
