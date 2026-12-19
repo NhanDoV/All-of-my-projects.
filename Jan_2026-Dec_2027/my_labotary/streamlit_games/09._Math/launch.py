@@ -3753,45 +3753,387 @@ elif topic == 'ODE & PDE':
                             st.write("$\\qquad \\qquad x = \\pm \\sqrt{y^2 + 2 \\ln y + K }$")
 
         with st.expander('**:green[Câu 3]**'):
-            st.write("Giải PTVP sau:")
-            st.write("$\\qquad \\begin{cases} u_t + 3 u_x = 1 \\\\ \\quad u(x, 0) = x^2 \\end{cases}$")
+            c1, c2 = st.columns([1.21, 2.88], gap='small')
+            with c1:
+                c1l, c1r = st.columns(2)
+                with c1l:
+                    st.write("Giải PTVP sau:")
+                    st.write("$\\qquad \\begin{cases} u_t + 3 u_x = 1 \\\\ \\quad u(x, 0) = x^2 \\end{cases}$")
+                with c1r:
+                    st.write('')
+                    st.write('')
+                    trig_key = f"see_answer_{level}_{topic}_3"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    st.write('**:blue[Reminder]**')
+                    st.write('Một cách tổng quát với phương trình có dạng')
+                    st.write(r'$\qquad u_t + a u_x = f(x,t), \qquad u(x,0)=\varphi(x)$')
+                    st.write('có **:red[nghiệm tổng quát]**:')
+                    st.write(r'$\displaystyle \color{Red} \boxed{u(x,t)=\varphi(x-at)+\int_0^t f\bigl(x-a(t-s),s\bigr)\,\mathrm{d}s}$')
+                    with c2:
+                        cleft, cright = st.columns([1.2, 2], gap='medium')
+                        with cleft:
+                            st.write('**:green[SOLUTION]**')
+                            st.write('Trở lại bài toán, thay:')
+                            st.write(r'$\qquad \quad \quad a=3 \, , \; f\equiv 1 \, , \; \varphi(x)=x^2$')
+                            st.write('ta được')
+                            st.write(r'$\qquad \begin{array}{rcl} u(x,t) &=& \displaystyle (x-3t)^2+\int_0^t 1 \, \mathrm{d}s \\[9pt] &=& \; \color{Blue} \boxed{(x \, - \, 3t)^2 \; + \; t} \end{array}$')
+                        with cright:
+                            st.write('Để chứng minh dạng nghiệm tổng quát này, ta sẽ dùng phương pháp đặc trưng:')
+                            st.write(r'$\qquad \qquad \qquad \qquad \dfrac{\mathrm{d}x}{\mathrm{d}t}=a \quad\Rightarrow\quad x-at=\xi=\text{const}.$')
+                            st.write('Do đó,')
+                            st.write(r'$\qquad \qquad \qquad \qquad \qquad \dfrac{\mathrm{d}}{\mathrm{d}t}u(\xi+at,t)=f(\xi+at,t)$')
+                            st.write(r'Lấy tích phân từ $0$ đến $t$:')
+                            st.write(r'$\qquad \qquad \qquad \quad \displaystyle u(\xi+at,t) \; = \; \varphi(\xi)+\int_0^t f(\xi+as,s)\,\mathrm{d}s.$')
+                            st.write(r'Thay $\xi=x-at$ vào công thức trên, ta được :red[nghiệm tổng quát] cần tìm.')
 
-        with st.expander('**:green[Câu 4]**'):
-            st.write("Giải PTVP sau:")
-            st.write("$\\qquad \\begin{cases} xy^{'} \\; = \\, 1 - x^2 + y^2 - x^2 y^2 \\\\ u(x, 0) = x^2 \\end{cases}$")
+        with st.expander('**:green[Câu 4. linear homogeneous 2nd-order DE with constant coef]**'):
+            c1, c2 = st.columns([0.88, 4.11], gap='small')
+            with c1:
+                st.write("Giải PTVP sau:")
+                st.write(r"$\qquad \quad f'' - 2 f' - 3 f \, = \, 0$")
+                st.write("biết rằng")
+                st.write(r"$\qquad \qquad \begin{cases} \, f(0) \, = \; 5 \\[6pt] \, f'(0) \, = \, -1 \end{cases}$")
+                trig_key = f"see_answer_{level}_{topic}_4"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    with c2:
+                        cleft, cright = st.columns([3.4, 2])
+                        with cleft:
+                            st.write("**:blue[Reminder (linear homogeneous second-order differential equation with constant coefficient)]**")
+                            st.write('Còn được biết đến với cách dịch phương trình vi phân (PTVP) tuyến tính thuần nhất với hệ số hằng')
+                            st.write('Dạng tổng quát của bài toán này:')
+                            st.write(r"$\qquad \qquad \qquad \qquad \qquad A f''(x) \, + \, B f'(x) \, + \, C f(x) \; = \; 0$")
+                            st.write(r'với $A, B, C$ là các hệ số hằng; thì ta sẽ dùng **phương pháp đặc trưng** $f(x) = \alpha e^{r x}$ để đưa nó về dạng')
+                            st.write(r'$\qquad \qquad \qquad \qquad \qquad \qquad A r^2 \, + \, B r \, + \, C \; = \; 0$')
+                            st.write(r'Nghiệm thuần nhất của PT trên sẽ được biện luận theo tam thức bậc hai $\Delta \, = \, B^2 - 4 AC$')
+                            st.write(r"""
+                                        Theo đó
+                                        - Nếu $\Delta > 0$ thì ứng với $2$ nghiệm phân biệt $r_1, r_2$ nên $f(x)$ có dạng 
+                                        
+                                        $\qquad \qquad \qquad \qquad \qquad \qquad \qquad \color{green} \boxed{\alpha_1 e^{r_1 x} + \alpha_2 e^{r_2 x}}$
+                                        - Nếu $\Delta = 0$ thì phương trình có nghiệm kép và $f(x)$ có dạng 
+                                        
+                                        $\qquad \qquad \qquad \qquad \qquad \qquad \qquad \color{blue} \boxed{\left(\alpha_1 x + \alpha_2 \right) \cdot e^{r_0 x}}$
+                                        - Nếu $\Delta < 0$ thì ta có nghiệm phức $r_1 \pm r_2 i$ nên $f(x)$ có dạng 
+                                        
+                                        $\qquad \qquad \qquad \qquad \qquad \quad \color{red} \boxed{e^{r_1 x} \cdot \left(\alpha_1 \cos (r_2 x) + \alpha_2 \sin (r_2 x) \right)}$
+                                    """)
+                        with cright:
+                            st.write('**:green[SOLUTION]**')
+                            st.write(r'$\;$ Trở lại bài toán này với')
+                            st.write(r'$\qquad \qquad \quad A = 1, \; B = -2, \; C = -3$')
+                            st.write(r'$\qquad \qquad \Rightarrow \; \Delta \, = \, B^2 - 4 AC \, = \, 16 \; > \; 0$')
+                            st.write('suy ra nghiệm đặc trưng của phương trình:')
+                            st.write(r'$\qquad \quad r^2 - 2 r - 3 \; = \; 0 \quad \Rightarrow \quad \begin{cases} r_1 = 3 \\[3pt] r_2 = -1 \end{cases}$')
+                            st.write('Do đó, nghiệm thuần nhất có dạng')
+                            st.write(r'$\qquad \qquad \qquad f(x) \; = \; \alpha_1 e^{3x} \, + \, \alpha_2 e^{-x}$')
+                            st.write('Ngoài ra,')
+                            st.write(r"$\qquad \begin{cases} f(0) = 5 \\[3pt] f'(0) = -1 \end{cases} \quad \Rightarrow \quad \begin{cases} \alpha_1 + \alpha_2 = 5 \\[5pt] 3 \alpha_1 - \alpha_2 = -1 \end{cases}$")
+                            st.write(r'Cuối cùng, ta được $\alpha_1 = 1 \;$ và $\; \alpha_2 = 4$, hay')
+                            st.write(r'$\qquad \qquad \qquad \boxed{f(x) \, = \, e^{3x} + 4e^{-x}}$')
 
-        with st.expander('**:green[Câu 5]**'):
-            st.write("Giải PTVP sau:")
-            st.write("$\\qquad f^{''} - 3 f^{'} + 2 f = 0$")
-            st.write("biết rằng $f(0) = 0$ và $f'(0) = 2$")
+        with st.expander('**:green[Câu 5 (Slope of tangent line)]**'):
+            c1, c2 = st.columns([0.92, 2.88], gap='small')
+            with c1:
+                st.write("Find the **:red[slope]** at $(2, 1)$ of the equation")
+                st.write(r"$\qquad \qquad 2xy^2 \, + \, 2 xy \, + \, x^2 y \; = \; 12$")
+                _, c, _ = st.columns([1, 2, 1])
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_5"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    with c2:
+                        cleft, cright = st.columns([1.2, 1.9], gap='large')
+                        with cleft:
+                            st.write('**:blue[Reminder]**')
+                            st.write(r'The **:red[slope of the tangent line]** to the implicit curve $\color{red} F(x,y)=0$ at $\color{red} (x_0,y_0)$ is given by:')
+                            st.write(r'$\qquad \qquad \qquad \color{red} \dfrac{dy}{dx} = -\dfrac{F_x(x_0,y_0)}{F_y(x_0,y_0)}$')
+                            st.write('where $F_x, F_y$ denote the partial derivatives of $F$ with respect to $x, y$ respectively')
+                            st.write(r'$\qquad \qquad \quad F_x = \dfrac{\partial F}{\partial x} \,$ and $\; F_y = \dfrac{\partial F}{\partial y}$')
+                            st.write(r':red[Noting that $(x_0, y_0)$ must be satisfied $F(x_0, y_0) \; = \; 0$]')
+                        with cright:
+                            st.write('**:green[SOLUTION]**')
+                            st.write('Back to this problem, let')
+                            st.write(r'$\qquad \qquad \qquad \qquad \qquad F(x, y) = 2xy^2 \, + \, 2 xy \, + \, x^2 y \, - \, 12$')
+                            st.write(r'This is easy to verify that $\color{Green} F(2, 1) = 0$. Moreover')
+                            st.write(r'$\qquad \qquad \qquad \begin{cases} F_x = 2y^2+2y+2xy \\ F_y = 4xy+2x+x^2 \end{cases} \quad \Rightarrow \quad \begin{cases} F_x(x,y) = 2y^2 + 2y + 2xy \\ F_y(x,y) = 4xy + 2x + x^2 \end{cases}$')
+                            st.write('Therefore, the slope of $F(x, y)$ at $(2, 1)$ is ')
+                            st.write(r'$\qquad \qquad \qquad \qquad \qquad \qquad \boxed{- \frac{F_x(2,1)}{F_y(2,1)} \; = \; \dfrac{-1}{2}}$')
+
+        with st.expander('**:green[Câu 6 (Integrating factor method)]**'):
+            c1, c2 = st.columns([0.8, 2.88], gap='small')
+            with c1:
+                st.write("Giải PTVP sau")
+                st.write(r"$\qquad \qquad y' \, + \, 2xy \; = \; e^{x - x^2}$")
+                st.write('với')
+                st.write(r'$\qquad \qquad \quad y(0) \; = \, -1$')
+                _, c, _ = st.columns([0.8, 2, 1])
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_6"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                cleft, cmid, cright = st.columns([5.2, 5, 5], gap='medium')
+                with cleft:
+                    st.write('**:blue[Reminder (phương pháp thừa số tích phân)]**')
+                    st.write('Dạng tổng quát:')
+                    st.write(r'$\qquad \quad \dfrac{dy}{dx} \, + \, P(x) \, y \; = \; Q(x), \quad P(x) \neq 0$')
+                    st.write('Ta sẽ nhân $2$ vế với')
+                    st.write(r'$\qquad \qquad \mu(x) \, = \, \displaystyle \exp\left( \int P(x) dx \right)$')
+                with cmid:
+                    st.write('Đặt')
+                    st.write(r'$\qquad \qquad v(x) \, = \, \mu(x) \cdot y(x)$')
+                    st.write('ta được')
+                    st.write(r"$\qquad \quad v'(x) \, = \, P(x) \, y \, + \, y' \, \mu(x)$")
+                    st.write('suy ra')
+                    st.write(r"$\qquad \begin{cases} \displaystyle v(x) \, = \, \int \mu(x) Q(x) dx \, + \, C \\[9pt] \, y \, = \, \displaystyle \dfrac{1}{\mu(x)} \left( \int \mu(x) Q(x) dx \, + \, C \right) \end{cases}$")
+                with cright:
+                    st.write('**:green[SOLUTION]**')
+                    st.write('Trở lại bài toán với')
+                    st.write(r'$\qquad \quad P(x) = 2x, \; Q(x) = e^{x - x^2}$')
+                    st.write(r'ta được $\mu(x) \, = \, e^{x^2}$ và')
+                    st.write(r'$\qquad \qquad y \; = \; e^{-x^2} \, \left( e^{x} + C \right)$')
+                    st.write(r'Thay vào $y(0) = -1$, ta được $C = -2 \,$ và')
+                    st.write(r'$\qquad \quad \; \boxed{y \; = \; e^{-x^2} \, \left( e^{x} \, - \, 2 \right)}$')
 
     elif level == 'Trung bình':
-        with st.expander('**:green[Câu 1]**'):
-            st.write("Giải PTVP sau:")
-            st.write("$\\qquad f^{''} - 2 f^{'} + f = \\sin x$")
-            st.write("biết rằng $f(0) = 0$ và $f'(0) = 2$")
+        with st.expander('**:green[Câu 1. non-linear homogeneous 2nd-order DE with constant coef]**'):
+            c1, c2 = st.columns([1, 4], gap='small')
+            with c1:
+                st.write("Giải PTVP sau:")
+                st.write("$\\qquad f^{''} - 2 f^{'} + f = \\sin x$")
+                st.write("biết rằng $f(0) = 0$ và $f'(0) = 2$")
+                _, c, _ = st.columns([0.8, 2, 1])
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_1"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    with c2:
+                        cleft, cright = st.columns([5, 6], gap='medium')
+                        with cleft:
+                            st.write('**:blue[Reminder]**')
+                            st.write('Đối với PTVP bậc $2$ dạng **:red[không thuần nhất]** với hệ số hằng')
+                            st.write(r"$\qquad \quad \quad A f''(x) + B f'(x) + C f(x) = \varphi(x)$")
+                            st.write('thì ngoại trừ :blue[nghiệm đặc trưng (NĐT)] :orange[[xem Câu 4 - level Easy]], ta cần xác định thêm :blue[nghiệm riêng] khi vế phải có dạng:')
+                            st.write(r'$\qquad \varphi(x) = e^{\alpha x} \cdot [ P_1(x) \cos \beta x + P_2(x) \sin \beta x]$')
+                        with cright:
+                            st.write(r'''
+                                        và ta có cần lưu ý trường hợp sau:
+                                        - nếu $\alpha + \beta i$ **:red[không phải NĐT]** của phương trình đặc trưng thì nghiệm riêng
+
+                                        $\qquad \qquad f_p(x) = e^{\alpha x} \cdot \left[ Q_1(x) \cos \beta x + Q_2(x) \sin \beta x \right]$
+                                        - nếu $\alpha + \beta i$ **:red[là NĐT]** từ phương trình đặc trưng thì nghiệm riêng
+
+                                        $\qquad \qquad f_p(x) = x e^{\alpha x} \cdot \left[ Q_1(x) \cos \beta x + Q_2(x) \sin \beta x \right]$
+
+                                        trong đó $P_1, Q_1$ và $P_2, Q_2$ là các đa thức có cùng bậc.
+                                    ''')
+                        st.write("**:green[SOLUTION]**")
+                        sol_left, sol_right = st.columns([2.44, 2.88], gap='medium')
+                        with sol_left:
+                            st.write(r"""
+                                        Trở lại bài toán, dễ dàng tìm được NĐT của phương trình này có dạng:
+
+                                        $\qquad \qquad \qquad \quad f_c (x) \, = \, ( c_1 x + c_2 ) e^x $
+
+                                        Hơn nữa, với $\varphi(x) = \sin x$ nên bằng đồng nhất thức, ta được
+
+                                        $\qquad \qquad \qquad \alpha = 0, \; P_1(x) = 0, \; Q_1(x) = 1$
+
+                                        do đó $\alpha$ không là nghiệm của PTĐT nên nghiệm riêng sẽ có dạng
+
+                                        $\qquad \qquad \qquad \; f_p(x) \, = \, \lambda_2 \sin x + \lambda_2 \cos x$
+
+                                        Giải phương trình
+
+                                        $\qquad \qquad f_p'' - 2f_p' + f_p \, = \, \sin x \quad \Rightarrow \quad \begin{cases} \lambda_1 = 0 \\[4pt] \lambda_2 = \tfrac{1}{2} \end{cases}$
+                                    """)
+                        with sol_right:
+                            st.write('Lúc này, nghiệm tổng quát có dạng:')
+                            st.write(r'$\qquad \qquad \qquad f(x) \, = \, f_c(x) + f_p(x) \, = \, \left( c_1 x + c_2 \right) e^x + \dfrac{1}{2} \cos x$')
+                            st.write('Kết hợp với cặp điều kiện đầu')
+                            st.write(r"$\qquad \qquad \qquad \qquad \quad \begin{cases} f'(0) = 0 \\[6pt] f''(0) = 2 \end{cases} \quad \Rightarrow \quad \begin{cases} c_1 = \dfrac{5}{2} \\[4pt] c_2 = \dfrac{-1}{2} \end{cases}$")
+                            st.write('Do đó')
+                            st.latex(r'\boxed{f(x) = \dfrac12(5x-1)e^x + \dfrac12\cos x}')
 
         with st.expander('**:green[Câu 2]**'):
-            st.write("Giải PTVP sau:")
-            st.write("$\\qquad \\begin{cases} u_t + 9 u_x \\, = \\, 1 \\\\ \\quad u(x, 0) = \\sin x \\end{cases}$")
+            c1, c2 = st.columns([1.21, 4.11], gap='small')
+            with c1:
+                st.write("Giải PTVP sau:")
+                st.write(r"$\qquad \qquad y^{'''} - 3 y^{''} - y^{'} + 3 y \; = \; 0$")
+                st.write('với điều kiện')
+                st.write(r"$\qquad \qquad \quad \begin{cases} y(0) \, = \, 0 \\[4pt] y'(0) \, = \, 0 \\[4pt] y''(0) = -8 \end{cases}$")
+                _, c, _ = st.columns([0.8, 2, 1])
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_2"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    with c2:
+                        cleft, _, cright = st.columns([1, 0.21, 2.2], gap='small')
+                        with cleft:
+                            st.write('**:green[SOLUTION]**')
+                            st.write(r'Đây tiếp tục là dạng **:orange[PTVP bậc 3 thuần nhất với hệ số hằng]**, nên ta sẽ tiếp tục sử dụng phương pháp đặc trưng $\color{Blue} y = c \cdot e^{r x}$ để đưa về PTĐT:')
+                            st.write(r'$\qquad \qquad \quad \boxed{r^3 - 3r^2 - r + 3 = 0}$')
+                            st.write('và ta dễ dàng tìm được các nghiệm đơn là')
+                            st.write(r'$\qquad \qquad \; r_1 = 1, \; r_2 = -1, \; r_3 = 3$')
+                        with cright:
+                            st.write('do đó, nghiệm đặc trưng có dạng')
+                            st.write(r'$\qquad \qquad \qquad \qquad \qquad y \; = \; c_1 \, e^{x} + c_2 \, e^{-x} + c_3 \, e^{3x}$')
+                            st.write('Kết hợp với điều kiện đầu tại $x=0$, ta được hệ')
+                            st.write(r'$\qquad \qquad \qquad \begin{cases} \; c_1 + c_2 + c_3 \; = \; 0 \\[4pt] c_1 - c_2 + 3 \, c_3 \; = \; 0 \\[4pt] c_1 + c_2 + 9 \, c_3 \; = \, -8 \end{cases} \quad \Rightarrow \quad \begin{cases} c_1 \; = \; 2 \\[4pt] c_2 \, = -1 \\[4pt] c_3 \; = \; -1 \end{cases}$')
+                            st.write(r'Do đó, nghiệm đặc trưng của PTVP đã cho là $\color{Green} \boxed{y \; = \; 2 \, e^{x} - e^{-x} - e^{3x}}$')
 
         with st.expander('**:green[Câu 3]**'):
-            st.write("Giải PTVP sau:")
-            st.write("$\\qquad y^{'''} - 3 y^{''} - y^{'} + 3 y = 0$")
+            c1, c2 = st.columns([1, 4], gap='small')
+            with c1:
+                st.write("Giải PTVP sau:")
+                st.write("$\\qquad \\begin{cases} u_t + 9 u_x \\, = \\, x \\\\ \\quad u(x, 0) = \\sin x \\end{cases}$")
+                _, c, _ = st.columns([0.8, 2, 1])
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_3"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    cleft, cright = st.columns([2.44, 2.88], gap='medium')
+                    with cleft:
+                        st.write('**:green[SOLUTION]**')
+                        st.write('Bài toán (VTVP) này cùng dạng với **:blue[Câu 3 [level Easy - ODE & PDE]]**, thì nghiệm của bài toán có dạng:')
+                        st.write(r'$\qquad \quad \displaystyle u(x,t) \; = \; \varphi(x-at)+\int_0^t f\bigl(x-a(t-s),s\bigr) \, ds$')
+                        st.write('trong đó:')
+                        st.write(r'$\qquad \qquad \qquad a = 9, \; f(x,t) = x, \; \varphi(x) = \sin x$')
+                    with cright:
+                        st.write('Ta có')
+                        st.write(r'$\qquad \qquad f \bigl( x - 9(t-s), s \bigr) \, = \, x-9(t-s) \, = \, x-9t+9s$')
+                        st.write(r'$\qquad \Rightarrow \displaystyle \int_0^t(x-9t+9s)\,ds \, = \, \Bigl[ (x-9t)s + \dfrac{9}{2} s^2\Bigr]_0^t \; = \; (x-9t)t+\dfrac{9}{2} t^2$')
+                        st.write('Do đó')
+                        st.write(r'$\qquad \qquad \qquad \qquad \qquad \boxed{u(x,t) \; = \; \sin(x-9t)+xt-\dfrac{9}{2} t^2}$')
 
     if level == 'Khó':
-        with st.expander('**:green[Câu 1]**'):
-            st.write("Giải PTVP sau:")
-            st.write("$\\qquad y^{'} = 5y + e^{-2x} y^{-2}$")
-            st.write("biết rằng $y(0) = 2$")
+        with st.expander('**:green[Câu 1. PTVP Bernoulli]**'):
+            c1, c2 = st.columns([0.89, 4.11], gap='small')
+            with c1:
+                st.write("Giải PTVP sau:")
+                st.write(r"$\qquad y^{'} = 5y + e^{-2x} y^{-2}$")
+                st.write("biết rằng")
+                st.write(r'$\qquad \qquad y(0) = 2$')
+                _, c, _ = st.columns([0.8, 2, 1])
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_1"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    cleft, cright = st.columns([3, 4], gap='medium')
+                    with cleft:
+                        st.write('**:blue[Reminder]**')
+                        st.write('PTVP Bernoulli nếu có dạng')
+                        st.write(r"$\qquad \qquad \qquad y' \, + p(x) \cdot y \; = \; q(x) \cdot y^n, \quad n \in \mathbb{R}$")
+                        st.write(r'Khi $n \neq 1$ thì ta sẽ nhân $2$ vế với $\color{Red} \boxed{(1- n)\, y^{-n}}$ để đưa nó về dạng')
+                        st.write(r"$\qquad \quad \color{Red} (1-n) \,y' \cdot y^{-n} \; + \; (1-n) \, p(x) \cdot y^{1-n} \; = \; (1-n) \, q(x)$")
+                        st.write('Khi đó, đặt')
+                        st.write(r"$\qquad \quad \quad u \; = \; y^{1-n} \quad \Rightarrow \quad u' \; = \; (1-n) \, y^{-n} \, y'$")
+                        st.write('Lúc này, PTVP đã cho sẽ trở thành dạng tuyến tính bậc nhất')
+                        st.write(r"$\qquad \qquad \quad u' + (1-n) p(x) \, u \; = \; (1-n) q(x)$")
+                        st.write('**:green[SOLUTION]**')
+                        st.write('Trong bài toán này')
+                        st.write(r'$\qquad \qquad \quad \quad n=-2, \; p(x) = -5, \; q(x) = e^{-2x}$')
+                        st.write(r'Do đó, với $\color{Red} u = y^3$, PTVP trở thành:')
+                        st.write(r"$\qquad \qquad \qquad \qquad \quad \color{Red} u' - \, 15u \; = \; 3e^{-2x} \;$")
+                    with cright:
+                        st.write(r'- Để tìm $u$, ta sẽ sử dụng **:blue[phương pháp thừa số tích phân (xem câu 6, level easy)]**.')
+                        st.write(r'$\quad$ Theo đó, nhân $2$ vế với $\; \color{Red} e^{-15x}$, ta được')
+                        st.write(r"$\qquad \qquad \qquad \qquad \qquad \quad \color{Red} e^{-15 x} \, u' \; - \; 15 \, e^{-15 x} \, u \quad = \quad 3 \, e^{-17 x}$")
+                        st.write(r"- Lúc này, đặt $\; \color{Red} v(x) = e^{-15 x} \, u(x)$, ta được")
+                        st.write(r"$\qquad \qquad \qquad \qquad \quad \color{Red} v'(x) \; = \; u'(x) \, e^{-15x} - 15e^{-15x} \, u(x) \; = \; 3 e^{-17 x}$")
+                        st.write(r'$\quad$ Suy ra')
+                        st.write(r"$\qquad \qquad \qquad \qquad \qquad \displaystyle v(x) = \int v'(x) dx \; = \; -\dfrac{3}{17} \, e^{-2 x} \, + \, C$")
+                        st.write(r"$\qquad \qquad \qquad \qquad \Rightarrow \; \color{Red} \boxed{ u(x) = e^{15x} \cdot v(x) = \dfrac{-3}{17} e^{-2x} + C e^{15 x}}$")
+                        st.write('- Như vậy,')
+                        st.write(r"$\qquad \qquad \qquad \qquad \qquad y \; = \; \sqrt[3]{u (x)} \; = \; \sqrt[3]{\dfrac{-3}{17} e^{-2x} + C e^{15 x}}$")
+                        st.write(r'$\quad$ Thay điều kiện $y(0)=2$ ta tìm được $C = \dfrac{139}{17}$ và do đó')
+                        st.write(r"$\qquad \qquad \qquad \qquad \qquad \qquad \color{Red} \boxed{y \; = \; \sqrt[3]{\dfrac{139 \, e^{15x} \, - \, 3 e^{-2x}}{17}}}$")
 
-        with st.expander('**:green[Câu 2]**'):
-            st.write("Giải PTVP sau:")
-            st.write("$\\qquad (1-x)y^{''} - xy^{'} + y = 0$")
+        with st.expander('**:green[Câu 2 (công thức Liouville)]**'):
+            c1, c2 = st.columns([1.21, 2.88], gap='medium')
+            with c1:
+                st.write("Tìm nghiệm tổng quát của:")
+                st.write(r"$\qquad (1-x) \, y'' \; - \; x \, y' \; + \; y \; \; = \; \; 0$")
+                _, c, _ = st.columns([0.8, 2, 1])
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_2"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    with c1:
+                        st.write('**:blue[Reminder (Ostrogradsky–Liouville)]**')
+                        st.write('Mọi PTVP bậc $2$ thuần nhất có dạng')
+                        st.write(r"$\qquad \qquad y'' \, + \, p(x) \, y' \, + \, q(x) y \; = \; 0$")
+                        st.write('Nếu ta đã biết một nghiệm riêng $y_1$ thì nghiệm riêng còn lại (linear independent with $y_1$) sẽ được xác định bởi')
+                        st.write(r'$\qquad \qquad y_2 = y_1 (x) \cdot \displaystyle \int \dfrac{\exp \left( - \int p(x) dx \right) }{y_1^2(x)} dx$')
+                        st.write('và nghiệm bài toán là')
+                        st.write(r'$\qquad \qquad \qquad y \, = \, C_1 y_1(x) + C_2 y_2(x)$')
+                    cleft, cright = st.columns([7, 5], gap='medium')
+                    with cleft:
+                        st.write('**:green[SOLUTION]**')
+                        st.write(r'- Đầu tiên, ta thấy rằng $\color{Red} y_1 = x$ là một nghiệm của PTVP này.')
+                        st.write(r'$\quad$ Thật vậy')
+                        st.write(r"$\qquad \quad \begin{cases} \, y_1' \; = \, 1 \\[4pt] y_1'' \, = \, 0 \end{cases} \quad \Rightarrow \quad \boxed{\begin{array}{rcl} \text{LHS} &=& (1-x) \, y_1'' \; - \; x \, y_1' \; + \; y_1 \\[4pt] & = & (1-x) \cdot 0 \, - \, x \cdot 1 \, + \, x \; = \; 0 \end{array}}$")
+                        st.write('- Tiếp theo, ta sẽ dùng công thức hạ bậc để tìm nghiệm riêng thứ hai, ta sẽ chia cả $2$ vế cho $1-x$ trong PTVP ban đầu để đưa về dạng')
+                        st.write(r"$\qquad \qquad \qquad \qquad \qquad \quad y'' \, + \, p(x) \, y' \, + \, q(x) y \; = \; 0$")
+                        st.write(r'$\quad$ trong đó')
+                        st.write(r'$\qquad \qquad \qquad \qquad \qquad p(x) \, = \, \dfrac{x}{1-x} , \; q(x) \, = \, \dfrac{1}{1 - x}$')
+                        st.write(r'$\qquad$ với giả định $\boxed{x \neq 1}$')
+                    with cright:
+                        st.write('- Lúc này, theo công thức Liouville')
+                        st.write(r'$\qquad \qquad \quad y_2 = x \cdot \displaystyle \int \dfrac{e^{-P(x)}}{x^2} dx$')
+                        st.write(r'$\quad$ với')
+                        st.write(r'$\qquad \quad P(x) \; = \; \displaystyle \int \dfrac{x}{1-x} dx \; = \; x + \ln |1-x|$')
+                        st.write(r'$\qquad \Rightarrow \quad e^{-P(x)} \; = \; \dfrac{e^{-x}}{|1-x|}$')
+                        st.write('- Do đó')
+                        st.write(r'$\qquad \qquad y_2 = x \cdot \displaystyle \int \dfrac{e^{-x}}{x^2 |1 - x|}dx$')
+                        st.write(r'$\quad$ nên nghiệm sẽ là')
+                        st.write(r'$\qquad \quad \color{Red} \boxed{y = C_1 x + C_2 x \, \displaystyle \int \dfrac{e^{-x}}{x^2 |1 - x|}dx}$')
 
-        with st.expander('**:green[Câu 3]**'):
-            st.write("Giải PTVP sau:")
-            st.write("$\\qquad y^{''} - 2x y^{'} = 4y = 0$")
+        with st.expander('**:green[Câu 3 (method of variation of parameters)]**'):
+            c1, c2 = st.columns([1.21, 2.44], gap='medium')
+            with c1:
+                st.write("Giải PTVP sau:")
+                st.write(r"$\qquad \qquad \qquad y'' - y \, = \, \dfrac{e^x}{e^x + 1}$")
+                _, c, _ = st.columns([0.8, 2, 1])
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_3"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    with c1:
+                        st.write('**:blue[Reminder]**')
+                        st.write('Giả sử PTVP bậc $2$ không thuần nhất với hệ số hằng,')
+                        st.write(r"$\qquad \quad \qquad a \, y'' \; + \; b \, y' \; + \; c \, y \; = \; f(x)$")
+                        st.write('có nghiệm đặc trưng')
+                        st.write(r'$\qquad \qquad \quad y_c(x) \; = \; \alpha_1 \, y_1(x) + \alpha_2 \, y_2(x)$')
+                        st.write('thì nghiệm riêng dưới dạng:')
+                        st.write(r'$\qquad \displaystyle y_p = -y_1 \int \dfrac{y_2 f(x)}{W(y_1, y_2)} \, dx + y_2 \int \dfrac{y_1 f(x)}{W(y_1, y_2)} \, dx$')
+                        st.write('trong đó,')
+                        st.write(r"$\qquad \qquad W(y_1, y_2) \; = \; y_1 \, y_2' - y_2 \, y_1'$")
+                    cleft, cright = st.columns([6, 5], gap='small')
+                    with cleft:
+                        st.write('**:green[SOLUTION]**')
+                        st.write('Trở lại bài toán, PTĐT có dạng')
+                        st.write(r'$\qquad \quad \qquad \qquad \quad r^2 - 1 = 0$')
+                        st.write(r'có $2$ nghiệm phân biệt $r_1 = 1 \;$ và $\; r_2 = -1$, hay')
+                        st.write(r'$\qquad \qquad y_1(x) = e^x, \;$ và $\; y_2(x) = e^{-x}$')
+                        st.write('nên nghiệm đặc trưng có dạng')
+                        st.write(r'$\qquad \quad \qquad y_c(x) \; = \; \alpha_1 \, e^{x} + \alpha_2 \, e^{-x}$')
+                        st.write('Hơn nữa, hệ số Wronski:')
+                        st.write(r'$\qquad \quad W(y_1, y_2) \; = \; e^x \cdot (-e^{-x}) \, - \, e^x \cdot e^{-x} = \; -2$')
+                        st.write('suy ra')
+                        st.write(r'$\qquad \begin{array}{rcl} \displaystyle \int \dfrac{y_2 f(x)}{W(y_1, y_2)} \, dx &=& \displaystyle \int \dfrac{1}{-2 \, (e^x + 1)} \, dx \\[9pt] &=& \dfrac{-1}{2} \displaystyle \int \left[ \dfrac{1}{e^x} - \dfrac{1}{e^x + 1} \right] \cdot e^x \, dx \\[8pt] &=& \dfrac{-1}{2} \, \ln \dfrac{e^x}{e^x + 1} \end{array}$')
+                    with cright:
+                        st.write('tương tự')
+                        st.write(r'$\quad \begin{array}{rcl}  \displaystyle \int \dfrac{y_1 f(x)}{W(y_1, y_2)} \, dx &=& \dfrac{-1}{2} \displaystyle \int \left[ 1 - \dfrac{1}{e^x + 1} \right] \cdot e^x \, dx \\[9pt] &=& \dfrac{-1}{2} \left[ e^x - \ln (e^x + 1) \right] \end{array}$')
+                        st.write('dẫn đến nghiệm tổng quát có dạng')
+                        st.write(r'$\qquad \qquad \boxed{y(x) = \alpha_1 e^x \, + \, \alpha_2 e^{-x} \, + \, y_p(x)}$')
+                        st.write('trong đó,')
+                        st.write(r'$\qquad \quad y_p = \dfrac{e^{x}}{2} \, \ln \left( \dfrac{e^x}{e^x + 1} \right) \; - \; \dfrac{ 1 - e^{-x} \ln (e^x + 1) }{2}$')
 
 elif topic == 'Vi Tích phân':
     if level == 'Dễ':
@@ -3965,50 +4307,281 @@ elif topic == 'Vi Tích phân':
                         st.write('Ta có')
                         st.write('$\\qquad \\qquad \\begin{array}{rcl} I \\; = \\; \\displaystyle \\int_0^3 \\int_0^{3-x} (x + 2y) \\, dy \\, dx &=& \\displaystyle \\int_0^3 \\left( \\int_0^{3-x} (x+2y) \\, dy \\right) dx \\\\ \\\\ &=& \\displaystyle \\int_0^3 \\left( xy + y^2 \\right) \\Big \\vert_{0}^{3-x} dx \\\\ \\\\ &=& \\displaystyle \\int_0^3 \\left( x(x+3) + (x + 3)^2 \\right) dx \\\\ \\\\ &=& \\displaystyle \\int_0^3 (9 - 3x) \\, dx \\\\ \\\\ &=& \\boxed{\\dfrac{27}{2}} \\end{array}$')
 
-        with st.expander('**:green[Câu 7]**'):
-            c1, c2 = st.columns([1, 2.5], gap='medium')
+        with st.expander('**:green[Câu 7 (khả vi Fréchet)]**'):
+            c1, c2 = st.columns([1.21, 2.44], gap='small')
             with c1:
-                st.write('Khảo sát tính khả vi Fréchet tại $x_0 = (0, 0)$ của hàm số')
-                st.write('$\\qquad \\displaystyle f(x_1, x_2) = \\begin{cases} \\dfrac{x_1 x_2}{x_1^2 + x_2^2} & (x_1, x_2) \\neq (0, 0) \\\\ 0 & (x_1, x_2) = (0, 0) \\end{cases}$')
+                st.write('Khảo sát tính khả vi Fréchet tại $(x, y) = (0, 0)$ của hàm số')
+                st.write(r'$\qquad \quad \displaystyle f(x, y) = \begin{cases} \; \dfrac{x \, y}{x^2 + y^2} & (x, y) \neq (0, 0) \\[9pt] \qquad 0 & (x, y) = (0, 0) \end{cases}$')
+                _, c, _ = st.columns([1,2,1], gap='medium')
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_7"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    st.write('**:blue[Reminder [Khảo sát khả vi Fréchet của $f$ tại $u_0 = (x_0, y_0)$]]**')
+                    st.write('Tính')
+                    st.write(r'$\qquad \quad \varepsilon(h) \, = \, \dfrac{f(u + h) - f(u_0) - h \, \left( \nabla f(u_0) \right)^T }{\Vert \vec{h} \Vert}$')
+                    st.write(r"""
+                                khi đó, 
+                                - nếu $L = 0$ thì $f$ :blue[khả vi] tại $u_0$
+                                - nếu $L \neq 0$ thì $f$ **:red[không]** khả vi tại $u_0$
 
-        with st.expander('**:green[Câu 8]**'):
+                                trong đó:
+
+                                $\qquad \qquad \qquad \displaystyle L = \lim_{\vec{h} \to \vec{0}} \varepsilon(h)$
+                            """)
+
+                    with c2:
+                        st.write('**:green[SOLUTION]**')
+                        cleft, cright = st.columns([5, 6], gap='medium')
+                        with cleft:
+                            st.write('- Bước 1. Tính các đạo hàm riêng của $f$ tại $u_0$, ta có')
+                            st.write(r'$\qquad \quad \begin{array}{rlc} \dfrac{\partial f}{\partial x} (u_0) &=& \displaystyle \lim_{u\to 0} \dfrac{f(u_0 + u\cdot (1, 0))- f(u_0)}{u} \\[8pt] &=& \displaystyle \lim_{u \to 0} \dfrac{f(u, 0) - f(0, 0)}{u} \qquad \\[9pt] &=& 0 \end{array}$')
+                            st.write(r'$\qquad$ và tương tự')
+                            st.write(r'$\qquad \quad \begin{array}{rlc} \dfrac{\partial f}{\partial y} (u_0) &=& \displaystyle \lim_{u\to 0} \dfrac{f(u_0 + u\cdot (0, 1))- f(u_0)}{u} \\[8pt] &=& \displaystyle \lim_{u \to 0} \dfrac{f(0, u) - f(0, 0)}{u} \qquad \\[9pt] &=& 0 \end{array}$')
+                            st.write(r'$\quad$ do đó')
+                            st.write(r'$\qquad \qquad \quad \nabla f(u_0) = \left( \dfrac{\partial f}{\partial x} (u_0), \dfrac{\partial f}{\partial y} (u_0) \right) = (0, 0)$')
+                            st.write(r'$\qquad \forall h=(h_1, h_2) \in \mathbb{R}^2$ suy ra $\color{Red} \boxed{h \, \left( \nabla f(u_0) \right)^T = 0}$')
+                        with cright:
+                            st.write(r'- Bước 2. Xác định công thức tường minh $\varepsilon (h),$ ta có:')
+                            st.write(r'$\qquad \quad \begin{array}{rcl} \varepsilon(h) &=& \dfrac{f(u_0 + h) - f(u_0) - h \, \left( \nabla f(u_0) \right)^T}{\Vert h \Vert} \\[12pt] &=& \dfrac{f(h_1, h_2)-f(0,0)-0}{\sqrt{h_1^2 + h_2^2}} \\[12pt] &=& \dfrac{h_1 \, h_2}{(h_1^2 + h_2^2)^{3/2}} \end{array}$')
+                            st.write(r'- Bước 3. Ta xét dãy $h_n = \left( \tfrac{1}{n}, \tfrac{1}{n} \right)$, ta thấy rằng:')
+                            st.write(r'$\qquad \qquad \quad \; \displaystyle \lim_{n \to \infty} \varepsilon (h_n) \, = \, \lim_{n \to \infty} \dfrac{\tfrac{1}{n} \cdot \tfrac{1}{n}}{\left(\tfrac{1}{n^2} +\tfrac{1}{n^2}\right)^{3/2}} \, = \, \infty$')
+                            st.write(r'$\quad$ nhưng $h_n \to (0,  0)$ hay')
+                            st.write(r'$\qquad \qquad \qquad \displaystyle \boxed{ L \, = \, \lim_{h \to (0,0)} \varepsilon (h) \, = \, \lim_{n \to \infty} \varepsilon (h_n) \, \neq \, 0 }$')
+                            st.write('Như vậy, $f$ không khả vi Fréchet tại $(0, 0).$')
+
+        with st.expander('**:green[Câu 8 (polar coordinate)]**'):
             c1, c2 = st.columns([1, 3], gap='medium')
             with c1:
                 st.write('Tính')
-                st.write('$\\qquad \\quad \\displaystyle \\iint_{D} \\left( x^2 + y^2 \\right) dx dy$')
+                st.write('$\\qquad \\qquad \\displaystyle I \\; = \\; \\iint_{D} \\left( x^2 + y^2 \\right) dx \\, dy$')
                 st.write('trong đó')
-                st.write('$\\qquad D = \\lbrace (x,y) \\in \\mathbb{R}^2 : x^2 + y^2 < 1 \\rbrace$')
+                st.write('$\\qquad D = \\lbrace (x,y) \\in \\mathbb{R}^2 : 0 < x^2 + y^2 < 1 \\rbrace$')
+                _, c, _ = st.columns([1,2,1], gap='medium')
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_8"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    cleft, cright = st.columns([2, 3], gap='medium')
+                    with cleft:
+                        st.write('**:green[SOLUTION]**')
+                        st.write('Bằng cách đổi biến **:blue[tọa độ cực (polar coordinate)]**')
+                        st.write(r'$\qquad \qquad \qquad \begin{cases} x \; = \; r \, \cos \varphi \\[3pt] y \; = \; r \, \sin \varphi  \end{cases}$')
+                        st.write('khi đó, miền $D$ được biến đổi thành')
+                        st.write(r'$\qquad A = \big\lbrace (r, \varphi) \, : \; r \in [0, 2\pi], \quad \varphi \in (0, 1) \big\rbrace$')
+                    with cright:
+                        st.write('và')
+                        st.write(r'$\qquad \quad \quad \quad \displaystyle \iint_D f(x, y) \, dx \, dy \; = \; \iint_A f(r \cos \varphi, r \sin \varphi) \cdot r \, dr \, d \varphi$')
+                        st.write('Thay $f(x, y) = x^2 + y^2$, ta được')
+                        st.write(r"$\qquad \qquad \begin{array}{rcl} I &=& \displaystyle \iint_{D} \left( x^2 + y^2 \right) \, dx \, dy \\[9pt] &=& \displaystyle \iint_{A} r^2 \cdot r \; dr \, d\varphi \; = \; \int_0^{2\pi} \int_0^1 r^3 dr \, d\varphi \; = \; \boxed{\dfrac{\pi}{2}} \end{array}$")
 
         with st.expander('**:green[Câu 9]**'):
-            c1, c2 = st.columns([1, 2.44], gap='medium')
+            c1, c2 = st.columns([1, 2.88], gap='medium')
             with c1:
-                st.write('Khảo sát tính khả vi Fréchet tại $x_0 = (0, 0)$ của hàm số')
-                st.write('$\\qquad \\displaystyle f(x_1, x_2) = \\begin{cases} \\dfrac{x_1 x_2}{\\sqrt{x_1^2 + x_2^2}} & (x_1, x_2) \\neq (0, 0) \\\\ 0 & (x_1, x_2) = (0, 0) \\end{cases}$')
+                st.write('Khảo sát tính khả vi Fréchet tại $(x_0, y_0) = (0, 0)$ của hàm số sau:')
+                st.write(r'$\quad \displaystyle f(x, y) = \begin{cases} \; \dfrac{x_1 x_2}{\sqrt{x^2 + y^2}} & (x, y) \neq (0, 0) \\[11pt] \quad 0 & (x, y) = (0, 0) \end{cases}$')
+                _, c, _ = st.columns([1,2,1], gap='medium')
+                with c:
+                    st.write('')
+                    trig_key = f"see_answer_{level}_{topic}_9"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    st.write('**:green[SOLUTION]**')
+                    st.write('Tham khảo câu 7 ở trên; trước tiên, ta có')
+                    st.write(r'$\qquad \qquad \begin{cases} \; \displaystyle \dfrac{\partial f}{\partial x} (0, 0) \; = \; \lim_{u \to 0} \dfrac{f(u, 0) - f(0,0)}{u} \; = \; 0 \\[9pt] \; \displaystyle \dfrac{\partial f}{\partial y} (0, 0) \; = \; \lim_{u \to 0} \dfrac{f(0, u) - f(0,0)}{u} \; = \; 0 \end{cases} \quad \Rightarrow \; \nabla f(0,0) \, = \, (0,0) \; \; \Rightarrow \; \boxed{h \cdot \nabla^T f(0,0) \, = \, 0, \quad \forall h \in \mathbb{R}^2}$')
+                    st.write(r'$\forall h = (h_1, h_2)$, thì')
+                    st.write(r'$\qquad \qquad \qquad \qquad \qquad \varepsilon(h_1, h_2) \; = \; \dfrac{f(h_1, h_2) - f(0,0) - (h_1, h_2) \cdot (0, 0)^T }{\sqrt{h_1^2 + h_2^2}} \; = \; \dfrac{h_1 \, h_2}{h_1^2 + h_2^2}$')
+                    st.write(r'Xét dãy $h_n = \left( \tfrac{1}{n}, \tfrac{1}{n} \right)$, thì lần nữa $h_n \to (0, 0)$ khi $n \to \infty$ nhưng $\; \color{Red} \displaystyle \boxed{\lim_{n \to \infty} \varepsilon \left( \tfrac{1}{n}, \tfrac{1}{n} \right) \; = \; \lim_{n \to \infty} \dfrac{\tfrac{1}{n} \cdot \tfrac{1}{n} }{\tfrac{1}{n^2} + \tfrac{1}{n^2} } \; = \; \dfrac{1}{2}}$')
+                    st.write('Do đó $f$ không khả vi Fréchet tại $ (0, 0)$')
 
         with st.expander('**:green[Câu 10]**'):
-            c1, c2 = st.columns([1, 2.44], gap='medium')
+            c1, c2 = st.columns([1, 2.88], gap='medium')
             with c1:
-                st.write('Khảo sát tính khả vi Fréchet tại $x_0 = (1, 1)$ của hàm số')
-                st.write('$\\qquad \\displaystyle f(x_1, x_2) = \\begin{cases} \\dfrac{x_1 x_2}{x_1^2 + x_2^2} & (x_1, x_2) \\neq (0, 0) \\\\ 0 & (x_1, x_2) = (0, 0) \\end{cases}$')
-                st.write('và tính đạo hàm theo hướng $D_a f(x_0)$ với $\\vec{a} = (1, \\sqrt{2})$')
+                st.write('Khảo sát tính khả vi Fréchet tại $(x_0, y_0) = (1, 1)$ của hàm số sau')
+                st.write(r'$\qquad \displaystyle f(x, y) = x^2 + y^3, \quad \forall (x, y) \in \mathbb{R}^2$')
+                st.write('và tính đạo hàm theo hướng')
+                st.write(r'$\qquad \qquad \qquad \quad D_a \, f(x_0, y_0)$')
+                st.write('trong đó')
+                st.write(r'$\qquad \qquad \qquad \quad \vec{a} = (1, \sqrt{2})$')
+                _, c, _ = st.columns([1,2,0.6], gap='medium')
+                with c:
+                    st.write('')
+                    trig_key = f"see_answer_{level}_{topic}_10"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    st.write('**:green[SOLUTION]**')
+                    st.write('Ta có')
+                    st.write(r'$\qquad \qquad \qquad \qquad \qquad \nabla f(x, y) \, = \, \left( 2x, \, 3y^2 \right), \quad \forall (x, y) \in \mathbb{R}^2 \; \; \Rightarrow \; \; \nabla f(1, 1) = (2, 3)$')
+                    st.write('do đó')
+                    st.write(r'$\qquad \quad \varepsilon \, (h_1, h_2) \, = \, \dfrac{ \left[ (x_0 + h_1)^2 +(y_0 + h_2)^3 - \left( x_0^2 + y_0^3 \right) - \left( 2\, x_0 h_1 + 3\, y_0^2 h_2 \right) \right] \Big\vert_{(x_0, y_0) \, = \, (1,1)}}{\sqrt{h_1^2 + h_2^2}} \; = \, \boxed{\dfrac{h_1^2 \; + \; h_2^3 \; + \; 3 \, h_2^2 }{\sqrt{h_1^2 + h_2^2}} }, \quad \forall h=(h_1,h_2) \in \mathbb{R}^2$')
+                    st.write('Mặt khác')
+                    st.write(r'$\qquad \qquad \qquad \begin{array}{rcl} 0 \leq \vert \varepsilon(h) \vert \; = \; \dfrac{\Big\vert h_1^2 + h_2^3 + 3h_2^2 \Big\vert}{\sqrt{h_1^2 + h_2^2}} & \leq & \dfrac{\Big\vert h_1^2 \Big\vert}{\sqrt{h_1^2 + h_2^2}} + \dfrac{\Big\vert h_2^3 + 3h_2^2 \Big\vert}{\sqrt{h_1^2 + h_2^2}} \\[6pt] & \leq & \dfrac{|h_1|^2}{|h_1|} \; + \; \dfrac{\Big| h_2^3 + 3h_2^2 \Big|}{|h_2|} \; = \; |h_1| \, + \, \Big| h_2^2 + 3h_2 \Big| \; \to \, 0 \quad \text{ as } h \to (0, 0) \end{array}$')
+                    st.write('Do đó, **:red[$f$ khả vi Fréchet tại $(1, 1)$]** và')
+                    st.write(r'$\qquad \qquad \qquad \qquad \qquad \qquad \quad \color{Red} \boxed{\, D_a f(x_0, y_0) \; = \; a \cdot \nabla^T f(x_0, y_0) \, = \, \dfrac{\partial f}{\partial x}(1,1) + \sqrt{2} \cdot \dfrac{\partial f}{\partial y}(1,1) \, = \, 2 + 3\sqrt{2} \,}$')
+
+        with st.expander('**:green[Câu 11 (Tích phân Chebyshev)]**'):
+            c1, c2 = st.columns([1.21, 4.11], gap='medium')
+            with c1:
+                st.write('Tính')
+                st.write(r'$\qquad \qquad I \; = \; \displaystyle \int \dfrac{x}{\sqrt{1 + \sqrt[3]{x^2}}} \, dx$')
+                _, c, _ = st.columns([1,2,1], gap='medium')
+                with c:
+                    st.write('')
+                    trig_key = f"see_answer_{level}_{topic}_11"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    cleft, cright = st.columns([2.44, 2.88], gap='medium')
+                    with cleft:
+                        st.write("**:green[Reminder (Tích phân Chebyshev)]**")
+                        st.write("Kỹ thuật này bàn về cách đặt ẩn phụ khi tích phân có dạng")
+                        st.write(r'$\qquad \quad \quad \displaystyle \int x^{\alpha} \cdot \left( a + b \, x^{\beta} \right)^p \, dx, \quad \left( \alpha, \beta, p \in \mathbb{Q} \right)$')
+                        st.write(r'''
+                                    Theo đó:
+                                    - Nếu $\color{Red} p \in \mathbb{Z} \;$ thì ta đặt
+
+                                    $\qquad \qquad \color{Red} \boxed{x = t^k} \;$ với $k$ là mẫu số chung nhỏ nhất của $\alpha, \beta$ 
+                                    - Nếu $\color{Blue} \dfrac{\alpha + 1}{\beta} \in \mathbb{Z} \;$ thì
+
+                                    $\qquad \qquad \color{Blue} \boxed{t^{\lambda} = a + b \, x^{\beta} }, \;$ với $\lambda$ là mẫu số của $p$
+                                    - Nếu $\color{Green} \left( \dfrac{\alpha + 1}{\beta} + p \right) \in \mathbb{Z} \;$ thì
+
+                                    $\qquad \qquad \color{Green} \boxed{t^{\lambda} = \dfrac{a + b \, x^{\beta} }{x^{\beta}} } \;$ với $\lambda$ là mẫu số của $p$
+                                ''')
+                    with cright:
+                        st.write('**:green[SOLUTION]**')
+                        st.write('- Trở lại bài toán này, ta có')
+                        st.write(r'$\qquad \qquad \qquad I \; = \; \displaystyle \int x \cdot \left( 1 + x^{2/3} \right)^{-1/2} \, dx$')
+                        st.write('tương ứng với')
+                        st.write(r'$\qquad \qquad \qquad \quad \alpha = 1, \; \beta = \dfrac{2}{3}, \; p = \dfrac{-1}{2}$')
+                        st.write('- Do đó, ta sẽ đặt')
+                        st.write(r'$\qquad \quad \quad \color{Blue}{t^2 \; = \; 1 + x^{2/3}} \; \Rightarrow \; x^2 = \left( t^2 - 1 \right)^3 \; \Rightarrow \; dx = \dfrac{3t(t^2-1)^2}{x} \, dt$')
+                        st.write(r'vì $\lambda = 2$ là mẫu số trong $p = \dfrac{-1}{2}$. Cuối cùng,')
+                        st.write(r'$\qquad \begin{array}{rcl} I \; = \; \displaystyle \int \dfrac{3t \, (t^2-1)^2}{t} \, dt & = & \displaystyle 3 \int \left( t^4 - 2t^2 + 1 \right) \, dt \\[9pt] &=& \color{Blue} \boxed{\dfrac{3t^5}{5} - 2t^3 +3t + C} \end{array}$')
+
+        with st.expander('**:green[Câu 12]**'):
+            c1, c2 = st.columns([1.21, 2.88], gap='small')
+            with c1:
+                st.write('Tính')
+                st.write(r'$\quad \; I \, = \, \displaystyle \int \left( \dfrac{1}{\sqrt{x}\cdot \left(1+\sqrt[4]{x} \right)^2} + \dfrac{1}{x^4 \cdot \sqrt{1+x^2}} \right) dx$')
+                _, c, _ = st.columns([1,2,1], gap='medium')
+                with c:
+                    st.write('')
+                    trig_key = f"see_answer_{level}_{topic}_12"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    cleft, cright = st.columns([6, 5], gap='medium')
+                    with cleft:
+                        st.write(r"""
+                                    **:green[SOLUTION]**
+
+                                    - Tiếp tục sử dụng tích phân Chebyshev, ta sẽ tách $I = I_1 + I_2$, trong đó
+
+                                    $\qquad \displaystyle I_1 = \int \dfrac{1}{\sqrt{x}\cdot \left(1+\sqrt[4]{x} \right)^2} \, dx \; = \; \int x^{-1/2} \left( 1 + x^{1/4} \right)^{-2} dx$
+
+                                    và tương tự
+
+                                    $\qquad \quad \displaystyle I_2 = \int \dfrac{1}{x^4 \cdot \sqrt{1 + x^2}} \, dx \; = \; \int x^{-4} \left( 1 + x^2 \right)^{-1/2} dx$
+
+                                    - Với $I_1$, lúc này ta có các hệ số 
+
+                                    $\qquad \qquad \qquad \quad \color{Red} \boxed{\alpha_1 = \dfrac{-1}{2}, \; \beta_1 = \dfrac{1}{4}, \; p = -2}$
+
+                                    nên $p \in \mathbb{Z}$ (đây là dạng 1 đã trình bày trong Câu 11 trước đó) nên ta đặt 
+
+                                    $\qquad \qquad \qquad \quad \quad \color{Red} \boxed{x = t^4} \; \Rightarrow \begin{cases} dx = 4t^3 dt \\[4pt] \, t = \sqrt[4]{x} \end{cases}$
+
+                                    và do đó $I_1$ trở thành
+
+                                    $\qquad \begin{array}{rcl} I_1 \, = \, \displaystyle \int \dfrac{4 t^3}{t^2 (1 + t)^2} \, dt &=& \displaystyle 4 \int \left[ \dfrac{1}{1+t} -\dfrac{1}{(1+t)^2} \right] dt \\[14pt] &=& 4 \left[ \ln (1+t) - \dfrac{1}{1+t} \right] + C_1 \\[14pt] &=& \color{Red} \boxed{4 \ln(1 +\sqrt[4]{x}) -\dfrac{1}{1+\sqrt[4]{x}} + C_1} \end{array}$
+                                """)
+                    with cright:
+                        st.write(r"""
+                                    - Tương tự, $I_2$ có các hệ số
+
+                                    $\qquad \qquad \qquad \color{Green} \boxed{\alpha_2 = -4, \; \beta_2 = 2, \; p = \dfrac{-1}{2}}$
+
+                                    do đó ta sẽ đặt ẩn phụ (theo dạng 3)
+
+                                    $\qquad \qquad \color{Green} \boxed{u^2 = \dfrac{1+x^2}{x^2}} \; \Rightarrow \begin{cases} x \, dx \; = \, \dfrac{-u \, du}{(u^2-1)^2} \\[9pt] \, x^{-2} \, = \, u^2-1 \\[6pt] \, u \, = \; \dfrac{\sqrt{1+x^2}}{x} \end{cases}$
+
+                                    dẫn đến
+
+                                    $\qquad \begin{array}{rcl} I_2 & = & \displaystyle \int \left( \dfrac{1}{x^2} \right)^3 \cdot \dfrac{x}{\sqrt{1+x^2}} \cdot x \, dx \\[11pt] &=& \displaystyle \int \left( 1 - u^2 \right)^3 \cdot \dfrac{1}{u} \cdot \dfrac{-u \, du}{\left( 1-u^2 \right)^2} \\[10pt] &=& u \, - \, \dfrac{1}{3} u^3 \, + \, C \\[6pt] &=& \color{Green} \boxed{\dfrac{\sqrt{1+x^2}}{x} \, - \, \dfrac{1}{3} \dfrac{\left( 1+x^2 \right)^{3/2}}{x^3} \, + \, C_2} \end{array}$
+
+                                    Cuối cùng, ta được
+
+                                    $\qquad \boxed{\begin{array}{rcl} I &=& \dfrac{\sqrt{1+x^2}}{x} \, - \, \dfrac{\left( 1+x^2 \right)^{3/2}}{3 \, x^3} \; +\\[3pt] & & + \; 4 \ln(1 +\sqrt[4]{x}) -\dfrac{1}{1+\sqrt[4]{x}} \, + \, C \end{array}}$
+                                """)
 
     elif level == 'Trung bình':
         with st.expander('**:green[Câu 1]**'):
-            st.write('Tính')
-            c1, c2 = st.columns([1, 3], gap='medium')
+            c1, c2 = st.columns([1.21, 4.11], gap='large')
             with c1:
-                st.write('$\\qquad \\displaystyle \\int_0^{1} \\left( e^{x + x^2} + e^{x + \\sqrt{x}} \\right) dx$')
+                st.write('Tính')
+                st.write(r'$\qquad \displaystyle I \, = \, \int_0^{1} \left( e^{x + x^2} + e^{x + \sqrt{x}} \right) dx$')
+                _, c, _ = st.columns([1,4,1], gap='medium')
+                with c:
+                    st.write('')
+                    trig_key = f"see_answer_{level}_{topic}_1"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    cleft, cright = st.columns([1, 2], gap='medium')
+                    with cleft:
+                        st.write("**:green[SOLUTION]**")
+                        st.write("Ta sẽ tách thành $I = I_1 + I_2$, trong đó")
+                        st.write(r"$\qquad \qquad I_1 \, = \, \displaystyle \int_0^1 e^{x + x^2} \, dx$")
+                        st.write(r'$\;$ và')
+                        st.write(r"$\qquad \qquad I_2 \, = \, \displaystyle \int_0^1 e^{x + \sqrt{x}} \, dx$")
+                        st.write('Với $I_2$, ta đặt')
+                        st.write(r'$\qquad \; t = \sqrt{x} \quad \Rightarrow \quad \begin{cases} \, x \; = \; t^2 \\[3pt] \, dx = \; 2t \, dt\end{cases}$')
+                    with cright:
+                        st.write('Đổi cận theo $t$,')
+                        st.write(r'$\qquad \qquad \qquad \begin{cases} x=0 \;\; \Rightarrow \;\; t=0 \\[3pt] x=1 \;\; \Rightarrow \;\; t=1 \end{cases} \;\; \Longrightarrow \; \displaystyle \boxed{I_2 \; = \; \int_0^1 e^{t + t^2} \cdot 2t \, dt}$')
+                        st.write(r'và do đó')
+                        st.write(r'$\qquad \qquad I \; = \; \displaystyle \int_0^1 e^{x+x^2} \, dx + \int_0^1 2t \, e^{t + t^2} \, dt \; = \; \int_0^1 \left( 1+2u \right) \cdot e^{u+u^2} \, du$')
+                        st.write(r'Bằng cách đặt ẩn phụ lần nữa với $\boxed{v \, = \, u + u^2} \;$, ta được')
+                        st.write(r'$\qquad \qquad \displaystyle \begin{cases} \; d v \; = \; (1+2u) \,du \\[3pt] (u = 0) \; \Rightarrow \; (v=0) \\[3pt] (u = 1) \; \Rightarrow \; (v=2) \end{cases} \quad \Longrightarrow \quad \boxed{\, I \; = \; \int_0^2 e^v \, dv \; = \; e^2 - 1 \,}$')
 
-        with st.expander('**:green[Câu 2]**'):
+        with st.expander('**:green[Câu 2 (chain rule for derivatives)]**'):
             c1, c2 = st.columns([1, 3], gap='medium')
             with c1:
                 st.write('Tính đạo hàm của $\\ln(\\tan x)$ theo $\\sin^{-1} \\left( e^x \\right)$')
+                _, c, _ = st.columns([1,4,1], gap='medium')
+                with c:
+                    st.write('')
+                    trig_key = f"see_answer_{level}_{topic}_2"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                cleft, cright = st.columns([2, 3], gap='medium')
+                with cleft:
+                    st.write('**:blue[Reminder]**')
+                    st.write(r'Cho $y, u, v: \; \mathbb{R} \to \mathbb{R}$ là các hàm số theo $x$. Khi đó:')
+                    st.write(r" và $\; \begin{array}{l} \dfrac{d \, y}{d \, u} \; = \; \dfrac{y'(x)}{u'(x)} \\[12pt] \dfrac{d}{dx} \left[ \arcsin (v(x)) \right] =\dfrac{v'(x)}{\sqrt{1 - v^2(x)}} \end{array}$")
+                with cright:
+                    st.write('**:green[SOLUTION]**')
+                    st.write('Áp dụng vào bài toán này, ta có')
+                    st.write(r"$\qquad \begin{cases} y \, = \, \ln(\tan x) \quad \Rightarrow \quad y'(x) \, = \, \dfrac{2}{\sin 2x} \\[9pt] u \, = \, \arcsin (e^x) \; \; \Rightarrow \quad u'(x) \, = \, \dfrac{e^x}{\sqrt{1-e^{2x}}} \end{cases} \quad \Longrightarrow \; \boxed {\, \dfrac{d y}{du} \; = \; \dfrac{2\sqrt{1-x^2}}{\sin 2x} \,}$")
 
-        with st.expander('**:green[Câu 3]**'):
-            c1, c2 = st.columns([1, 3], gap='medium')
+        with st.expander('**:green[Câu 3 (Implicit Function Theorem)]**'):
+            c1, c2 = st.columns([1.21, 4.11], gap='medium')
             with c1:
                 st.write("Tính $z^{'}_x$ và $z^{'}_y$, biết rằng $z = z(x, y)$ thỏa")
-                st.latex('xyz = \\cos(x + y + z)')
+                st.write(r'$\qquad \quad xyz \, = \, \cos(x + y + z)$')
+                _, c, _ = st.columns([1,4,1], gap='medium')
+                with c:
+                    st.write('')
+                    trig_key = f"see_answer_{level}_{topic}_3"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                cleft, cright = st.columns([2, 3], gap='medium')
+                with cleft:
+                    st.write('**:blue[Reminder (Định lý hàm ẩn)]**')
 
         with st.expander('**:green[Câu 4]**'):
             c1, c2 = st.columns([1, 3], gap='medium')
