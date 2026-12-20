@@ -4369,7 +4369,7 @@ elif topic == 'Vi Tích phân':
                         st.write('Bằng cách đổi biến **:blue[tọa độ cực (polar coordinate)]**')
                         st.write(r'$\qquad \qquad \qquad \begin{cases} x \; = \; r \, \cos \varphi \\[3pt] y \; = \; r \, \sin \varphi  \end{cases}$')
                         st.write('khi đó, miền $D$ được biến đổi thành')
-                        st.write(r'$\qquad A = \big\lbrace (r, \varphi) \, : \; r \in [0, 2\pi], \quad \varphi \in (0, 1) \big\rbrace$')
+                        st.write(r'$\qquad A = \big\lbrace (r, \varphi) \, : \; \varphi \in [0, 2\pi], \quad r \in (0, 1) \big\rbrace$')
                     with cright:
                         st.write('và')
                         st.write(r'$\qquad \quad \quad \quad \displaystyle \iint_D f(x, y) \, dx \, dy \; = \; \iint_A f(r \cos \varphi, r \sin \varphi) \cdot r \, dr \, d \varphi$')
@@ -4518,6 +4518,54 @@ elif topic == 'Vi Tích phân':
                                     $\qquad \boxed{\begin{array}{rcl} I &=& \dfrac{\sqrt{1+x^2}}{x} \, - \, \dfrac{\left( 1+x^2 \right)^{3/2}}{3 \, x^3} \; +\\[3pt] & & + \; 4 \ln(1 +\sqrt[4]{x}) -\dfrac{1}{1+\sqrt[4]{x}} \, + \, C \end{array}}$
                                 """)
 
+        with st.expander('**:green[Câu 13]**'):
+            c1, c2 = st.columns([1, 3], gap='medium')
+            with c1:
+                st.write('Tính')
+                st.write(r'$\qquad I \; = \; \displaystyle \int_0^1 \dfrac{x^2 + e^x + 2x^2 e^x}{1 + 2 e^x} \, dx$')
+                _, c, _ = st.columns([1,4,1], gap='medium')
+                with c:
+                    st.write('')
+                    trig_key = f"see_answer_{level}_{topic}_13"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    st.write('**:green[SOLUTION]**')
+                    st.write('Ta có')
+                    st.write(r"$\qquad \qquad \begin{array}{rcl} \dfrac{x^2 + e^x + 2x^2 e^x}{1 + 2 e^x} \; = \; \dfrac{x^2(1+2e^x)}{1+2e^x} \, + \, \dfrac{e^x}{1+2e^x} \; \; \Rightarrow \; \; I &=& \displaystyle \int_0^1 x^2 \, dx \, + \, \int_0^1 \dfrac{e^x}{1+2e^x}\, dx \\[11pt] &=& \left( \dfrac{x^3}{3} \; + \; \dfrac{1}{2} \, \ln \left( 1 + 2e^x \right) \right) \Big\vert_0^1 \; = \; \boxed{ \, \dfrac{1}{3} \, + \, \dfrac{1}{2} \, \ln \left( \tfrac{1+2e}{3} \right) \,} \end{array}$")
+
+        with st.expander('**:green[Câu 14]**'):
+            c1, c2 = st.columns([1, 4.11], gap='medium')
+            with c1:
+                st.write('Tính')
+                st.write(r'$\qquad I \; = \; \displaystyle \int_1^2 \dfrac{x^3 + 3 \ln x}{(1 + x)^3} \, dx$')
+                _, c, _ = st.columns([1,4,1], gap='medium')
+                with c:
+                    st.write('')
+                    trig_key = f"see_answer_{level}_{topic}_14"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    cleft, cright = st.columns([1, 2.44], gap='medium')
+                    with cleft:
+                        st.write('**:green[SOLUTION]**')
+                        st.write('Ta sẽ tách tích phân thành $2$ phần với')
+                        st.write(r'$\qquad \qquad \qquad I \; = \; I_1 \, + \, I_2$')
+                        st.write('trong đó')
+                        st.write(r'$\qquad \qquad I_1 \; = \; \displaystyle \int_1^2 \dfrac{x^3}{(1 + x)^3} \, dx$')
+                        st.write('và')
+                        st.write(r'$\qquad \qquad I_2 \; = \; \displaystyle \int_1^2 \dfrac{3 \ln x}{(1 + x)^3} \, dx$')
+                    with cright:
+                        st.write('Với $I_1$, ta đặt $t = 1+x$, khi đó')
+                        st.write(r'$\qquad \qquad \qquad \qquad \qquad \begin{cases} \, x \, = t-1 \\[4pt] dx = dt \end{cases} \;$ và $\; \begin{cases} x=1 \;\; \Rightarrow \;\; t=2 \\[3pt] x=2 \;\; \Rightarrow \;\; t=3 \end{cases}$')
+                        st.write('do đó:')
+                        st.write(r'$\qquad \qquad \qquad \displaystyle I_1 \; = \; \int_2^3 \dfrac{(t-1)^3}{t^3} \,dt \; = \; \int_2^3 \left( 1 - \dfrac{3}{t} + \dfrac{3}{t^2} - \dfrac{1}{t^3} \right) dt \; = \; 3 \ln 2 \, - \, 3 \ln 3 \, + \, \dfrac{103}{72}$')
+                        st.write(r'Với $I_2$, ta sử dụng **tích phân từng phần**, bằng cách đặt')
+                        st.write(r'$\qquad \qquad \qquad \qquad \qquad \begin{cases} \; u = \quad \ln x \qquad \Rightarrow \; du = \dfrac{dx}{x} \\[6pt] dv = \dfrac{dx}{(1+x)^3} \; \; \Rightarrow \; \; v = \dfrac{-1}{2(x+1)^2} \end{cases} \quad$')
+                        st.write('Khi đó')
+                        st.write(r"$\quad \quad \begin{array}{rcl} \displaystyle I_2 \; = \; 3\int_1^2 v \, du & = & \displaystyle 3 \left[ \dfrac{- \ln x}{2(1+x)^2} \Big\vert_1^2 \, + \, \dfrac{1}{2} \int_1^2 \dfrac{1}{x\cdot(1 + x)^2} dx \right] \\[11pt] &=& \displaystyle 3 \left[ \; \dfrac{\ln 2}{18} \;\; + \;\; \dfrac{1}{2}\int_1^2\left( \dfrac{1}{x} \, - \dfrac{1}{x+1} \, - \, \dfrac{1}{(1+x)^2} \right) \, dx\right] \\[11pt] &=& \displaystyle \dfrac{\ln 2}{6} \; \; + \; \; \dfrac{3}{2} \cdot\left( \ln x \, - \, \ln (x+1) \, + \, \dfrac{1}{1+x} \right) \Big\vert_1^2 \;\;\; = \;\; \dfrac{17 \ln 2}{6} \, - \, \dfrac{3\ln3}{2} \, - \, \dfrac{1}{4} \end{array}$")
+                        st.write(r'Rút gọn, ta được $\boxed{I \; = \; \dfrac{85}{72} \, + \, \dfrac{35}{6}\ln2 - \dfrac{9}{2} \ln 3}$')
+
     elif level == 'Trung bình':
         with st.expander('**:green[Câu 1]**'):
             c1, c2 = st.columns([1.21, 4.11], gap='large')
@@ -4558,58 +4606,128 @@ elif topic == 'Vi Tích phân':
                     trig_key = f"see_answer_{level}_{topic}_2"
                     see_answer = st.button("Xem lời giải", key=hash(trig_key))
             with c2:
-                cleft, cright = st.columns([2, 3], gap='medium')
-                with cleft:
-                    st.write('**:blue[Reminder]**')
-                    st.write(r'Cho $y, u, v: \; \mathbb{R} \to \mathbb{R}$ là các hàm số theo $x$. Khi đó:')
-                    st.write(r" và $\; \begin{array}{l} \dfrac{d \, y}{d \, u} \; = \; \dfrac{y'(x)}{u'(x)} \\[12pt] \dfrac{d}{dx} \left[ \arcsin (v(x)) \right] =\dfrac{v'(x)}{\sqrt{1 - v^2(x)}} \end{array}$")
-                with cright:
-                    st.write('**:green[SOLUTION]**')
-                    st.write('Áp dụng vào bài toán này, ta có')
-                    st.write(r"$\qquad \begin{cases} y \, = \, \ln(\tan x) \quad \Rightarrow \quad y'(x) \, = \, \dfrac{2}{\sin 2x} \\[9pt] u \, = \, \arcsin (e^x) \; \; \Rightarrow \quad u'(x) \, = \, \dfrac{e^x}{\sqrt{1-e^{2x}}} \end{cases} \quad \Longrightarrow \; \boxed {\, \dfrac{d y}{du} \; = \; \dfrac{2\sqrt{1-x^2}}{\sin 2x} \,}$")
+                if see_answer:
+                    cleft, cright = st.columns([2, 3], gap='medium')
+                    with cleft:
+                        st.write('**:blue[Reminder]**')
+                        st.write(r'Cho $y, u, v: \; \mathbb{R} \to \mathbb{R}$ là các hàm số theo $x$. Khi đó:')
+                        st.write(r" và $\; \begin{array}{l} \dfrac{d \, y}{d \, u} \; = \; \dfrac{y'(x)}{u'(x)} \\[12pt] \dfrac{d}{dx} \left[ \arcsin (v(x)) \right] =\dfrac{v'(x)}{\sqrt{1 - v^2(x)}} \end{array}$")
+                    with cright:
+                        st.write('**:green[SOLUTION]**')
+                        st.write('Áp dụng vào bài toán này, ta có')
+                        st.write(r"$\qquad \begin{cases} y \, = \, \ln(\tan x) \quad \Rightarrow \quad y'(x) \, = \, \dfrac{2}{\sin 2x} \\[9pt] u \, = \, \arcsin (e^x) \; \; \Rightarrow \quad u'(x) \, = \, \dfrac{e^x}{\sqrt{1-e^{2x}}} \end{cases} \quad \Longrightarrow \; \boxed {\, \dfrac{d y}{du} \; = \; \dfrac{2\sqrt{1-x^2}}{\sin 2x} \,}$")
+                        st.write(r'Điều kiện xác định: $\boxed{e^x < 1, \quad \tan x > 0}$')
 
         with st.expander('**:green[Câu 3 (Implicit Function Theorem)]**'):
-            c1, c2 = st.columns([1.21, 4.11], gap='medium')
+            c1, c2 = st.columns([1.1, 4.11], gap='small')
             with c1:
-                st.write("Tính $z^{'}_x$ và $z^{'}_y$, biết rằng $z = z(x, y)$ thỏa")
-                st.write(r'$\qquad \quad xyz \, = \, \cos(x + y + z)$')
+                st.write("Tính $z^{'}_x$ và $z^{'}_y$, tại")
+                st.write(r"$\qquad \qquad (x_0, y_0) = (-\pi, \pi)$")
+                st.write('biết rằng $z = z(x, y)$ thỏa')
+                st.write(r'$\qquad \quad xyz \, = \, \sin(x + y + z)$')
                 _, c, _ = st.columns([1,4,1], gap='medium')
                 with c:
                     st.write('')
                     trig_key = f"see_answer_{level}_{topic}_3"
                     see_answer = st.button("Xem lời giải", key=hash(trig_key))
             with c2:
-                cleft, cright = st.columns([2, 3], gap='medium')
-                with cleft:
-                    st.write('**:blue[Reminder (Định lý hàm ẩn)]**')
+                if see_answer:
+                    cleft, cright = st.columns([6, 5.5], gap='medium')
+                    with cleft:
+                        st.write('**:blue[Reminder (Định lý hàm ẩn)]**')
+                        st.write(r'Cho $F(x, y, z)$ là hàm liên tục và khả vi trên lân cận $(x_0, y_0, z_0)$ và')
+                        st.write(r"$\qquad \qquad \qquad F_z (x_0, y_0, z_0) \, = \, \dfrac{\partial F}{\partial z} (x_0, y_0, z_0) \; \neq \; 0$")
+                        st.write(r'Khi đó, tồn tại duy nhất hàm khả vi $z = \varphi(x, y)$ sao cho $z_0 = \varphi(x_0, y_0)$ và')
+                        st.write(r"$\qquad \qquad \qquad \qquad \quad F(x, y, \varphi(x, y)) \, = \, 0$")
+                        st.write('quanh lân cận $(x_0, y_0)$. Ngoài ra')
+                        st.write(r"$\quad \quad z_x' (x, y) = \dfrac{- \, \tfrac{\partial F}{\partial x}}{\tfrac{\partial F}{\partial z}} (x,y,\varphi(x,y)) \;$ và $\; z_y' (x, y) = \dfrac{-\, \tfrac{\partial F}{\partial y}}{\tfrac{\partial F}{\partial z}} (x,y,\varphi(x,y))$")
+                    with cright:
+                        st.write('**:green[SOLUTION]**')
+                        st.write('Trở lại bài toán này, ta đặt')
+                        st.write(r"$\qquad \qquad F(x,y,z) = xyz - \sin(x+y+z)$")
+                        st.write(r'và thay $(x_0,y_0)=(-\pi, \pi)$ ta được')
+                        st.write(r"$\qquad \; \begin{cases} z_0 \; = \; z(x_0, y_0) \; = \; 0 \\[3pt] F_x \; = \; yz - \cos(x+y+z) \\[3pt] F_y \; = \; xz - \cos(x+y+z) \\[3pt] F_z \; = \; xy - \cos(x+y+z) \\[3pt] \end{cases} \; \; \Rightarrow \; \; \boxed{\begin{cases} z_x'(x_0, y_0) = \dfrac{-1}{\pi^2 + 1} \\[9pt] z_y'(x_0, y_0) = \dfrac{-1}{\pi^2 + 1} \end{cases}}$")
 
-        with st.expander('**:green[Câu 4]**'):
-            c1, c2 = st.columns([1, 3], gap='medium')
+        with st.expander("**:green[Câu 4 (Green's Theorem)]**"):
+            c1, c2 = st.columns([1, 4.11], gap='medium')
             with c1:
                 st.write('Tính')
-                st.write('$\\qquad \\displaystyle \\int_0^1 \\dfrac{x^2 + e^x + 2x^2 e^x}{1 + 2 e^x} dx$')
+                st.write(r'$\quad \displaystyle I \; = \; \oint_{C} \left( xy dx \, + \, x^2 y^3 dy \right)$')
+                st.write('trong đó $C$ là tam giác tạo bởi các điểm $(0, 0), (1, 0)$, và $(1, 2)$')
+                _, c, _ = st.columns([1,4,1], gap='medium')
+                with c:
+                    st.write('')
+                    trig_key = f"see_answer_{level}_{topic}_4"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    cleft, _, cright, _ = st.columns([3.5, 0.2, 5.5, 0.2], gap='small')
+                    with cleft:
+                        st.write('**:blue[Reminder (Định lý Green)]**')
+                        st.write(r'''
+                                    Let $C$ be a :blue[positively oriented, piecewise smooth, simple closed] curve in a plane, 
+                                    and let $\Omega$ be the region bounded by $C$. 
+                                    
+                                    If $P$ and $Q$ are functions of $(x, y)$ defined on an open region containing $\Omega$ and 
+                                    have continuous partial derivatives there, 
+                                    
+                                    Then
+
+                                    $\qquad \displaystyle \oint_{C} \left( P dx +Q dy \right) \; = \; \iint_{\Omega} \left( \dfrac{\partial Q}{\partial x} \, - \, \dfrac{\partial P}{\partial y}  \right) \, dA$
+
+                                    where the path of integration along $C$ is :red[counterclockwise]
+                                ''')
+                    with cright:
+                        st.write(r'''
+                                    **:green[SOLUTION]**
+
+                                    - Trở lại bài toán, $C$ là tam giác tạo bởi $3$ đỉnh nên là một đường cong kín, định hướng dương và 
+                                    trơn từng khúc (thỏa yêu cầu của định lý Green); với miền $\Omega$ xác định bởi
+
+                                    $\qquad \qquad \qquad \Omega \, = \, \Big \lbrace (x,y) \in \mathbb{R}^2 : \; 0 \leq x \leq 1, \; 0 \leq y \leq 2x \Big \rbrace$
+
+                                    - Hơn nữa, $C$ có chiều đi tuần tự qua $3$ điểm $(0, 0) \to (1, 0) \to (1, 2) \to (0,0)$ nên đây là chiều ngược chiều kim đồng hồ (không đổi dấu kết quả tích phân) ta có
+
+                                    $\qquad \qquad \qquad \qquad \begin{cases} P(x,y) = \; xy \quad \Rightarrow \; \; \dfrac{\partial P}{\partial y} = x \\[9pt] Q(x,y) = x^2 y^3 \; \Rightarrow \; \; \dfrac{\partial Q}{\partial x} = 2xy^3 \end{cases}$
+
+                                    - Do đó,
+
+                                    $\qquad \qquad \begin{array}{rcl} I \, = \displaystyle \int_0^1 \int_0^{2x} \left(2xy^3 - x \right) \, dy \, dx & = & \displaystyle \int_0^1 \left( \tfrac{1}{2}x \, y^4 \, - \, xy \right) \Big\vert_0^{y\,=\,2x} \, dx \\[11pt] & = & \displaystyle \int_0^1 \Big( 8x^5 \, - \, 2x^2 \Big) \, dx \; = \; \boxed{\, \dfrac{2}{3} \,} \end{array}$
+                                ''')
 
         with st.expander('**:green[Câu 5]**'):
-            c1, c2 = st.columns([1, 3], gap='medium')
+            c1, _, c2 = st.columns([1.2, 0.2, 4.2], gap='medium')
             with c1:
                 st.write('Tính')
-                st.write('$\\qquad \\quad \\displaystyle \\int_1^2 \\dfrac{x^3 + 3 \\ln x}{(1 + x)^3} dx$')
+                st.write(r'$\qquad \displaystyle I \; = \; \oint_{C} \left( y^3 \, dx \; - \; x^3 \, dx \right)$')
+                st.write('trong đó $C$ là đường tròn (bán kính $2$, với tâm tại gốc tọa độ) có hướng theo chiều kim đồng hồ')
+                _, c, _ = st.columns([1,4,1], gap='medium')
+                with c:
+                    st.write('')
+                    trig_key = f"see_answer_{level}_{topic}_5"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    cleft, cmid, cright = st.columns([1.5, 6, 5], gap='medium')
+                    with cleft:
+                        img_path = Path(__file__).parent / "assets" / "Vi_TP/medium" / f"pic_05.png"
+                        if img_path.exists():
+                            st.image(img_path)
+                    with cmid:
+                        st.write('**:green[SOLUTION]**')
+                        st.write('Ta lại tiếp tục sử dụng Định lý Green, với')
+                        st.write(r"$\quad \begin{cases} P(x,y) = \; y^3 \\[6pt] Q(x,y) = -x^3 \end{cases} \quad \Rightarrow \quad \dfrac{\partial Q}{\partial x} \, - \, \dfrac{\partial P}{\partial y} \; = \; -3 \Big( x^2 +y^2 \Big)$")
+                        st.write("Áp dụng Green's Theorem, vì đường cong $C$ có hướng clockwise, ngược với chiều dương của Green's Theorem nên")
+                        st.write(r"$\quad \displaystyle I \; = \; - \iint_{\Omega} \left( \dfrac{\partial Q}{\partial x} \, - \, \dfrac{\partial P}{\partial y}  \right) \, dA \; = \; 3 \iint_{\Omega} \big( x^2 + y^2 \big) \, dA$")
+                        st.write('trong đó:')
+                        st.write(r'$\qquad \qquad \quad \Omega \; = \; \big\lbrace (x,y) : \; x^2 + y^2 \leq 4 \big\rbrace$')
+                    with cright:
+                        st.write('Đổi biến tọa độ cực, với')
+                        st.write(r'$\qquad \qquad \qquad \quad \begin{cases} \; x \; = \; r \, \cos \varphi \\[2pt] \; y \; = \; r \, \sin \varphi \\[2pt] \end{cases}$')
+                        st.write('ta được')
+                        st.write(r"$\qquad \begin{array}{rcl} I & = & \displaystyle 3 \iint_{\Omega} \big( x^2 + y^2 \big) \, dA \\[14pt] &=& \displaystyle 3 \int_0^{2\pi} \int_0^2 r^2 \cdot \left( r \cdot dr\, d\varphi \right) \\[14pt] &=& \displaystyle 3 \int_0^{2\pi} \left( \dfrac{r^4}{4} \right)\Big|_0^{r \, = \, 2} \, d \varphi \; = \; \boxed{24 \pi} \end{array}$")
 
         with st.expander('**:green[Câu 6]**'):
-            c1, c2 = st.columns([1, 3], gap='medium')
-            with c1:
-                st.write('Tính')
-                st.write('$\\qquad \\displaystyle \\oint_{C} \\left( xy dx + x^2 y^3 dy \\right)$')
-                st.write('trong đó $C$ là tam giác tạo bởi các điểm $(0, 0), (1, 0)$, và $(1, 2)$')
-
-        with st.expander('**:green[Câu 7]**'):
-            c1, c2 = st.columns([1, 3], gap='medium')
-            with c1:
-                st.write('Tính')
-                st.write('$\\qquad \\displaystyle \\oint_{C} \\left( y^3 dx - x^3 \\right)$')
-                st.write('trong đó $C$ là đường tròn (bán kính $2$ tâm tại gốc tọa độ) có hướng theo chiều kim đồng hồ')
-
-        with st.expander('**:green[Câu 8]**'):
             c1, c2 = st.columns([1, 3], gap='medium')
             with c1:
                 st.write('Sử dụng định lý Stokes để tính tích phân mặt sau:')
@@ -4619,19 +4737,68 @@ elif topic == 'Vi Tích phân':
 
     elif level == 'Khó':
         with st.expander('**:green[Câu 1]**'):
-            c1, c2 = st.columns([2, 5.2], gap='medium')
+            c1, c2 = st.columns([1.21, 4.11], gap='medium')
             with c1:
-                st.write("A `cube of ice` **melts without changing shape** at `uniform rate` 4cm3/min. Find the rate of change of the surface area of the cube when the volume is 125 cm3.")
+                st.write("""
+                            A `cube of ice` **melts without changing shape** at `uniform rate` 4cm3/min. 
+                            
+                            Find the rate of change of the surface area of the cube when the volume is 125 cm3.
+                        """)
+                _, c, _ = st.columns([1,4,1], gap='medium')
+                with c:
+                    st.write('')
+                    trig_key = f"see_answer_{level}_{topic}_1"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))                
+            with c2:
+                cleft, cright = st.columns([1, 3], gap='small')
+                with cleft:
+                    st.write('')
+                    st.write('')
+                    st.write('')
+                    img_path = Path(__file__).parent / "assets" / "Vi_TP/hard" / f"pic_01.png"
+                    if img_path.exists():
+                        st.image(img_path)
+                        st.caption('Hình minh họa')
+                with cright:
+                    st.write('**:green[SOLUTION]**')
+                    st.write("Look at the image beside, we obtain")
+                    st.latex(r" \frac{d \, S}{d \, V} \; = \; 4 V^{-1/3} ")
+                    st.write("Apply to the derivative formula for a `composite function`, then")
+                    st.latex(r" \frac{d \, S}{d \, t} \; = \;  \frac{d \, S}{d \, V} \cdot \frac{d \, V}{d \, t} \; = \; -16 \cdot V^{-1/3} \; = \; -3.2 \; \left( cm^2 / \text{min} \right) ")
+                    st.success(r"So, when $V = 125$ cm3, then the rate of change of the surface area of the cube is $-3.2$ cm2 / minute. ")
 
         with st.expander('**:green[Câu 2]**'):
             st.write('Tính')
             st.write('$\\qquad \\displaystyle \\int_0^{\\pi/2} \\dfrac{\\sin^n x}{\\sin^n x + \\cos^n x} dx$')
 
         with st.expander('**:green[Câu 3]**'):
-            c1, c2 = st.columns([2, 5.2], gap='medium')
+            c1, c2 = st.columns([1.21, 4.11], gap='large')
             with c1:
                 st.write("One morning, in Springfield, somewhere in the US, it started snowing at a heavy but constant rate. Homer Simpson had just started his own snowplow business. <br><li> His snowplow started out at 8:00 A.M. At 9:00 A.M. it had gone 2 miles. <br><li> By 10:00 A.M. it had gone 3 miles.", unsafe_allow_html=True)
                 st.write("Assuming that the snowplow removes a constant volume of snow per hour, determine the time at which it started snowing")
+                _, c, _ = st.columns([1,4,1], gap='medium')
+                with c:
+                    st.write('')
+                    trig_key = f"see_answer_{level}_{topic}_3"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))                
+            with c2:
+                cleft, cright = st.columns([1, 2], gap='medium')
+                with cleft:
+                    st.write("**:green[SOLUTION]**")
+                    st.write('')
+                    st.write(r"Let $s(t), c, t_0$ respectively be the `speed`, `a constant volumn of snow that the snowplow removed` and the **time elapsed since the snow begin**. Then")
+                    st.write(r"$\qquad \qquad \qquad s(t) \; = \dfrac{c}{t}$")
+                    img_path = Path(__file__).parent / "assets" / "Vi_TP/hard" / f"pic_03.png"
+                    if img_path.exists():
+                        st.image(img_path)
+                        st.caption('Hình minh họa')
+                with cright:
+                    st.write(r"We denote $d(t_1, t_2)$ be the distance covered from $t_1$ to $t_2$; then we have")
+                    st.write(r"$\qquad \qquad \qquad \qquad \qquad \qquad \displaystyle d(t_1, t_2) \; = \; \int_{t_1}^{t_2} \dfrac{c}{t} dt \; = \; c \cdot \log \dfrac{t_2}{t_1}$")
+                    st.write("`From 8am to 9am, the distance the snowplow have gone is twice from 9:00 to 10:00`, that meant")
+                    st.write(r"$\qquad \qquad \qquad \qquad \qquad \begin{array}{rccc} & d(t_0, t_0 + 1) &=& 2 d(t_0 + 1, t_0 + 2) \\[14pt] \Rightarrow & c \cdot \log \left( \dfrac{t_0 + 1}{t_0} \right) &=& 2c \cdot \log \left( \dfrac{t_0 + 2}{t_0 + 1} \right) \\[14pt] \Rightarrow & t &=& \left\lbrace \dfrac{-1 \pm \sqrt{5}}{2} \right\rbrace \end{array}$")
+                    st.write(r"since $t_0 > 0$, we recieve $t_0 = \frac{-1 + \sqrt{5}}{2}$")
+                    st.success("Hence, Homer started at 𝑡 =0.618 hours after snow started (or about 37.1 minutes); so the snow started at 7:23 am")
 
 elif topic == 'Game theory':
     if level == 'Dễ':
@@ -4647,7 +4814,7 @@ elif topic == 'Game theory':
                         Hãy thiết kế chiến lược chơi tối ưu cho $A$
                     ''')
 
-                trig_key = f"see_answer_{level}_{topic}_2"
+                trig_key = f"see_answer_{level}_{topic}_1"
                 see_answer = st.button("Xem lời giải", key=hash(trig_key))
                 if see_answer:
                     with c2:
