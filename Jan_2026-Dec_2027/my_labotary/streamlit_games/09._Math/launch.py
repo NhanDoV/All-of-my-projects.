@@ -4696,31 +4696,36 @@ elif topic == 'Vi Tích phân':
                                 ''')
 
         with st.expander('**:green[Câu 5]**'):
-            c1, _, c2 = st.columns([1.2, 0.2, 4.2], gap='medium')
+            c1, _, c2 = st.columns([1.21, 0.15, 3.2], gap='small')
             with c1:
                 st.write('Tính')
                 st.write(r'$\qquad \displaystyle I \; = \; \oint_{C} \left( y^3 \, dx \; - \; x^3 \, dx \right)$')
                 st.write('trong đó $C$ là đường tròn (bán kính $2$, với tâm tại gốc tọa độ) có hướng theo chiều kim đồng hồ')
-                _, c, _ = st.columns([1,4,1], gap='medium')
-                with c:
+                c11, c12 = st.columns([2, 3])
+                with c11:
+                    st.write('')
+                    st.write('')
                     st.write('')
                     trig_key = f"see_answer_{level}_{topic}_5"
                     see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                    st.write('')
+                    st.write('')
+                    st.write('')                    
+                with c12:
+                    img_path = Path(__file__).parent / "assets" / "Vi_TP/medium" / f"pic_05.png"
+                    if img_path.exists():
+                        st.image(img_path)
             with c2:
                 if see_answer:
-                    cleft, cmid, cright = st.columns([1.5, 6, 5], gap='medium')
+                    cleft, _, cright = st.columns([6.5, 0.1, 5], gap='small')
                     with cleft:
-                        img_path = Path(__file__).parent / "assets" / "Vi_TP/medium" / f"pic_05.png"
-                        if img_path.exists():
-                            st.image(img_path)
-                    with cmid:
                         st.write('**:green[SOLUTION]**')
                         st.write('Ta lại tiếp tục sử dụng Định lý Green, với')
-                        st.write(r"$\quad \begin{cases} P(x,y) = \; y^3 \\[6pt] Q(x,y) = -x^3 \end{cases} \quad \Rightarrow \quad \dfrac{\partial Q}{\partial x} \, - \, \dfrac{\partial P}{\partial y} \; = \; -3 \Big( x^2 +y^2 \Big)$")
+                        st.write(r"$\qquad \qquad \begin{cases} P(x,y) = \; y^3 \\[6pt] Q(x,y) = -x^3 \end{cases} \quad \Rightarrow \quad \dfrac{\partial Q}{\partial x} \, - \, \dfrac{\partial P}{\partial y} \; = \; -3 \Big( x^2 +y^2 \Big)$")
                         st.write("Áp dụng Green's Theorem, vì đường cong $C$ có hướng clockwise, ngược với chiều dương của Green's Theorem nên")
-                        st.write(r"$\quad \displaystyle I \; = \; - \iint_{\Omega} \left( \dfrac{\partial Q}{\partial x} \, - \, \dfrac{\partial P}{\partial y}  \right) \, dA \; = \; 3 \iint_{\Omega} \big( x^2 + y^2 \big) \, dA$")
+                        st.write(r"$\qquad \qquad \displaystyle I \; = \; - \iint_{\Omega} \left( \dfrac{\partial Q}{\partial x} \, - \, \dfrac{\partial P}{\partial y}  \right) \, dA \; = \; 3 \iint_{\Omega} \big( x^2 + y^2 \big) \, dA$")
                         st.write('trong đó:')
-                        st.write(r'$\qquad \qquad \quad \Omega \; = \; \big\lbrace (x,y) : \; x^2 + y^2 \leq 4 \big\rbrace$')
+                        st.write(r'$\qquad \qquad \qquad \qquad \Omega \; = \; \big\lbrace (x,y) : \; x^2 + y^2 \leq 4 \big\rbrace$')
                     with cright:
                         st.write('Đổi biến tọa độ cực, với')
                         st.write(r'$\qquad \qquad \qquad \quad \begin{cases} \; x \; = \; r \, \cos \varphi \\[2pt] \; y \; = \; r \, \sin \varphi \\[2pt] \end{cases}$')
@@ -4728,12 +4733,68 @@ elif topic == 'Vi Tích phân':
                         st.write(r"$\qquad \begin{array}{rcl} I & = & \displaystyle 3 \iint_{\Omega} \big( x^2 + y^2 \big) \, dA \\[14pt] &=& \displaystyle 3 \int_0^{2\pi} \int_0^2 r^2 \cdot \left( r \cdot dr\, d\varphi \right) \\[14pt] &=& \displaystyle 3 \int_0^{2\pi} \left( \dfrac{r^4}{4} \right)\Big|_0^{r \, = \, 2} \, d \varphi \; = \; \boxed{24 \pi} \end{array}$")
 
         with st.expander('**:green[Câu 6]**'):
-            c1, c2 = st.columns([1, 3], gap='medium')
+            c1, c2 = st.columns([0.95, 2.88], gap='medium')
             with c1:
-                st.write('Sử dụng định lý Stokes để tính tích phân mặt sau:')
-                st.write('$\\qquad \\displaystyle \\iint_S \\left( \\nabla \\times \\vec{F} \\right) \\cdot d\\vec{S}$')
-                st.write('trong đó $\\vec{F} = 2z \\vec{i} + x \\vec{j} + y^2 \\vec{k} $ và $S$ là mặt parabolic')
-                st.write('$\\qquad \\qquad z = 4 - x^2 - y^2$')
+                st.write('Sử dụng định lý Stokes để tính tích phân mặt:')
+                st.write(r'$\qquad \qquad \displaystyle I = \iint_S \left( \nabla \times \vec{F} \right) \cdot d\vec{S}$')
+                st.write('trong đó:')
+                st.write(r'$\qquad \qquad \vec{F} \; = \; 2z \vec{i} \, + \, x \vec{j} \, + \, y^2 \vec{k}$')
+                st.write('và $S$ là phần mặt paraboloid')
+                st.write(r'$\qquad \quad z \, = \, 4 - x^2 - y^2, \quad z \ge 0,$')
+                st.write('được định hướng theo chiều pháp tuyến hướng lên trên.')
+                _, c, _ = st.columns([1,2,1], gap='medium')
+                with c:
+                    st.write('')
+                    trig_key = f"see_answer_{level}_{topic}_6"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    cleft, _, cmid, _, cright = st.columns([3, 0.3, 3.4, 0.1, 3.2], gap='small')
+                    with cleft:
+                        st.write(r'''
+                                    **:blue[Reminder (Định lý Stokes)]**
+
+                                    Cho $S$ là mặt định hướng trơn (hoặc trơn từng mảnh) có biên $C = \partial S$ là đường cong đóng 
+                                    định hướng dương tương thích với hướng của $S$. 
+                                    
+                                    Nếu $\vec{F}$ là trường vectơ có các thành phần khả vi liên tục trên một miền mở chứa $S$, thì
+
+                                    $\qquad \; \displaystyle \iint_S (\nabla \times \vec{F}) \cdot d\vec{S} = \oint_C \vec{F} \cdot d\vec{r}.$
+
+                                    **:green[SOLUTION]**
+
+                                    Trở lại bài toán,
+                                    - **Bước 1.** Tính $\text{curl } \vec{F}$, ta có
+
+                                    $\qquad \quad \begin{array}{rcl} \nabla \times \vec{F} &=& \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\[3pt] \partial_x & \partial_y & \partial_z \\[3pt] 2z & x & y^2 \end{vmatrix} \\[19pt] &=& \quad \langle 0,\, 2,\, 1 \rangle \end{array}$
+                                ''')
+                    with cmid:
+                        st.write(r'''
+                                    - **Bước 2.** Tham số hóa biên $C$,
+
+                                    $\qquad \quad \begin{cases} \, \vec{r}(t) = (2\cos t,\ 2\sin t,\ 0)\\[3pt] \; t \; \in \, [0, 2\pi] \end{cases}$
+
+                                    $\quad$ hướng ngược chiều kim đồng hồ (khi nhìn từ trên xuống)
+
+                                    $\qquad \qquad \vec{r}'(t) = (-2\sin t,\ 2\cos t,\ 0).$
+
+                                    $\quad$ Trên $C(z=0)$, ta có
+
+                                    $\qquad \quad \vec{F}(\vec{r}(t)) = \langle 0,\ 2\cos t,\ 4\sin^2 t \rangle$
+
+                                    $\quad$ do đó:
+
+                                    $\qquad \begin{array}{rcl} \vec{F} \cdot \vec{r}'(t) &=& 0\cdot(-2\sin t) \\[2pt] && \; + \, (2\cos t)(2\cos t) \\[2pt] && \; + \, (4\sin^2 t)\cdot 0 \\[6pt] &=& 4\cos^2 t \end{array}$
+                                ''')
+                        with cright:
+                            st.write(r"""
+                                        - **Bước 3.** Tính tích phân đường
+
+                                        $\quad \begin{array}{rcl} \displaystyle \oint_C \vec{F} \cdot d\vec{r} &=& \displaystyle \int_0^{2\pi} 4\cos^2 t\, dt \\[14pt] &=& \displaystyle 4\int_0^{2\pi} \frac{1+\cos 2t}{2}\, dt \\[14pt] &=& \displaystyle 2\int_0^{2\pi} (1 + \cos 2t)\, dt \\[14pt] &=& 2\left[ t + \frac12\sin 2t \right]_0^{2\pi} \\[9pt] &=& 4\pi \end{array}$
+                                    """)
+                            img_path = Path(__file__).parent / "assets" / "Vi_TP/medium" / f"pic_06.png"
+                            if img_path.exists():
+                                st.image(img_path)
 
     elif level == 'Khó':
         with st.expander('**:green[Câu 1]**'):
@@ -4750,26 +4811,50 @@ elif topic == 'Vi Tích phân':
                     trig_key = f"see_answer_{level}_{topic}_1"
                     see_answer = st.button("Xem lời giải", key=hash(trig_key))                
             with c2:
-                cleft, cright = st.columns([1, 3], gap='small')
-                with cleft:
-                    st.write('')
-                    st.write('')
-                    st.write('')
-                    img_path = Path(__file__).parent / "assets" / "Vi_TP/hard" / f"pic_01.png"
-                    if img_path.exists():
-                        st.image(img_path)
-                        st.caption('Hình minh họa')
-                with cright:
-                    st.write('**:green[SOLUTION]**')
-                    st.write("Look at the image beside, we obtain")
-                    st.latex(r" \frac{d \, S}{d \, V} \; = \; 4 V^{-1/3} ")
-                    st.write("Apply to the derivative formula for a `composite function`, then")
-                    st.latex(r" \frac{d \, S}{d \, t} \; = \;  \frac{d \, S}{d \, V} \cdot \frac{d \, V}{d \, t} \; = \; -16 \cdot V^{-1/3} \; = \; -3.2 \; \left( cm^2 / \text{min} \right) ")
-                    st.success(r"So, when $V = 125$ cm3, then the rate of change of the surface area of the cube is $-3.2$ cm2 / minute. ")
+                if see_answer:
+                    cleft, cright = st.columns([1, 3], gap='small')
+                    with cleft:
+                        st.write('')
+                        st.write('')
+                        st.write('')
+                        img_path = Path(__file__).parent / "assets" / "Vi_TP/hard" / f"pic_01.png"
+                        if img_path.exists():
+                            st.image(img_path)
+                            st.caption('Hình minh họa')
+                    with cright:
+                        st.write('**:green[SOLUTION]**')
+                        st.write("Look at the image beside, we obtain")
+                        st.latex(r" \frac{d \, S}{d \, V} \; = \; 4 V^{-1/3} ")
+                        st.write("Apply to the derivative formula for a `composite function`, then")
+                        st.latex(r" \frac{d \, S}{d \, t} \; = \;  \frac{d \, S}{d \, V} \cdot \frac{d \, V}{d \, t} \; = \; -16 \cdot V^{-1/3} \; = \; -3.2 \; \left( cm^2 / \text{min} \right) ")
+                        st.success(r"So, when $V = 125$ cm3, then the rate of change of the surface area of the cube is $-3.2$ cm2 / minute. ")
 
         with st.expander('**:green[Câu 2]**'):
-            st.write('Tính')
-            st.write('$\\qquad \\displaystyle \\int_0^{\\pi/2} \\dfrac{\\sin^n x}{\\sin^n x + \\cos^n x} dx$')
+            c1, c2 = st.columns([1.21, 4.11], gap='large')
+            with c1:
+                st.write(r'Cho $a \in \mathbb{R} \backslash \left\{ 0 \right\}$ và $n \in \mathbb{N}$, tính')
+                st.write(r'$\qquad \quad \displaystyle I_{a, \, n} = \int_0 x^n e^{a x} \, dx$')
+                st.write('theo $a$ và $n$')
+                _, c, _ = st.columns([1,4,1], gap='medium')
+                with c:
+                    st.write('')
+                    trig_key = f"see_answer_{level}_{topic}_2"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))                
+            with c2:
+                if see_answer:
+                    cleft, cright = st.columns([2, 3], gap='small')
+                    with cleft:
+                        st.write("**:green[SOLUTION]**")
+                        st.write(r'Với mỗi $a \in \mathbb{R}$')
+                        st.write('- Khi $n = 0$, ta có')
+                        st.write(r'$\qquad \qquad \quad \displaystyle I_0 \; = \; \int e^{ax} \, dx \; = \; \dfrac{1}{a} e^{ax}$')
+                        st.write('- Với $n > 0$ bất kỳ, dùng tích phân từng phần với')
+                        st.write(r'$\qquad \quad \begin{cases} \; u = x^n \\[3pt] \, dv = e^{ax} dx \end{cases} \quad \Rightarrow \; \begin{cases} \; du = nx^{n-1} \\[3pt] \, v = \tfrac{1}{a} e^{ax} dx \end{cases}$')
+                    with cright:
+                        st.write('ta được')
+                        st.write(r'$\qquad \quad \displaystyle I_n \; = \; \int x^n e^{ax} \, dx \; = \; x^n \cdot \dfrac{1}{a} e^{ax} - \dfrac{n}{a} \int x^{n-1} e^{ax} \, dx \; = \; \dfrac{1}{a} x^n e^{a x} - \dfrac{n}{a} \, I_{n-1}$')
+                        st.write('Bằng phương pháp truy hồi, ta được')
+                        st.write(r'$\qquad \quad \begin{array}{rcl} I_n \; = \; \dfrac{1}{a} x^n e^{a x} - \dfrac{n}{a} \, I_{n-1} &=& \dfrac{1}{a} x^n e^{a x} - \dfrac{n}{a} \cdot \left( \dfrac{1}{a} x^{n-1} e^{a x} - \dfrac{n-1}{a} I_{n-2} \right) \\[9pt] &=& \dfrac{e^{ax}}{a} \, \cdot \, \left[ x^n \, - \, \dfrac{n}{a} x^{n-1} \, + \, \dfrac{n(n-1)}{a} I_{n-2} \right] \\[9pt] &=& \qquad \vdots \\[9pt] &=& \color{Blue} \boxed{\, \dfrac{e^{ax}}{a} \cdot \left[ \sum_{m=0}^{n} \left( -a^{-1} \right)^m \cdot \dfrac{n !}{(n-m)!} \cdot x^{n - m} \right] \;} \end{array}$')
 
         with st.expander('**:green[Câu 3]**'):
             c1, c2 = st.columns([1.21, 4.11], gap='large')
@@ -4782,23 +4867,36 @@ elif topic == 'Vi Tích phân':
                     trig_key = f"see_answer_{level}_{topic}_3"
                     see_answer = st.button("Xem lời giải", key=hash(trig_key))                
             with c2:
-                cleft, cright = st.columns([1, 2], gap='medium')
-                with cleft:
-                    st.write("**:green[SOLUTION]**")
-                    st.write('')
-                    st.write(r"Let $s(t), c, t_0$ respectively be the `speed`, `a constant volumn of snow that the snowplow removed` and the **time elapsed since the snow begin**. Then")
-                    st.write(r"$\qquad \qquad \qquad s(t) \; = \dfrac{c}{t}$")
-                    img_path = Path(__file__).parent / "assets" / "Vi_TP/hard" / f"pic_03.png"
-                    if img_path.exists():
-                        st.image(img_path)
-                        st.caption('Hình minh họa')
-                with cright:
-                    st.write(r"We denote $d(t_1, t_2)$ be the distance covered from $t_1$ to $t_2$; then we have")
-                    st.write(r"$\qquad \qquad \qquad \qquad \qquad \qquad \displaystyle d(t_1, t_2) \; = \; \int_{t_1}^{t_2} \dfrac{c}{t} dt \; = \; c \cdot \log \dfrac{t_2}{t_1}$")
-                    st.write("`From 8am to 9am, the distance the snowplow have gone is twice from 9:00 to 10:00`, that meant")
-                    st.write(r"$\qquad \qquad \qquad \qquad \qquad \begin{array}{rccc} & d(t_0, t_0 + 1) &=& 2 d(t_0 + 1, t_0 + 2) \\[14pt] \Rightarrow & c \cdot \log \left( \dfrac{t_0 + 1}{t_0} \right) &=& 2c \cdot \log \left( \dfrac{t_0 + 2}{t_0 + 1} \right) \\[14pt] \Rightarrow & t &=& \left\lbrace \dfrac{-1 \pm \sqrt{5}}{2} \right\rbrace \end{array}$")
-                    st.write(r"since $t_0 > 0$, we recieve $t_0 = \frac{-1 + \sqrt{5}}{2}$")
-                    st.success("Hence, Homer started at 𝑡 =0.618 hours after snow started (or about 37.1 minutes); so the snow started at 7:23 am")
+                if see_answer:
+                    cleft, cright = st.columns([1, 2], gap='medium')
+                    with cleft:
+                        st.write("**:green[SOLUTION]**")
+                        st.write('')
+                        st.write(r"Let $s(t), c, t_0$ respectively be the `speed`, `a constant volumn of snow that the snowplow removed` and the **time elapsed since the snow begin**. Then")
+                        st.write(r"$\qquad \qquad \qquad s(t) \; = \dfrac{c}{t}$")
+                        img_path = Path(__file__).parent / "assets" / "Vi_TP/hard" / f"pic_03.png"
+                        if img_path.exists():
+                            st.image(img_path)
+                            st.caption('Hình minh họa')
+                    with cright:
+                        st.write(r"We denote $d(t_1, t_2)$ be the distance covered from $t_1$ to $t_2$; then we have")
+                        st.write(r"$\qquad \qquad \qquad \qquad \qquad \qquad \displaystyle d(t_1, t_2) \; = \; \int_{t_1}^{t_2} \dfrac{c}{t} dt \; = \; c \cdot \log \dfrac{t_2}{t_1}$")
+                        st.write("`From 8am to 9am, the distance the snowplow have gone is twice from 9:00 to 10:00`, that meant")
+                        st.write(r"$\qquad \qquad \qquad \qquad \qquad \begin{array}{rccc} & d(t_0, t_0 + 1) &=& 2 d(t_0 + 1, t_0 + 2) \\[14pt] \Rightarrow & c \cdot \log \left( \dfrac{t_0 + 1}{t_0} \right) &=& 2c \cdot \log \left( \dfrac{t_0 + 2}{t_0 + 1} \right) \\[14pt] \Rightarrow & t &=& \left\lbrace \dfrac{-1 \pm \sqrt{5}}{2} \right\rbrace \end{array}$")
+                        st.write(r"since $t_0 > 0$, we recieve $t_0 = \frac{-1 + \sqrt{5}}{2}$")
+                        st.success("Hence, Homer started at 𝑡 =0.618 hours after snow started (or about 37.1 minutes); so the snow started at 7:23 am")
+
+        with st.expander('**:green[Câu 4]**'):
+            c1, c2 = st.columns([1.21, 4.11], gap='large')
+            with c1:
+                st.write('Tính')
+                st.write('$\\qquad \\displaystyle \\int_0^{\\pi/2} \\dfrac{\\sin^n x}{\\sin^n x + \\cos^n x} dx$')
+
+        with st.expander('**:green[Câu 5]**'):
+            c1, c2 = st.columns([1.21, 4.11], gap='large')
+            with c1:
+                st.write('Tính')
+                st.write(r'$\qquad \quad \displaystyle I = \int \tan^n x \, dx$')
 
 elif topic == 'Game theory':
     if level == 'Dễ':
@@ -5273,12 +5371,87 @@ elif topic == 'Giải tích phức':
                 st.latex('\\left( \\dfrac{\\sqrt{3} + i }{ \\sqrt{3} - i} \\right)^n = 1')
 
     elif level == 'Khó':
-        with st.expander('**:green[Câu 1]**'):
+        with st.expander('**:green[Câu 1 (Laurent series)]**'):
             c1, c2 = st.columns([1, 4])
             with c1:
                 st.write('Khai triển Laurent của')
                 st.write('$\\qquad \\qquad f(z) \\; = \\; \\dfrac{z}{1 + z^2}$')
                 st.write('xung quanh $z_0 = i$')
+                st.write('Tính hệ số tại $(z- z_0)^{-1}$')
+                _, c, _ = st.columns([1,4,1], gap='medium')
+                with c:
+                    st.write('')
+                    trig_key = f"see_answer_{level}_{topic}_1"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    cleft, _, cright = st.columns([5.5, 0.1, 6], gap='medium')
+                    with cleft:
+                        st.write(r"""
+                                    **:blue[Reminder]**
+
+                                    The Laurent series for a complex function $f(z)$ about an arbitrary point $c$ is given by
+
+                                    $\qquad \qquad \qquad \displaystyle f(z) \; = \; \sum_{n= -\infty}^{\infty} a_n \, (z - c)^n$
+
+                                    where the coefficients $a_n$ are defined by a contour integral that generalizes 
+                                    Cauchy's integral formula:
+
+                                    $\qquad \qquad \quad \displaystyle a_n \; = \; \dfrac{1}{2\pi i} \, \oint_{\gamma} \, \dfrac{f(z)}{(z-c)^{n+1}} \, dz$
+
+                                    The path of integration $\gamma$ is counterclockwise around a Jordan curve enclosing $c$ and 
+                                    lying in an annulus $A$ in which $f(z)$ is holomorphic (analytic)
+
+                                    **:green[SOLUTION]**
+
+                                    Phân tích thành phân thức đơn giản:
+
+                                    $\qquad \displaystyle f(z) = \dfrac{z}{(z-i)(z+i)} = \dfrac{1}{2}\left(\dfrac{1}{z-i} + \dfrac{1}{z+i}\right)$
+
+                                    Đặt $w = z - i$, khi đó $z + i = w + 2i$. 
+                                    
+                                    - Với $0 < |w| < 2$:
+
+                                    $\qquad \displaystyle \dfrac{1}{z+i} = \dfrac{1}{2i}\cdot\dfrac{1}{1 + \frac{w}{2i}} = \sum_{n=0}^{\infty} \dfrac{(-1)^n}{(2i)^{n+1}}\, w^n = -\sum_{n=0}^{\infty} \left(\dfrac{i}{2}\right)^{n+1} w^n$
+
+                                    Vậy
+
+                                    $\qquad \displaystyle f(z) = \dfrac{1}{2(z-i)} - \dfrac{1}{2}\sum_{n=0}^{\infty} \left(\dfrac{i}{2}\right)^{n+1} (z-i)^n, \quad 0 < |z-i| < 2$
+
+                                    Tức là $\boxed{a_{-1} = \dfrac{1}{2}}$, và $a_n = -\dfrac{i^{n+1}}{2^{n+2}}$ với $n \ge 0$.                                    
+                                """)
+                    with cright:
+                        st.write(r"""
+                                    Khai triển bắt đầu bằng:
+
+                                    $\qquad \displaystyle f(z) = \dfrac{1}{2(z-i)} - \dfrac{i}{4} + \dfrac{1}{8}(z-i) + \cdots$
+
+                                    $z_0 = i$ là cực điểm đơn với $\text{Res}_{z=i} f = \dfrac12$.
+
+                                    - Với $|z - i| > 2$. Khi đó $\left|\dfrac{2i}{w}\right| < 1$, nên
+
+                                    $\qquad \displaystyle \dfrac{1}{z+i} = \dfrac{1}{w + 2i} = \dfrac{1}{w}\cdot\dfrac{1}{1 + \frac{2i}{w}} = \sum_{n=0}^{\infty} \dfrac{(-2i)^n}{w^{n+1}}$
+
+                                    Thay vào phân tích ở trên:
+
+                                    $\qquad \displaystyle f(z) = \dfrac{1}{2w} + \dfrac{1}{2}\sum_{n=0}^{\infty} \dfrac{(-2i)^n}{w^{n+1}}$
+
+                                    Số hạng $n = 0$ của tổng cho thêm $\dfrac{1}{2w}$, cộng với $\dfrac{1}{2w}$ ở đầu ta được $\dfrac{1}{w}$. 
+                                    
+                                    Vậy
+
+                                    $\qquad \displaystyle f(z) = \dfrac{1}{z-i} + \dfrac{1}{2}\sum_{n=1}^{\infty} \dfrac{(-2i)^n}{(z-i)^{n+1}}, \quad |z-i| > 2$
+
+                                    Khai triển bắt đầu bằng:
+
+                                    $\qquad \displaystyle f(z) = \dfrac{1}{z-i} - \dfrac{i}{(z-i)^2} - \dfrac{2}{(z-i)^3} + \cdots$
+
+                                    Ở miền này, khai triển chỉ có các lũy thừa âm của $(z-i)$, tức $a_n = 0 \quad \forall n \ge 0$.
+
+                                    Do đó 
+                                    
+                                    $\qquad \qquad \qquad \boxed{\, a_{-1} \; = \; \text{Res}_{z\,= \,i} f \, + \text{Res}_{z\,= \, -i} f \, \; = \; 1 \,}$
+                                """)
 
         with st.expander('**:green[Câu 2]**'):
             c1, c2 = st.columns([1, 4])
