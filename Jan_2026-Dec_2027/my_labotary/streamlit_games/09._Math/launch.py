@@ -695,27 +695,75 @@ elif topic == 'DSA':
                                     ''')
 
         with st.expander("**:green[Câu 4]**"):
-            c1, c2 = st.columns([1.75, 3], gap='medium')
+            c1, c2 = st.columns([1.21, 4.11], gap='large')
             with c1:
                 st.write(
-                    '''
+                    r'''
                         Let 
                         - A is 1
                         - B is 100
                         - C is 0
                         ```python
-                            Loop 10000 times:
-                                C is average of A and B
-                                If A is equal to C or B is equal to C:
-                                    Exit Loop
-                                Set A to B
-                                Set B to C 
+                        Loop 10000 times:
+                            C is average of A and B
+                            If (A is equal to C) or \ 
+                                (B is equal to C):
+                                Exit Loop
+                            Set A to B
+                            Set B to C 
                         ```
+
+                        Find the value of A
                     '''
                 )
+                trig_key = f"see_answer_{level}_{topic}_4"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    cleft, cright = st.columns([3, 2], gap='medium')
+                    with cleft:
+                        st.write(r"""
+                                    **:green[SOLUTION]**
+
+                                    This scripts is equivalent to
+                                    - Initially, we have 
+                                    
+                                    $\qquad \qquad A_0=0, B_0=100$ 
+
+                                    - For each iteration ($n \geq 1$), we compute
+
+                                    $\qquad \qquad C_n = \dfrac{A_n + B_n}{2}$
+
+                                    - Then we assign
+
+                                    $\qquad \qquad \quad \begin{cases} A_{n+1} = B_n \\[3pt] B_{n+1} = C_n \end{cases}$
+
+                                    - The loop stops when $A_n = C_n$ or $B_n = C_n$ (due to floating-point precision).
+
+                                    After a number of iterations, the process terminates with $\boxed{A = 67}$
+                                """)
+
+                    with cright:
+                        st.write("""
+                                    **:blue[Python script]**
+                                    ```python
+                                    A = 1
+                                    B = 100
+                                    C = 0
+
+                                    for _ in range(10000):
+                                        C = (A + B) / 2
+                                        if (A == C) or (B == C):
+                                            break
+                                        A = B
+                                        B = C
+
+                                    print(f"A: {A:.2f}, B: {B:.2f}, C: {C}")
+                                    ```
+                                """)
 
         with st.expander("**:green[Câu 5]**"):
-            c1, c2 = st.columns([1.75, 3], gap='medium')
+            c1, c2 = st.columns([1.21, 3], gap='medium')
             with c1:
                 st.write(''' 
                             Given the following program, what is the final value of C?
@@ -723,40 +771,164 @@ elif topic == 'DSA':
                             - B is 91
                             - C is 0
 
-                                    While A-2 is strictly greater than B
-                                    Subtract two from A
-                                    And add one to C
+                            ```python
+                            While A-2 is strictly greater than B:
+                                Subtract two from A
+                                And add one to C
+                            ```
                         ''')
+                trig_key = f"see_answer_{level}_{topic}_5"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    _, cleft, cright = st.columns([0.1, 2, 2], gap='medium')
+                    with cleft:
+                        st.write("**:green[SOLUTION]**")
+                        st.write(r"""
+                                    This program is equivalent to:
+                                    - Initially, we have
+                                    
+                                    $\qquad \qquad A_0 = 167, \quad B = 91, \quad C_0 = 0$
+
+                                    While the condition 
+                                    
+                                    $\qquad \quad A_n - 2 > B \;$ holds $\; \Leftrightarrow \; A_n > 93$
+
+                                    we perform:
+                                    
+                                    $\qquad \qquad \qquad \begin{cases} A_{n+1} = A_n - 2 \\ C_{n+1} = C_n + 1 \end{cases}$
+                                """)
+                    with cright:
+                        st.write(r"""
+                                    - The loop stops when $A_n \le 93$.
+
+                                    Hence, after exactly $\boxed{n = \tfrac{A_0 - B}{2} = 37}$ iterations, we obtain:
+
+                                    $\qquad \qquad A = 93,\quad \boxed{\, C = n = 37 \,}$
+                                """)
+                        st.write("""
+                                    **:blue[Python script]**
+                                    ```python
+                                    A, B, C = 167, 91, 0
+
+                                    while A - 2 > B:
+                                        A += -2
+                                        C += 1
+
+                                    print(C)
+                                    ```
+                                """)
 
         with st.expander("**:green[Câu 6]**"):
-            c1, c2 = st.columns([1.75, 3], gap='medium')
+            c1, c2 = st.columns([1.21, 2.88], gap='large')
             with c1:
                 st.write(
-                    '''
+                    r'''
                         Given the following function definition:
 
-                            define f(x):
-                                result = 1
-                                for i from 1 to x (inclusively):
-                                    result = result + i 
-                            return result
+                        ```python
+                        define f(x):
+                            result = 1
+                            for i from 1 to x (inclusively):
+                                result = result + i 
+                        return result
+                        ```
 
-                        How many **additions** will take place while evaluating f(f(f(3)))?
+                        How many **additions** will take place while evaluating 
+                        
+                        $\qquad \qquad \qquad \qquad f(f(f(3)))$
                     '''
                 )
+                trig_key = f"see_answer_{level}_{topic}_6"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    cleft, _, cright = st.columns([2.88, 0.1, 2.44], gap='medium')
+                    with cleft:
+                        st.write(r"""
+                                    **:green[SOLUTION]**
+
+                                    Từ định nghĩa `def f(x)`, ta thấy rằng $f$ thực hiện đúng :blue[$x$ phép cộng] với mọi giá trị đầu vào $x$, và
+
+                                    $\qquad \qquad f(x) \; = \; 1 + \displaystyle \sum_{u=1}^x u \; = \; 1 + \dfrac{x(x+1)}{2}$
+
+                                    do đó, số phép cộng trong $f(f(f(3)))$ bao gồm:
+                                    - Bước 1. Trong $f(3)$ có $3$ phép cộng, hơn nữa $f(3) = 7$
+                                    - Bước 2. Tương tự 
+                                    
+                                    $\qquad f(f(3)) = f(7)$ có $7$ phép cộng, và $f(f(3)) = 29$
+                                """)
+                    with cright:
+                        st.write("""
+                                    **:blue[Python script]**
+
+                                    ```python
+                                    def f(x):
+                                        res = 1
+                                        cnt_addition = 0
+                                        
+                                        for i in range(1, x+1):
+                                            res += i
+                                            cnt_addition += 1
+                                        
+                                        print(f"No of additions: {cnt_addition}")
+                                        
+                                        return res
+
+                                    final_res = f(f(f(3)))
+                                    ```    
+                                """)
+                    st.write(r"Như vậy, $f(f(f(3)))$ có tổng cộng $\boxed{3 + 7 + 29 = 39}$ (phép cộng)")
 
         with st.expander("**:green[Câu 7]**"):
-            c1, c2 = st.columns([1.75, 2], gap='medium')
+            c1, c2 = st.columns([1.21, 2.88], gap='medium')
             with c1:
-                st.write('''
-                            Cho một :green[list] với $99$ số phân biệt (distinct integers) trong tập $1, 2, \\ldots, 100$
+                st.write(r'''
+                            Cho một :green[list] với $99$ số phân biệt (distinct integers) trong tập 
+                            
+                            $\qquad \qquad \qquad 1, 2, \ldots, 100$
 
                             Hãy viết một chương trình để tìm ra số bị thiếu
                         ''')
+                trig_key = f"see_answer_{level}_{topic}_7"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    cleft, cright = st.columns([3, 2], gap='medium')
+                    with cleft:
+                        st.write(r"""
+                                    **:green[SOLUTION]**
+
+                                    Có một mẹo cực nhanh cho bài toán này, thay vì loop qua từng số rồi dò xem nó có trong bộ hay không 
+                                    (có độ phức tạp O(n x n = n^2)) ?
+
+                                    Thay vào đó, ta chỉ cần đúng O(n) với
+
+                                    - Bước 1. Tính tổng $S_n$ tất cả các số đã có trong bộ (với complexity O(n))
+                                    - Bước 2. Tính tổng tất cả $100$ số từ $1$ đến $100$ qua công thức 
+
+                                    $\qquad \qquad \qquad \qquad \dfrac{n (n+1)}{2} = 5050$
+
+                                    Khi đó, số bị thiếu sẽ là $\boxed{\, 5050 - S_n \,}$ 
+                                """)
+                    with cright:
+                        st.write("""
+                                    **:blue[Python script]**
+                                    ```python
+                                    # the given set of 99 distinct integers
+                                    nums = ... 
+
+                                    # Sum of this set
+                                    Sn = sum([x for x in num])
+
+                                    # Missing number
+                                    print(5050 - Sn)
+                                    ```
+                                """)
 
     elif level == 'Trung bình':
         with st.expander("**:green[Câu 1]**"):
-            c1, c2 = st.columns([2.5, 4], gap='medium')
+            c1, c2 = st.columns([1.21, 2.88], gap='large')
             with c1:
                 st.write("""
                             A company has 1000 sample products of identical appearance but different quality. 
@@ -766,21 +938,115 @@ elif topic == 'DSA':
                             What is the minimum number of comparisons needed (apply scale between two samples), to ensure we `find the best and the worst` among those 1000 products
                         """, unsafe_allow_html=True)
                 options = ["A. 2000", "B. 1998", "C. 1498", "D. 1001", "E. 2*log2(1000)"]
-                columns = st.columns(3)
+                columns = st.columns([2, 3, 2])
                 for idx, res in enumerate(options):
                     col = columns[idx % 3]
                     with col:
                         st.write(res)
+                _, c, _ = st.columns([1, 2, 1])
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_1"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    cleft, cright = st.columns([3, 4], gap='medium')
+                    with cleft:
+                        st.write('**:green[SOLUTION]**')
+                        st.write(r'''
+                                    - Nếu làm kiểu “tìm max rồi tìm min” riêng biệt sẽ tốn
+
+                                    $\qquad \qquad 2 \times 999 = 1998$ lần so sánh 
+                                    
+                                    do đó, pp này không tối ưu.
+                                    - Tuy nhiên, ta sẽ tối ưu là chia để trị + tận dụng thông tin từ các trận thua/thắng.
+                                ''')
+                        img_path = Path(__file__).parent / "assets" / "DSA/medium" / f"pic_01.png"
+                        if img_path.exists():
+                            st.image(img_path)
+                    with cright:
+                        st.write(r"""
+                                    Theo đó,
+                                    
+                                    $\; \diamond$ Bước 1: Ghép đôi và so sánh lần đầu (500 phép so sánh)
+                                    - Ghép ngẫu nhiên 1000 sản phẩm thành **500 cặp**.
+                                    - So sánh từng cặp, sẽ có thắng có thua;  
+                                    - Tách thành 2 nhóm: :green[500 winners] và :red[500 losers]
+                                    
+                                    $\; \diamond$ Bước 2. Tìm sản phẩm tốt nhất (499 lần so sánh)
+                                    - Sản phẩm tốt nhất chắc chắn nằm trong nhóm 500 người thắng (vì nếu nó thua bất kỳ ai thì không thể là tốt nhất).
+
+                                    $\; \diamond$ Bước 3: Tìm sản phẩm tệ nhất (499 lần so sánh)
+                                    - Sản phẩm tệ nhất chắc chắn nằm trong nhóm 500 người thua (vì nếu nó thắng bất kỳ ai thì không thể là tệ nhất).
+
+                                    Như vậy, ta chỉ cần 
+                                    
+                                    $\qquad \qquad \boxed{500 \, + \, 499 \, + \, 499 \; = \; 1498}$ (comparisons)
+                                """)
 
         with st.expander("**:green[Câu 2]**"):
-            c1, c2 = st.columns([2.5, 4], gap='medium')
+            c1, c2 = st.columns([1.21, 4.11], gap='large')
             with c1:
                 st.write(''' 
                             Find all datetime format YYYYMMDD from 1600s to 2500 such that the term YYYYMMDD is a perfect square.
                             For example
 
-                                2024-10-01  meant   20241001 = 4499 ^ 2
+                                    dt = 2024-10-01  
+                                    
+                            holds since   
+                            
+                                20241001 = 4499 ^ 2
                         ''')
+                _, c, _ = st.columns([1, 2, 1])
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_2"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    cleft, cright = st.columns(2, gap='medium')
+                    with cleft:
+                        st.write("""
+                                    **:green[SOLUTION]**
+
+                                    Tùy thuộc vào ngôn ngữ lập trình và các thư viện tương ứng bạn sử dụng.
+
+                                    Ở đây tôi sẽ dùng Python với 2 phương pháp tiếp cận
+
+                                    Cách 1.
+                                    ```python
+                                    import pandas as pd
+
+                                    dt_rgn = pd.date_range('1600-01-01', '2500-12-31')
+                                    ```
+                                """)
+                    with cright:
+                        st.write("""
+                                    **Cách 2**
+                                    ```python
+                                    import datetime
+
+                                    def is_valid_date(num):
+                                        s = str(num)
+                                        if len(s) != 8:
+                                            return False
+                                        year = int(s[:4])
+                                        month = int(s[4:6])
+                                        day = int(s[6:8])
+                                        try:
+                                            datetime.date(year, month, day)
+                                            return True
+                                        except:
+                                            return False
+
+                                    start = 4000
+                                    end = 5000
+
+                                    results = []
+                                    for n in range(start, end + 1):
+                                        sq = n * n
+                                        if is_valid_date(sq):
+                                            results.append((sq, n))
+                                    ```
+                                """)
 
         with st.expander("**:green[Câu 3]**"):
             c1, c2 = st.columns([2.5, 4], gap='medium')
