@@ -998,11 +998,13 @@ elif topic == 'DSA':
                         ''')
                 _, c, _ = st.columns([1, 2, 1])
                 with c:
+                    st.write('')
                     trig_key = f"see_answer_{level}_{topic}_2"
                     see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                    st.write('')
             with c2:
                 if see_answer:
-                    cleft, cright = st.columns(2, gap='medium')
+                    cleft, cright = st.columns([3.5, 2], gap='medium')
                     with cleft:
                         st.write("""
                                     **:green[SOLUTION]**
@@ -1011,11 +1013,23 @@ elif topic == 'DSA':
 
                                     Ở đây tôi sẽ dùng Python với 2 phương pháp tiếp cận
 
-                                    Cách 1.
+                                    - **Cách 1.** Dùng pandas để tạo các ngày trong khoảng thời gian cho trước
                                     ```python
                                     import pandas as pd
 
-                                    dt_rgn = pd.date_range('1600-01-01', '2500-12-31')
+                                    # List of dates between 1600-01-01 and 2499-12-31
+                                    dt_rgn = pd.date_range('1600-01-01', '2499-12-31')
+
+                                    # Loop and find
+                                    for dt in dt_rgn:
+                                    
+                                        # convert to integer type
+                                        dt_int = int(dt.strftime('%Y%m%d'))
+                                        dt_sqrt = int(dt_int**0.5)
+
+                                        # condition
+                                        if dt_sqrt**2 == dt_int:
+                                            print(f"{dt} is a squared number, since {dt_int} = {dt_sqrt}^2")
                                     ```
                                 """)
                     with cright:
@@ -1037,11 +1051,8 @@ elif topic == 'DSA':
                                         except:
                                             return False
 
-                                    start = 4000
-                                    end = 5000
-
                                     results = []
-                                    for n in range(start, end + 1):
+                                    for n in range(4000, 5000):
                                         sq = n * n
                                         if is_valid_date(sq):
                                             results.append((sq, n))
@@ -1049,38 +1060,163 @@ elif topic == 'DSA':
                                 """)
 
         with st.expander("**:green[Câu 3]**"):
-            c1, c2 = st.columns([2.5, 4], gap='medium')
+            c1, c2 = st.columns([1.21, 2.88], gap='medium')
             with c1:
-                st.write('''
-                            Let f(x, y) = x @ y = (xy) / (x + y)
+                st.write(r'''
+                            We define the function $f$ and the operator $\oplus$ as:
+                            
+                            $\qquad \qquad f(x, y) \; = \; x \oplus  y \; = \; \dfrac{xy}{x+y}$
 
-                            Find conjunction 10 n times of 2 with this function
+                            Find conjunction $10$ times of $2$ with this function
                         ''')
+                _, c, _ = st.columns([1, 2, 1])
+                with c:
+                    st.write('')
+                    trig_key = f"see_answer_{level}_{topic}_3"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                    st.write('')
+            with c2:
+                if see_answer:
+                    cleft, cmid, cright = st.columns([4.5, 4, 5], gap='medium')
+                    with cleft:
+                        st.write(r"""
+                                    **:green[SOLUTION]**
+
+                                    - Dễ dàng thấy rằng 
+
+                                    $\qquad \; \dfrac{1}{x \oplus y} \; = \; \dfrac{x+y}{xy} \; = \; \dfrac{1}{x} + \dfrac{1}{y}$
+
+                                    - Đề bài yêu cầu tính
+
+                                    $\qquad \qquad \quad \underbrace{2 \oplus 2 \oplus \dots \oplus 2}_{n \text{ lần}}$
+                                """)
+                    with cmid:
+                        st.write('Từ các giả thiết, dẫn đến')
+                        st.write(r"$\qquad \quad \dfrac{1}{\underbrace{2 \oplus 2 \oplus \dots \oplus 2}_{n \text{ lần}}} \; = \; \dfrac{n}{2}$")
+                        st.write("Cuối cùng, thay $n=10$, ta được")
+                        st.latex(r"\boxed{\underbrace{2 \oplus 2 \oplus \dots \oplus 2}_{n \text{ lần}} \; = \; 0.2}")
+                    with cright:
+                        st.write(r"""
+                                    **:blue[Python script]**
+
+                                    ```python
+                                    def f(x, y):
+                                        return (x * y) / (x + y)
+
+                                    result = 2
+
+                                    # conjunction 10 times (9 iterations)
+                                    for _ in range(9):
+                                        result = f(result, 2)
+                                    
+                                    print(result)
+                                    ```
+                                """)
 
         with st.expander("**:green[Câu 4]**"):
-            c1, c2 = st.columns([2.5, 4], gap='medium')
+            c1, c2 = st.columns([1.21, 4.11], gap='large')
             with c1:
-                st.write('''
-                            Find the smallest subset of integers that you can use to produce $1, 2, \\ldots, 40$ 
+                st.write(r'''
+                            Find the smallest subset of integers that you can use to produce 
+                            
+                            $\qquad \quad \qquad \big\lbrace 1, 2, \ldots, 40 \big \rbrace$ 
+
                             by only using $+$ or $-$
 
                             Each number in the subset can be used at most one time.
                         ''')
+                _, c, _ = st.columns([1, 2, 1])
+                with c:
+                    st.write('')
+                    trig_key = f"see_answer_{level}_{topic}_4"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                    st.write('')
+            with c2:
+                if see_answer:
+                    cleft, _, cright = st.columns([5, 0.1, 6], gap='medium')
+                    with cleft:
+                        st.write(r'''
+                                    **:green[SOLUTION]**
+
+                                    Để xây dựng tập con nhỏ nhất các số nguyên sao cho chỉ dùng phép $+$ và $-$, mỗi số trong tập được dùng tối đa một lần,
+                                    mỗi "chữ số" chỉ nhận một trong ba giá trị: $\lbrace-1, 0, 1 \rbrace$; tương ứng với việc:
+                                    - trừ số đó đi,
+                                    - không dùng số đó
+                                    - cộng số đó vào
+
+                                    Vì vậy tập tối ưu chính là các lũy thừa của 3:
+                                    
+                                    $\qquad \qquad S \; = \; \big\lbrace 3^0,\, 3^1, \, 3^2, \, 3^3 \big\rbrace = \big \lbrace 1, \, 3, \, 9, \, 27 \big\rbrace$
+
+                                    - **:blue[Tính đúng.]** Với $S$ đã cho; $\forall \, n \, \in \, [-40, 40]$ đều có thể biểu diễn duy nhất dưới dạng:
+
+                                    $\qquad \qquad \quad n \; = \; e_0 \cdot 1 + e_1 \cdot 3 + e_2 \cdot 9 + e_3\cdot 27$
+
+                                    trong đó $e_i \, \in \, \lbrace -1, 0, 1 \rbrace$.
+                                ''')
+                    with cright:
+                        st.write(r"""
+                                    Do đó
+
+                                    $\qquad \quad \displaystyle \mathcal{A} = \Big\lbrace n \; = \; \sum_{k=1}^3 e_k \cdot 3^k \Big| \; e_i \, \in \, \lbrace -1, 0, 1 \rbrace \Big\rbrace \; = \; [-40, 40]$
+
+                                    - **:blue[Tính tối thiểu (không thể dùng ít hơn 4 số)]**
+
+                                    Số lượng tổ hợp dấu khác nhau tối đa là $3^k$ (mỗi số có $3$ lựa chọn: $+$, $-$, hoặc không dùng).
+                                    Trong đó có cả số $0$ và các số âm, nên số lượng số dương khác nhau tối đa tạo được là
+
+                                    $\qquad \qquad \qquad \qquad \qquad \qquad \dfrac{3^k - 1}{2}$  (số hạng)
+
+                                    Như vậy, ta cần
+
+                                    $\qquad \qquad \qquad \dfrac{3^k - 1}{2} \geq 40 \; \Rightarrow \; 3^k \geq 81 \;$ hay $\; k \geq 4$
+
+                                    Vậy $4$ là số phần tử nhỏ nhất có thể và tập con nhỏ nhất cần tìm là
+
+                                    $\qquad \qquad \qquad \qquad \qquad \color{Blue} \boxed{S \; = \; \big \lbrace 1, \, 3, \, 9, \, 27 \big\rbrace}$
+                                """)
 
         with st.expander("**:green[Câu 5]**"):
-            c1, c2 = st.columns([2.5, 4], gap='medium')
+            c1, c2 = st.columns([1.21, 4.11], gap='large')
             with c1:
                 st.write('''
                             Develop an algorithm to find both the minimum and maximum of a list of $n$ numbers using no more than $3n/2$ comparisons.
                         ''')
-                
+                _, c, _ = st.columns([1, 2, 1])
+                with c:
+                    st.write('')
+                    trig_key = f"see_answer_{level}_{topic}_5"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                    st.write('')
+            with c2:
+                if see_answer:
+                    st.write("**:green[SOLUTION]**")
+                    cleft, _, cright, _ = st.columns([3, 0.1, 2, 0.1], gap='medium')
+                    with cleft:
+                        st.write(r"""
+                                    For an unsorted array of $n$ numbers, it takes $n-1$ comparisons to identify
+                                    either the minimum or the maximum of the array. 
+                                    However, it takes at most $3n/2$ comparisons to identify both the minimum and the maximum. 
+                                    If we separate the elements to $n/2$ pairs, compare the elements in each pair and put the 
+                                    smaller one in group $A$ and the larger one in group $B$. 
+                                """)
+                    with cright:
+                        st.write(r"""
+                                    This step takes $n/2$ comparisons. 
+                                    Since the minimum of the whole array must be in group $A$ and the maximum must be in group B, 
+                                    we only need to find the minimum in A and the maximum in B, either of which takes $n/2 - 1$ comparisons. 
+                                    So the total number of comparisons is at most $3n/2$
+                                """)
+
     elif level == 'Khó':
         with st.expander("**:green[Câu 1 (Poisonous wine)]**"):
-            c1, c2 = st.columns([2.25, 4], gap='medium')
+            c1, _, c2 = st.columns([1.21, 0.05, 2.88])
             with c1:
                 st.write(""" 
-                            You've got $1000$ bottles of wine for a birthday party. $20$ hours before the party, 
-                            the winery sent you an :red[urgent message] that one of the bottles was **:red[poisoned]**.
+                            You've got $1000$ bottles of wine for a birthday party. 
+                            
+                            $20$ hours before the party, the winery sent you an :red[urgent message] that one of the bottles 
+                            was **:red[poisoned]**.
 
                             - You happen to have $10$ lab rats that you can use to test whether a bottle is poisoned or not.
                             - The poison is so strong that any amount will kill a mouse in **:orange[exactly $18$ hours]**. 
@@ -1088,6 +1224,58 @@ elif topic == 'DSA':
 
                             Is there a sure way that you can find the poisoned bottle using the 10 mice before the party?
                         """)
+                _, c, _ = st.columns([1, 2, 1])
+                with c:
+                    st.write('')
+                    trig_key = f"see_answer_{level}_{topic}_1"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                    st.write('')
+            with c2:
+                if see_answer:
+                    st.write("**:green[SOLUTION]**")
+                    cleft, _, cright, _ = st.columns([6, 0.5, 4.11, 0.2], gap='small')
+                    with cleft:
+                        st.write(r"""
+                                    If the mice can be tested sequentially to eliminate half of the bottles each time,
+                                    the problem becomes a simple binary search problem. 
+                                    
+                                    $10$ mice can identify the poisonous bottle in up to $1024$ bottles of wines. 
+                                """)
+
+                        img_path = Path(__file__).parent / "assets" / "DSA/hard" / f"pic_01.png"
+                        if img_path.exists():
+                            st.image(img_path)
+
+                        st.write(r"""
+                                    Unfortunately, since the symptom won't show up until $18$ hours later and we only have $20$ hours, 
+                                    we cannot sequentially test the mice.
+
+                                    Nevertheless, the binary search idea still applies. All integers between $1$ and $1000$ can be 
+                                    expressed in $10$-bit binary format. 
+                                    
+                                    For example, bottle $1000$ can be labeled as **:red[11111]:blue[0]:red[1]:blue[000]** since 
+                                    
+                                    $\qquad \qquad 1000 = 2^9 + 2^8 + 2^7 + 2^6 + 2^5 + 2^3$
+                                """)
+
+                    with cright:
+                        st.write(r"""
+                                    Now 
+                                    - let mouse $1$ take a sip from every bottle that has a $1$ in the **first bit** (the lowest bit
+                                    on the right); 
+                                    - let mouse $2$ take a sip from every bottle with a $1$ in the **second bit**; ... ;and,
+                                    - finally, let mouse $10$ take a sip from every bottle with a 1 in the **$10$th bit** (the highest bit).
+                                    
+                                    Eighteen hours later, if we line up the mice from the highest to the lowest bit and treat a
+                                    live mouse as 0 and a dead mouse as I, we can easily back track the label of the
+                                    poisonous bottle. 
+                                    
+                                    For example, if the 6th, 7th, and 9th mice are dead and all others are
+                                    alive, the line-up gives the sequence **:blue[0]:red[1]:blue[0]:red[11]:blue[00000]** and 
+                                    the label for the poisonous bottle is 
+                                    
+                                    $\qquad \qquad \qquad \quad 28 + 26 + 25 =352.$
+                            """)
 
 if topic == "Lượng giác":
     if level == "Dễ":
@@ -1573,23 +1761,109 @@ elif topic == 'Graph theory':
                         if img_path.exists():
                             st.image(img_path)
 
-        with st.expander('**:green[Câu 2 (Handshaking lemma))]**'):
-            c1, c2 = st.columns([1.6, 3], gap='medium')
+        with st.expander('**:green[Câu 2 (Handshaking lemma)]**'):
+            c1, c2 = st.columns([1.21, 4.11], gap='medium')
             with c1:
                 st.write('Prove that the sum of the degrees of the vertices of any finite graph is even')
+                _, c, _ = st.columns([1, 2, 1])
+                with c:
+                    st.write('')
+                    trig_key = f"see_answer_{level}_{topic}_2"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                    st.write('')
+            with c2:
+                if see_answer:
+                    cleft, _, cright, _ = st.columns([2.88, 0.2, 2.44, 0.1], gap='medium')
+                    with cright:
+                        st.write("""
+                                    **:green[SOLUTION]**
+
+                                    Mỗi cạnh nối đúng hai đỉnh (hoặc nối một đỉnh với chính nó nếu cho phép khuyên).
+
+                                    - Khi thêm một cạnh thường: bậc của hai đỉnh tăng thêm 1 → tổng bậc tăng 2.
+                                    - Khi thêm một khuyên: bậc của một đỉnh tăng thêm 2 → tổng bậc tăng 2.
+
+                                    Ban đầu đồ thị không có cạnh thì tổng bậc = 0 (chẵn).  
+                                    Mỗi lần thêm cạnh, tổng bậc tăng đúng 2 đơn vị, nên luôn giữ được tính chẵn.
+
+                                    Vậy tổng bậc của mọi đồ thị hữu hạn luôn là số chẵn.
+                                """)
+                    with cleft:
+                        st.write("")
+                        img_path = Path(__file__).parent / "assets" / "graph_theory/easy" / f"pic_02.png"
+                        if img_path.exists():
+                            st.image(img_path)
 
         with st.expander('**:green[Câu 3 (Simple graph)]**'):
-            c1, c2 = st.columns([1.6, 3], gap='medium')
+            c1, c2 = st.columns([1.21, 4.11], gap='large')
             with c1:
-                st.write('Show that every simple graph has two vertices of the same degree.')
+                st.write('Show that every simple graph has $2$ vertices of the same degree.')
+                _, c, _ = st.columns([1, 4, 1])
+                with c:
+                    st.write('')
+                    trig_key = f"see_answer_{level}_{topic}_3"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                    st.write('')
+            with c2:
+                if see_answer:
+                    cleft, _, cright, _ = st.columns([3, 0.2, 1, 0.2], gap='medium')
+                    with cleft:
+                        st.write(r"""
+                                    **:green[SOLUTION]**
+                                    
+                                    Xét đồ thị đơn $G$ có $n$ đỉnh ($n \ge 2$).
+                                    
+                                    - Bậc của mỗi đỉnh chỉ có thể thuộc tập $\{0, 1, 2, \dots, n-1\}$.
+                                    - Tuy nhiên, không thể đồng thời tồn tại một đỉnh bậc $0$ và một đỉnh bậc $n-1$, vì nếu có đỉnh nối 
+                                    với tất cả $n-1$ đỉnh còn lại thì không còn đỉnh nào cô lập.
+                                    
+                                    Do đó, các bậc thực tế chỉ có thể nhận tối đa $n-1$ giá trị khác nhau.
+
+                                    Vì có $n$ đỉnh mà chỉ có tối đa $n-1$ bậc khả dĩ, theo nguyên lý chuồng bồ câu, ít nhất 
+                                    hai đỉnh phải cùng bậc.                                
+                                """)
+                    with cright:
+                        img_path = Path(__file__).parent / "assets" / "graph_theory/easy" / f"pic_03.png"
+                        if img_path.exists():
+                            st.image(img_path)
 
         with st.expander('**:green[Câu 4 (complete graph)]**'):
-            c1, c2 = st.columns([1.6, 3], gap='medium')
+            c1, c2 = st.columns([1.21, 4.11], gap='medium')
             with c1:
                 st.write('Prove that a complete graph with n vertices contains $\\tfrac{n(n-1)}{2}$ edges.')
+                _, c, _ = st.columns([1, 4, 1])
+                with c:
+                    st.write('')
+                    trig_key = f"see_answer_{level}_{topic}_4"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                    st.write('')
+            with c2:
+                if see_answer:
+                    cleft, _, cright, _ = st.columns([1.6, 0.1, 2.2, 0.1], gap='medium')
+                    with cleft:
+                        st.write(r"""
+                                    **:green[SOLUTION]**
+                                    
+                                    Chứng minh bằng quy nạp theo $n$:
+                                    - Khi $n = 1$, đồ thị đầy đủ $G_1$ không có cạnh nào.
+                                    
+                                    $\qquad \qquad \qquad \qquad \qquad \dfrac{1\cdot(1-1)}{2} = 0$
+                                    
+                                    đúng.
+                                    - Giả sử $G_k$ có đúng $\dfrac{k(k-1)}{2}$ cạnh.
+                                """)
+                    with cright:
+                        st.write(r"""
+                                    - Bước quy nạp: Xét $G_{k+1}$. Lấy $G_k$ và thêm một đỉnh mới. Khi đó, đỉnh mới phải nối với tất cả $k$
+                                    đỉnh cũ → cần thêm đúng $k$ cạnh. Tổng số cạnh của $K_{k+1}$ là:
+                                    
+                                    $\qquad \qquad \quad \quad \begin{array}{rcl} \dfrac{k(k-1)}{2} + k &=& \dfrac{k(k-1) + 2k}{2} \\[9pt] &=& \dfrac{k^2 - k + 2k}{2} \\[9pt] &=& \dfrac{k^2 + k}{2} \; = \; \dfrac{(k+1) \cdot ((k+1)-1)}{2} \end{array}$ 
+
+                                    Theo nguyên lý quy nạp, mệnh đề đúng với mọi $n \geq 1$.
+                                """)
 
         with st.expander('**:green[Câu 5 (Graph distance satisfies the triangle inequality)]**'):
-            c1, c2 = st.columns([1.6, 3], gap='medium')
+            c1, c2 = st.columns([1.21, 4.11], gap='medium')
             with c1:
                 st.write('''
                             If the distance $d(u,v)$ between two vertices $u$ and $v$ that can be connected by a path in a graph 
@@ -1598,7 +1872,7 @@ elif topic == 'Graph theory':
                         ''')
 
         with st.expander('**:green[Câu 6 (bipartite)]**'):
-            c1, c2 = st.columns([1.6, 3], gap='medium')
+            c1, c2 = st.columns([1.21, 4.11], gap='medium')
             with c1: 
                 st.write('Showthat if every component of a graph is bipartite, then the graph is bipartite')
 
