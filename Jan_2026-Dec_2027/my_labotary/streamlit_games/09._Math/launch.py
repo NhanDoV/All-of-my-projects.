@@ -225,10 +225,40 @@ if topic == "zMixed multipletopics":
                             st.success(r"Therefore $N = 102564$")
 
         with st.expander('**:green[Câu 6]**'):
-            c1, c2 = st.columns([1, 3], gap='medium')
+            c1, c2 = st.columns([1.21, 4.11], gap='large')
             with c1:
                 st.write("Find all possible 2 positive integers $a, b$ such that")
-                st.write('$\\qquad \\qquad \\qquad \\dfrac{1}{a} + \\dfrac{1}{b} = \\dfrac{1}{17}$')
+                st.write(r'$\qquad \quad \qquad \dfrac{1}{a} \, + \, \dfrac{1}{b} \; = \; \dfrac{1}{17}$')
+                _, c, _ = st.columns([1,2,1], gap='medium')
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_6"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    st.write("**:green[SOLUTION]**")
+                    cleft, _, cright = st.columns([2.88, 0.2, 4.5])
+                    with cleft:
+                        st.write("We have")
+                        st.write(r"$\qquad \quad \begin{array}{rllc} & \quad \dfrac{1}{a} \; + \; \dfrac{1}{b} &=& \dfrac{1}{17} \\[12pt] \Rightarrow & 17(a \, + \, b) \; - \; ab &=& 0 \\[12pt] \Rightarrow & (a - 17) \cdot (b - 17) &=& 289 \end{array}$")
+                        st.write("Moreover, $289$ is a perfect square, which $3$ positive divisors are: $1, 17, 289$")
+                    with cright:
+                        st.write(r"Since $a, b$ are positive integers, so")
+                        st.latex(r"""
+                                    \left[ \; 
+                                        \begin{array}{l} 
+                                            (a-17) = \; 1 & , & b - 17 = 289 \\[6pt] 
+                                            (a-17) = \, 17 & , & b - 17 = \, 17 \\[6pt] 
+                                            (a-17) = 289 & , & b - 17 = \; 1  
+                                        \end{array} \right. 
+                                    \; \; \Rightarrow \; 
+                                    \left[ \; 
+                                        \begin{array}{l} 
+                                            (a, b) &=& (18, 306) \\[6pt] 
+                                            (a, b) &=& (34, 34) \\[6pt] 
+                                            (a, b) &=& (306, 18)                                          
+                                        \end{array} \right.
+                                """)
+                        st.success(r"Therefore, the possible solutions are $\lbrace (18, 306), (34, 34), (306, 18) \rbrace$")
 
         with st.expander('**:green[Câu 7]**'):
             c1, c2 = st.columns([1.2, 3], gap='medium')
@@ -248,15 +278,45 @@ if topic == "zMixed multipletopics":
 
     elif level == 'Trung bình':
         with st.expander("**:green[Câu 1]**"):
-            c1, c2 = st.columns([1.1, 3], gap='medium')
+            c1, c2 = st.columns([1.21, 4.11], gap='large')
             with c1:
-                st.write("""
-                            - A hollow cone of semi-vertical angle arctan( 1 / 2) is fixed vertex-downwards with its axis vertical and is being filled with water at a constant rate k. 
-                            - A spider which can run at speed u is asleep at the end of a web, hanging at a height h0 vertically above the vertex. 
-                            
-                            Find, in terms of k and h0, the minimum value of u that will enable the spider to escape a soaking, assuming that he starts to run upwards as soon as the water touches his feet.
+                st.write(r"""
+                            - A hollow cone of semi-vertical angle arctan( 1 / 2) is fixed vertex-downwards with its axis vertical 
+                            and is being filled with water at a constant rate $k$. 
+                            - A spider which can run at speed $u$ is asleep at the end of a web, hanging at a height $h_0$ vertically 
+                            above the vertex. 
+
+                            Find, in terms of $k$ and $h_0$, the minimum value of $u$ that will enable the spider to escape a soaking, 
+                            assuming that he starts to run upwards as soon as the water touches his feet.
                         """, 
                         unsafe_allow_html=True)
+                _, c, _ = st.columns([1, 2, 1])
+                with c:
+                    st.write('')
+                    trig_key = f"see_answer_{level}_{topic}_1"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                    st.write('')
+            with c2:
+                if see_answer:
+                    st.write("**:green[SOLUTION]**")
+                    cleft, _, cright, _ = st.columns([1.5, 0.1, 1.8, 0.1], gap='medium')
+                    with cleft:
+                        st.write(r"- Let $R, h$ be radius and height of the cone respectively, then we have")
+                        st.write(r"$\qquad \qquad \dfrac{R}{h} \, = \, \tan \theta \, = \, \dfrac{1}{2} \; \Rightarrow \; R = \dfrac{h}{2}$")
+
+                        img_path = Path(__file__).parent / "assets" / "zMultp/medium" / f"pic_01.png"
+                        if img_path.exists():
+                            st.image(img_path)
+
+                    with cright:
+                        st.write(r"- Also we have the volumn")
+                        st.write(r"$\qquad \qquad \qquad \qquad \qquad \qquad V = \dfrac{1}{3} \cdot \pi R^2 \, h = \dfrac{\pi h^3}{12}$")
+                        st.write("and hence")
+                        st.write(r"$\qquad \qquad \qquad \qquad \qquad \qquad \quad \dfrac{dV}{dt} \, = \, \dfrac{\pi h^2}{4} \cdot \dfrac{dh}{dt}$")
+                        st.write(r"- Since the water filled at a constant $k$ hence $k = \dfrac{dV}{dt}$, so")
+                        st.write(r"$\qquad \qquad \qquad \qquad \qquad \qquad \qquad \dfrac{dh}{dt} \, = \, \dfrac{4k}{\pi h^2}$")
+                        st.write(r"To escape the cone at the initial height $h_0$, the minimum value of speed $u$ must be")
+                        st.write(r"$\qquad \qquad \qquad \qquad \qquad \qquad u_0 \; \geq \; \left. \dfrac{dh}{dt} \right|_{h_0} \; = \; \dfrac{4k}{\pi h_0^2}.$")
 
         with st.expander("**:green[Câu 2]**"):
             c1, c2 = st.columns([1, 3], gap='medium')
@@ -926,6 +986,89 @@ elif topic == 'DSA':
                                     ```
                                 """)
 
+        with st.expander("**:green[Câu 8]**"):
+            c1, c2 = st.columns([1.21, 4.11], gap='large')
+            with c1:
+                st.write(r'''
+                            Give a fast way to multiply an integer by 7 without using the multiplication (*) operator?
+                        ''')
+                trig_key = f"see_answer_{level}_{topic}_8"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    cleft, cright = st.columns([2, 3], gap='medium')
+                    with cleft:
+                        st.write(r"""
+                                    **:green[SOLUTION]**
+
+                                    - Using 
+                                    ```python
+                                    (x << 3) - x, 
+                                    ```
+                                    where `<<` is the **:red[bit-shift left operator]**. 
+                                    - `x << 3` is equivalent to `x * (2^3)`.
+
+                                    Hence `(x << 3) - x` is `x * 7`
+                                """)
+                    with cright:
+                        st.write("""
+                                    **:blue[Python script]**
+                                    ```python
+                                    x = 9
+
+                                    # Nhân trực tiếp với 7
+                                    print(x * 7)
+
+                                    # Left-shift operator (Dịch trái 3 bit)
+                                    ls3_x = x << 3
+
+                                    print('Verification:', ls3_x - x == x*7)
+                                    ```
+                                """)
+
+        with st.expander("**:green[Câu 9]**"):
+            c1, c2 = st.columns([1.21, 4.11], gap='large')
+            with c1:
+                st.write(r'''
+                            How do you swap two integers, $i$ and $j$, without using additional storage space?
+                        ''')
+                trig_key = f"see_answer_{level}_{topic}_9"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    cleft, cright = st.columns([2, 3], gap='large')
+                    with cleft:
+                        st.write("**:green[SOLUTION]**")
+                        st.write('''
+                                    **:blue[Approach 1]**
+                                    ```python
+                                    # store the sum of i and j
+                                    i = i + j
+                                    
+                                    # change j to i's value
+                                    j = i - j
+                                    
+                                    # change i to j's value
+                                    i = i - j
+                                    ```
+                                ''')
+                    with cright:
+                        st.write('''
+                                    **:blue[Approach 2]**
+                                    
+                                    Using bitwise XOR, knowing that `x ^ x = 0` and `0 ^ x = x`
+
+                                    ```python
+                                    i = i ^ j
+                                    
+                                    # since j = i ^ (j ^ i) = i
+                                    j = j ^ i
+
+                                    # since i = (i ^ j) ^ i = j
+                                    i = i ^ j
+                                    ```
+                                ''')
+
     elif level == 'Trung bình':
         with st.expander("**:green[Câu 1]**"):
             c1, c2 = st.columns([1.21, 2.88], gap='large')
@@ -1158,7 +1301,7 @@ elif topic == 'DSA':
                         st.write(r"""
                                     Do đó
 
-                                    $\qquad \quad \displaystyle \mathcal{A} = \Big\lbrace n \; = \; \sum_{k=1}^3 e_k \cdot 3^k \Big| \; e_i \, \in \, \lbrace -1, 0, 1 \rbrace \Big\rbrace \; = \; [-40, 40]$
+                                    $\qquad \quad \displaystyle \mathcal{A} = \Big\lbrace n \; = \; \sum_{k=0}^3 e_k \cdot 3^k \Big| \; e_i \, \in \, \lbrace -1, 0, 1 \rbrace \Big\rbrace \; = \; [-40, 40]$
 
                                     - **:blue[Tính tối thiểu (không thể dùng ít hơn 4 số)]**
 
@@ -1210,7 +1353,7 @@ elif topic == 'DSA':
 
     elif level == 'Khó':
         with st.expander("**:green[Câu 1 (Poisonous wine)]**"):
-            c1, _, c2 = st.columns([1.21, 0.05, 2.88])
+            c1, _, c2 = st.columns([1.21, 0.288, 4.1])
             with c1:
                 st.write(""" 
                             You've got $1000$ bottles of wine for a birthday party. 
@@ -1233,7 +1376,7 @@ elif topic == 'DSA':
             with c2:
                 if see_answer:
                     st.write("**:green[SOLUTION]**")
-                    cleft, _, cright, _ = st.columns([6, 0.5, 4.11, 0.2], gap='small')
+                    cleft, _, cright, _ = st.columns([2.38, 0.2, 1.2, 0.121], gap='small')
                     with cleft:
                         st.write(r"""
                                     If the mice can be tested sequentially to eliminate half of the bottles each time,
@@ -1255,7 +1398,7 @@ elif topic == 'DSA':
                                     
                                     For example, bottle $1000$ can be labeled as **:red[11111]:blue[0]:red[1]:blue[000]** since 
                                     
-                                    $\qquad \qquad 1000 = 2^9 + 2^8 + 2^7 + 2^6 + 2^5 + 2^3$
+                                    $\qquad \qquad \qquad \qquad 1000 = 2^9 + 2^8 + 2^7 + 2^6 + 2^5 + 2^3$
                                 """)
 
                     with cright:
@@ -1274,7 +1417,7 @@ elif topic == 'DSA':
                                     alive, the line-up gives the sequence **:blue[0]:red[1]:blue[0]:red[11]:blue[00000]** and 
                                     the label for the poisonous bottle is 
                                     
-                                    $\qquad \qquad \qquad \quad 28 + 26 + 25 =352.$
+                                    $\qquad \qquad 28 + 26 + 25 =352.$
                             """)
 
 if topic == "Lượng giác":
@@ -1733,7 +1876,7 @@ elif topic == 'Graph theory':
                 trig_key = f"see_answer_{level}_{topic}_1"
                 see_answer = st.button("Xem lời giải", key=hash(trig_key))
             with c2:
-                cleft, cright = st.columns([3, 5])
+                cleft, cright = st.columns([4, 5], gap='medium')
                 if see_answer:
                     with cleft:
                         st.write(r'''
@@ -1741,7 +1884,7 @@ elif topic == 'Graph theory':
 
                                     We have $6$ **:green[odd-degree vertices]** 
                                     
-                                    $\qquad \qquad E, H, B, C, J, K$
+                                    $\qquad \qquad \qquad \quad E, H, B, C, J, K$
                                     
                                     with $12$ intersections (look at the image on the right)
 
@@ -1753,10 +1896,13 @@ elif topic == 'Graph theory':
 
                                     Therefore, the final answers is 
                                     
-                                    $\qquad \qquad \qquad \color{Blue} \boxed{17 + 2 = 19}$
+                                    $\qquad \qquad \qquad \quad \color{Blue} \boxed{17 + 2 = 19}$
                                 ''')
 
                     with cright:
+                        st.write("")
+                        st.write("")
+                        st.write("")
                         img_path = Path(__file__).parent / "assets" / "graph_theory/easy" / f"pic_01.png"
                         if img_path.exists():
                             st.image(img_path)
@@ -1863,37 +2009,109 @@ elif topic == 'Graph theory':
                                 """)
 
         with st.expander('**:green[Câu 5 (Graph distance satisfies the triangle inequality)]**'):
-            c1, c2 = st.columns([1.21, 4.11], gap='medium')
+            c1, c2 = st.columns([1.21, 4.11], gap='large')
             with c1:
-                st.write('''
+                st.write(r'''
                             If the distance $d(u,v)$ between two vertices $u$ and $v$ that can be connected by a path in a graph 
-                            is defined to be the length of the shortest path connecting them, then prove that the :blue[distance function] 
-                            satisfies the triangle inequality: $d(u,v) + d(v,w) \\ge d(u,w)$.
+                            is defined to be the length of the shortest path connecting them.
+                            
+                            Prove that the :blue[distance function] satisfies the triangle inequality: 
+                            
+                            $\qquad \quad d(u,v) + d(v,w) \geq d(u,w)$.
                         ''')
+                _, c, _ = st.columns([1, 2, 1])
+                with c:
+                    st.write('')
+                    trig_key = f"see_answer_{level}_{topic}_5"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                    st.write('')
+            with c2:
+               if see_answer:
+                    cleft, _, cright, _ = st.columns([2.44, 0.1, 2.88, 0.2], gap='medium')
+                    with cleft:
+                        st.write(r"""
+                                    **:green[SOLUTION]**
+
+                                    Giả sử $u, v, w$ là các đỉnh có thể nối với nhau bằng đường đi.
+                                    - Gọi $P$ là đường đi ngắn nhất từ $u$ đến $v$ (độ dài $d(u,v)$) và 
+                                    - $Q$ là đường đi ngắn nhất từ $v$ đến $w$ (độ dài $d(v,w)$).
+
+                                    Ghép $P$ với $Q$ ta được một đường đi từ $u$ đến $w$ có độ dài
+
+                                    $\qquad \qquad \qquad \qquad d(u,v) + d(v,w).$ 
+
+                                    Vì $d(u,w)$ là độ dài của đường đi ngắn nhất từ $u$ đến $w$, nên
+
+                                    $\qquad \qquad \qquad d(u,w) \le d(u,v) + d(v,w).$
+                                """)
+                    with cright:
+                        st.write("")
+                        st.write("")
+                        img_path = Path(__file__).parent / "assets" / "graph_theory/easy" / f"pic_05.png"
+                        if img_path.exists():
+                            st.image(img_path)
 
         with st.expander('**:green[Câu 6 (bipartite)]**'):
-            c1, c2 = st.columns([1.21, 4.11], gap='medium')
+            c1, c2 = st.columns([1.21, 3.69], gap='large')
             with c1: 
-                st.write('Showthat if every component of a graph is bipartite, then the graph is bipartite')
+                st.write('Show that if every component of a graph is bipartite, then the graph is bipartite')
+                _, c, _ = st.columns([1, 2, 1])
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_6"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                    st.write('')
+            with c2:
+               if see_answer:
+                    with c1:
+                        img_path = Path(__file__).parent / "assets" / "graph_theory/easy" / f"pic_06.png"
+                        if img_path.exists():
+                            st.image(img_path)
+
+                    st.write("**:green[SOLUTION]**")
+                    cleft, _, cright, _ = st.columns([2.38, 0.2, 2.88, 0.2])
+                    with cleft:
+                        st.write(r"""
+                                    Giả sử $G$ có các thành phần liên thông $G_1, G_2, \dots, G_k$.
+                                    
+                                    Theo giả thiết, mỗi $G_i$ đều là bipartite, nên tồn tại cách phân hoạch tập đỉnh của $G_i$ thành 
+                                    $2$ tập độc lập $A_i$ và $B_i$ (không có cạnh nào nằm trong $A_i$ hay trong $B_i$).
+                                    
+                                    Đặt:
+
+                                    $\qquad \qquad \displaystyle A = \bigcup_{i=1}^k A_i, \qquad B = \bigcup_{i=1}^k B_i.$
+                                """)
+                    with cright:
+                        st.write(r"""
+                                    Ta khẳng định rằng $(A, B)$ là một phân hoạch bipartite của $G$:
+
+                                    1. $A \cup B = V(G)$ và $A \cap B = \emptyset$ (vì các thành phần liên thông rời nhau).
+
+                                    2. Không có cạnh nào nằm hoàn toàn trong $A$ hoặc hoàn toàn trong $B$. 
+                                    Thật vậy, mọi cạnh của $G$ đều nằm trong đúng một thành phần liên thông $G_i$. 
+                                    Trong $G_i$, cạnh đó phải nối một đỉnh thuộc $A_i$ với một đỉnh thuộc $B_i$. 
+                                    Do đó, cạnh đó nối một đỉnh thuộc $A$ với một đỉnh thuộc $B$.
+
+                                    Vậy $G$ là bipartite.
+                                """)
 
         with st.expander('**:green[Câu 7 (Unique path in a tree)]**'):
-            c1, c2 = st.columns([1.6, 3], gap='medium')
+            c1, c2 = st.columns([1.21, 4.11], gap='medium')
             with c1: 
                 st.write('If $u$ and $v$ are two vertices of a tree, show that there is a unique path connecting them')
 
         with st.expander('**:green[Câu 8 (Bipartite tree)]**'):
-            c1, c2 = st.columns([1.6, 3], gap='medium')
+            c1, c2 = st.columns([1.21, 4.11], gap='medium')
             with c1: 
                 st.write('Showthat any tree with at least two vertices is bipartite')
 
     elif level == 'Trung bình':
         with st.expander('**:green[Câu 1 (finite graph)]**'):
-            c1, c2 = st.columns([1.6, 3], gap='medium')
+            c1, c2 = st.columns([1.21, 4.11], gap='medium')
             with c1: 
                 st.write('Prove that a finite graph is bipartite if and only if it contains no cycles of odd length.')
 
         with st.expander('**:green[Câu 2 (Odd-degree vertex)]**'):
-            c1, c2 = st.columns([1.6, 3], gap='medium')
+            c1, c2 = st.columns([1.21, 4.11], gap='medium')
             with c1: 
                 st.write('''
                             Prove that if $u$ is a vertex of odd degree in a graph, then there exists 
@@ -1901,18 +2119,18 @@ elif topic == 'Graph theory':
                         ''')
 
         with st.expander('**:green[Câu 3 (Eulerian path)]**'):
-            c1, c2 = st.columns([1.6, 3], gap='medium')
+            c1, c2 = st.columns([1.21, 4.11], gap='medium')
             with c1: 
                 st.write('''
                             - i) Show that any graph where the degree of every vertex is even has an Eulerian cycle. 
                             - ii) Show that if there are exactly two vertices a and b of odd degree, there is an 
                             Eulerian path from $a$ to $b$. 
-                            - iii) Showthat if there are morethantwo vertices of odddegree, it is impossible to 
+                            - iii) Showthat if there are more than two vertices of odddegree, it is impossible to 
                             construct an Eulerian path.
                         ''')
 
         with st.expander('**:green[Câu 4 (Hamiltonian circuit)]**'):
-            c1, c2 = st.columns([1.6, 3], gap='medium')
+            c1, c2 = st.columns([1.21, 4.11], gap='medium')
             with c1: 
                 st.write('''
                             An $n$-cube is a cube in $n$ dimensions. 
@@ -1928,7 +2146,7 @@ elif topic == 'Graph theory':
                         ''')
 
         with st.expander('**:green[Câu 5]**'):
-            c1, c2 = st.columns([1.6, 3], gap='medium')
+            c1, c2 = st.columns([1.21, 4.11], gap='medium')
             with c1: 
                 st.write('Prove that a tree on $n$ vertices has exactly $n-1$ edges.')
 
@@ -2712,36 +2930,43 @@ elif topic == "XSTK":
                         
                             What is the expected time it takes for you to get outside?
                         """, unsafe_allow_html=True)
-                trig_key = f"see_answer_{level}_{topic}_12"
-                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                _, c, _ = st.columns([1,2,1])
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_12"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
                 if see_answer:
-                    with c2:
-                        st.write('**:green[SOLUTION]**')
-                        cleft, cright = st.columns([1, 2.1], gap='medium')
-                        with cleft:
-                            st.write(r"""
-                                We denoted 3 exits is $A$, $B$, $C$ where $A$ is the **:blue[right exit]**
-                                
-                                Then we have:
+                    st.write('**:green[SOLUTION]**')
+                    cleft, cright = st.columns([1, 2.1], gap='medium')
+                    with cleft:
+                        st.write(r"""
+                            We denoted 3 exits is $A$, $B$, $C$ where $A$ is the **:blue[right exit]**
+                            
+                            Then we have:
 
-                                - P(A) = P(B) = P(C) = 1/3
-                                - E[ escape | A ] = 3
-                                - E[ escape | B ] = 2 + E( escape )
-                                - E[ escape | C ] = 1 + E( escape )
-                            """)
-                        with cright:
-                            st.write(r"$\quad$ By conditional expectation; we have")
-                            st.latex(r" \begin{array}{rccl} \mathbb{E}(X) &=& \mathbb{E}(X|A)*P(A) + \mathbb{E}(X|B)*P(B) + \mathbb{E}(X|C)*P(C) \\ \\ &=& \dfrac{1}{3} \cdot ( 3 + (2 + \mathbb{E}X) + (1 + \mathbb{E}X) ) \quad = \quad \dfrac{6 + 2 \cdot \mathbb{E}X}{3} \end{array} ")
-                            st.write('or')
-                            st.write(r'$\qquad \qquad \qquad \qquad \qquad \qquad \quad \quad \quad \mathbb{E}(X) \, = \, 2 + \dfrac{2}{3} \cdot \mathbb{E}(X)$')
-                            st.success(r"Hence $\mathbb{E}X = 6$")
+                            - P(A) = P(B) = P(C) = 1/3
+                            - E[ escape | A ] = 3
+                            - E[ escape | B ] = 2 + E( escape )
+                            - E[ escape | C ] = 1 + E( escape )
+                        """)
+                    with cright:
+                        st.write(r"$\quad$ By conditional expectation; we have")
+                        st.latex(r" \begin{array}{rccl} \mathbb{E}(X) &=& \mathbb{E}(X|A)*P(A) + \mathbb{E}(X|B)*P(B) + \mathbb{E}(X|C)*P(C) \\ \\ &=& \dfrac{1}{3} \cdot ( 3 + (2 + \mathbb{E}X) + (1 + \mathbb{E}X) ) \quad = \quad \dfrac{6 + 2 \cdot \mathbb{E}X}{3} \end{array} ")
+                        st.write('or')
+                        st.write(r'$\qquad \qquad \qquad \qquad \qquad \qquad \quad \quad \quad \mathbb{E}(X) \, = \, 2 + \dfrac{2}{3} \cdot \mathbb{E}(X)$')
+                        st.success(r"Hence $\mathbb{E}X = 6$")
 
         with st.expander('**:green[Câu 13]**'):
             c1, c2 = st.columns([1, 2], gap='medium')
             with c1:
-                st.write("""
-                            A fair coin is tossed n times. What is the expected product of the number of heads and the number of tails?
+                st.write(r"""
+                            A fair coin is tossed $n$ times. What is the expected product of the number of heads and the number of tails?
                         """)
+                trig_key = f"see_answer_{level}_{topic}_13"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    st.write('**:green[SOLUTION]**')
 
         with st.expander('**:green[Câu 14]**'):
             c1, c2 = st.columns([1, 2], gap='medium')
