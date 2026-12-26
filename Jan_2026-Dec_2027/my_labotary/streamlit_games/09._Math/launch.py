@@ -179,9 +179,8 @@ if topic == "zMixed multipletopics":
                 st.write('')
                 trig_key = f"see_answer_{level}_{topic}_4"
                 see_answer = st.button("Xem lời giải", key=hash(trig_key))
-
             if see_answer:
-                cleft, cright = st.columns([1.2, 1.9], gap='large')
+                cleft, cright, _ = st.columns([1.2, 1.8, 0.1], gap='medium')
                 with cleft:
                     st.write(r""" 
                                 **:green[SOLUTION]**
@@ -198,7 +197,7 @@ if topic == "zMixed multipletopics":
                     st.write("Then")
                     st.write(r"$\qquad \qquad \qquad \qquad \qquad \qquad \qquad t_1 = \dfrac{720}{v_A} = \dfrac{d - 720}{v_B} \quad \Rightarrow \quad \dfrac{v_A}{v_B} \, = \, \dfrac{d}{d - 720}$")
                     st.write("Since they reach the opposite shores, they stop for 10 minutes and cross the river again, but this time they meet 400 ft from the far shore, then")
-                    st.latex(r" \left\lbrace \begin{array}{l} \left\lbrace \begin{array}{ccl}  t_{2, A} &=& \dfrac{d}{v_A} + 10 + \dfrac{400}{v_A} &=& 10 + \dfrac{400 + d}{v_A} \\ \\ t_{2, B} &=& \dfrac{d}{v_B} + 10 + \dfrac{d - 400}{v_B} &=& 10 + \dfrac{2d - 400}{v_B} \end{array} \right. \\ \quad t_{2,A} \quad = \quad t_{2, B} \end{array} \right. \; \Rightarrow \; \frac{v_A}{v_B} = \frac{d+400}{2d-400} ")
+                    st.latex(r" \left\lbrace \begin{array}{l} \left\lbrace \begin{array}{ccl}  t_{2, A} &=& \dfrac{d}{v_A} + 10 + \dfrac{400}{v_A} &=& 10 + \dfrac{400 + d}{v_A} \\[9pt] t_{2, B} &=& \dfrac{d}{v_B} + 10 + \dfrac{d - 400}{v_B} &=& 10 + \dfrac{2d - 400}{v_B} \end{array} \right. \\[6pt] \quad t_{2,A} \quad = \quad t_{2, B} \end{array} \right. \quad \Rightarrow \quad \frac{v_A}{v_B} = \frac{d+400}{2d-400} ")
                     st.success(r"Therefore, the width of the river is $1280$ ft.")
 
         with st.expander('**:green[Câu 5]**'):
@@ -243,25 +242,11 @@ if topic == "zMixed multipletopics":
                         st.write("Moreover, $289$ is a perfect square, which $3$ positive divisors are: $1, 17, 289$")
                     with cright:
                         st.write(r"Since $a, b$ are positive integers, so")
-                        st.latex(r"""
-                                    \left[ \; 
-                                        \begin{array}{l} 
-                                            (a-17) = \; 1 & , & b - 17 = 289 \\[6pt] 
-                                            (a-17) = \, 17 & , & b - 17 = \, 17 \\[6pt] 
-                                            (a-17) = 289 & , & b - 17 = \; 1  
-                                        \end{array} \right. 
-                                    \; \; \Rightarrow \; 
-                                    \left[ \; 
-                                        \begin{array}{l} 
-                                            (a, b) &=& (18, 306) \\[6pt] 
-                                            (a, b) &=& (34, 34) \\[6pt] 
-                                            (a, b) &=& (306, 18)                                          
-                                        \end{array} \right.
-                                """)
+                        st.latex(r"\left[ \; \begin{array}{l} (a-17) = \; 1 & , & b - 17 = 289 \\[6pt] (a-17) = \, 17 & , & b - 17 = \, 17 \\[6pt] (a-17) = 289 & , & b - 17 = \; 1  \end{array} \right. \; \; \Rightarrow \; \left[ \; \begin{array}{l} (a, b) &=& (18, 306) \\[6pt] (a, b) &=& (34, 34) \\[6pt] (a, b) &=& (306, 18) \end{array} \right.")
                         st.success(r"Therefore, the possible solutions are $\lbrace (18, 306), (34, 34), (306, 18) \rbrace$")
 
         with st.expander('**:green[Câu 7]**'):
-            c1, c2 = st.columns([1.2, 3], gap='medium')
+            c1, c2 = st.columns([1.21, 4.11], gap='small')
             with c1:
                 st.write("""
                             One lap of a racetrack is a mile long. A car drives round it with an average speed 30 mph (mile per hour) 
@@ -269,12 +254,56 @@ if topic == "zMixed multipletopics":
                             - 2) If the car has a top speed at 120 mph, then what is the fastest average speed that can be attained
                         """, 
                      unsafe_allow_html=True)
+                _, c, _ = st.columns([1,2,1], gap='medium')
+                with c:
+                    st.write("")
+                    trig_key = f"see_answer_{level}_{topic}_7"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    cleft, _, cright, _ = st.columns([1.6, 0.1, 2, 0.1])
+                    with cleft:
+                        img_path = Path(__file__).parent / "assets" / "zMultp/easy" / f"pic_07.png"
+                        if img_path.exists():
+                            st.image(img_path)
+                    with cright:
+                        st.write(r"""
+                                    **:green[SOLUTION]**
+
+                                    We have $1$ lap = $1$ miles $\Rightarrow$ $2$ lap = $2$ miles 
+
+                                    1) Then 
+                                    - To travel $2$ laps at $60$ (mph) takes $\, \dfrac{2}{60} \,$ (hour) $= 2$ minutes
+                                    - To travel $1$ laps at $30$ (mph) also takes $\, \dfrac{1}{30} \,$ (hour) $= 2$ minutes
+
+                                    Therefore we have no-time left for the second time
+
+                                    2) Suppose the racer attained $120$ speed at $2$nd lap, then it takes $\dfrac{1}{120}$ (hour) and the total time for $2$ laps is 
+
+                                    $\qquad \qquad \qquad \quad \qquad \dfrac{1}{120} + \dfrac{1}{30} = 2$ minute $30$ seconds $= \dfrac{1}{24}$ (hour) 
+                                """)
 
         with st.expander("**:green[Câu 8]**"):
             c1, c2 = st.columns([1, 3], gap='medium')
             with c1:
                 st.write('Tìm $z$ biết rằng')
-                st.write('$\\qquad \\quad z \\, = \\, \\dfrac{1}{1 + \\dfrac{1}{ 1 + \\dfrac{1}{1 + \\dfrac{1}{\\; \\vdots \\;}} } }$')
+                st.write(r'$\qquad \quad z \, = \, \dfrac{1}{1 + \dfrac{1}{ 1 + \dfrac{1}{1 + \dfrac{1}{\; \vdots \;}}}}$')
+                _, c, _ = st.columns([1,4,1], gap='medium')
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_8"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    st.write("**:green[SOLUTION]**")
+                    st.write(r'''
+                                We have $z > 0$ and
+
+                                $\qquad \quad \begin{array}{rclcc} z &=& \dfrac{1}{1 + \left( \dfrac{1}{ 1 + \tfrac{1}{1 + \tfrac{1}{\; \vdots \;}}} \right) } &=& \quad \dfrac{1}{1 \; + \; z} \end{array}$
+
+                                and hence, the equation becomes
+
+                                $\qquad \qquad \qquad z^2 + z - 1 = 0, \quad z > 0 \quad \Leftrightarrow \quad \boxed{z \; = \; \dfrac{\sqrt{5}-1}{2}}$
+                            ''')
 
     elif level == 'Trung bình':
         with st.expander("**:green[Câu 1]**"):
@@ -324,22 +353,82 @@ if topic == "zMixed multipletopics":
                 st.write('Bẻ một que diêm thành 3 đoạn, tính xác suất để 3 đoạn này lập thành một tam giác')
 
         with st.expander("**:green[Câu 3]**"):
-            c1, c2 = st.columns([1, 3], gap='medium')
+            c1, _, c2, _ = st.columns([2, 1, 3, 2], gap='medium')
             with c1:
                 st.write('What are the last 4 digits of 2015^(2013^2014)?')
+            with c2:
+                trig_key = f"see_answer_{level}_{topic}_3"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            if see_answer:
+                st.write("**:green[SOLUTION]**")
+                cleft, _, cright, _ = st.columns([5, 0.5, 7, 0.2])
+                with cleft:
+                    st.write("**GOAL**. Find")
+                    st.write(r"$\qquad \qquad \qquad \qquad \quad 2015^k \text{ mod } 10000, \quad \text{where } k = 2013^{2014}$")
+                    st.write("- Firstly, we have")
+                    st.write(r"$\quad \begin{array}{ccl} 2015^k &=& \left( 2000 + 15 \right)^k \\ &=& \displaystyle \sum_{j=0}^k \binom{k}{j} \left( 2000^j \right) \cdot \left( 15^{k-j} \right) \\ &=& 2000^k \, + \, k \cdot \left( 2000^{k-1} \right) \cdot (15) + \ldots + 2000 k \cdot 15^{k-1} + 15^k \\ &=& \underset{\text{divisible to 10,000 for all } k \geq 2}{\underbrace{2000^k \, + \, \left[ 15 \cdot 2000^{k-1} \right] k \, + \, \ldots \, +\left[ 2000 \cdot 15^{k-1} \right] k}} \, + \, 15^k \end{array}$")
+                    st.write("Hence")
+                    st.write(r"$\qquad \qquad \quad \qquad \;\; 2015^k \text{ mod } 10000 \; = \; 15^k \text{ mod } 10000$")
+                    st.write("- Beside that,")
+                    st.write(r"$\qquad \quad \qquad \quad \qquad 10000 = 2^4 \cdot 5^k, \;$ and $\; 15^k = 3^k \cdot 5^k$")
+                with cright:
+                    st.write('So,')
+                    st.write(r"$\qquad \qquad \quad \quad \begin{array}{rccl} \left( 15^k \right) \text{ mod } \left( 10^4 \right) &=& \left( 3^k \cdot 5^{k-4} \right) \text{ mod } 16 , \qquad \forall k > 5 \end{array}$")
+                    st.write(r"- **Now, we can conclude that the last 4 digits of $2015^𝑘$ depend only on the last 4 digits of $15^k$ for all $k \geq 5$**")
+                    st.write("Indeed, we have")
+                    st.latex(r" \begin{array}{rrrrrrr} 15^1 &=& \textbf{15} &, & 15^5 &=& 75\textbf{9375}\\ 15^2 &=& \textbf{225} &, & 15^6 &=& 1139\textbf{0625} \\ 15^3 &=& \textbf{3375} &, & 15^7 &=& 17085\textbf{9375} \\ 15^4 &=& 5\textbf{0625} &, & 15^8 &=& 256289\textbf{0625}\\ \end{array} ")
+                    st.write(r"So, the last 4 digits in $15^k$ will be depent on $k$ is **odd** or **even** for all $k \geq 5$. And this is easy to see that")
+                    st.latex(r" k \, = \, 2013^{2014} \text{ is an odd }")
+                    st.success(r" Therefore, the last 4 digits of `2015^(2013^2014)` is equal to the last 4 digits in $15^5 \% 4 = 9375$")
 
         with st.expander("**:green[Câu 4]**"):
-            c1, c2 = st.columns([1, 3], gap='medium')
+            c1, c2 = st.columns([1.21, 4.11], gap='large')
             with c1:
                 st.write('What is the 100 th digit to the right of the decimal point in the decimal representation of') 
-                st.write('( 1 + sqrt 2 )^3000')
+                st.write(r'$\qquad \qquad$( 1 + sqrt 2 )^3000')
+                _, c, _ = st.columns([1,2,1], gap='medium')
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_4"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    cleft, _, cright, _ = st.columns([5.5, 0.3, 5, 0.1])
+                    with cleft:
+                        st.write("**:green[SOLUTION]**")
+                        st.write('We have')
+                        st.write(r"$\qquad \begin{array}{rcl} \left( \sqrt{a} \, + \, 1 \right)^n + \left( \sqrt{a} \, - \, 1 \right)^n &=& \displaystyle \sum_{k=0}^n C_n^k \cdot \left[ 1 + (-1)^k \right] \cdot a^{k/2} \\[12pt] &=& \displaystyle 2 \, \sum_{k=2i}^{2i \leq n} C_n^k \, a^{k/2} \end{array}$")
+                        st.write('since')
+                        st.write(r"$\qquad \qquad \qquad 1 \, + \, (-1)^k \; = \; \begin{cases} \, 0 \quad \forall k=2i+1 \\[3pt] \, 2 \quad \forall k=2i \end{cases}$")
+                    with cright:
+                        st.write(r'Now, let $a=2$ and $n=3000$, we obtain')
+                        st.write(r"$\qquad \quad \underset{A}{\underbrace{\left( \sqrt{2} \, + \, 1 \right)^{3000}}} \; + \; \underset{B}{\underbrace{\left( \sqrt{2} \, - \, 1 \right)^{3000}}} \; = \; \displaystyle 2 \, \sum_{i=0}^{1500} C_{3000}^{2i} \, 2^{i}$")
+                        st.write(r"""
+                                    We have
+                                    - The RHS (right hand side) is an integer.
+                                    - $B$ tends to $0$, with **decimal from the $100$th term onwards** like
+
+                                    $\qquad \qquad \qquad B \; = \; \underset{\text{from 1st - 100th  digits}}{\underbrace{0.000\ldots00}} \text{xxx}$
+
+                                    Hence, the 100th digits (in decimal term) must be $9$
+                                """)
 
         with st.expander("**:green[Câu 5]**"):
-            c1, c2 = st.columns([1, 3], gap='medium')
+            c1, c2 = st.columns([1.21, 4.11], gap='medium')
             with c1:
                 st.write("How many digits would the 2023^(4^5) have in decimal system?")
+                st.write('')
+                _, c, _ = st.columns([1,2,1], gap='medium')
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_5"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    st.write('**:green[SOLUTION]**')
+                    st.write(r"- Generally, for any positive integer $N$ then the number of digits from any $X^N$ will be determinated by logarithm to the base 10, that meant $X^N$ has:")
+                    st.write(r"$\qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad N \cdot (\log_{10} X) \;\;$ digits")
+                    st.write(r"- Now, back to our question, for $X = 2023$ and $N = 4^5$, we have $ 4^5 \cdot \log_{10} 2023 \approx 3385.56 $ digits")
 
-        with st.expander("**:green[Câu 6]**"):
+        with st.expander("**:green[Câu 6 (Infinite sequence)]**"):
             c1, c2 = st.columns([1, 3], gap='medium')
             with c1:
                 st.write("""
@@ -353,11 +442,22 @@ if topic == "zMixed multipletopics":
                             
                             what is $x$ ?
                         """)
+                _, c, _ = st.columns([1,2,1], gap='medium')
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_6"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    st.write('**:green[SOLUTION]**')
+                    st.write("We have")
+                    st.write(r"$\qquad \qquad \qquad \qquad \qquad \qquad \displaystyle \lim_{n \to \infty} \; \underset{n \; \text{ terms}}{\underbrace{x \wedge x \wedge \ldots \wedge x}} \; = \; \lim_{n \to \infty} \; x \wedge \underset{(n-1) \; \text{ terms}}{\underbrace{\left( x \wedge \ldots \wedge x \right)}} \; = \; 2$")
+                    st.write(r"In other words, as $n \to \infty$, adding or minus one $x \wedge \;$ should yield the same result. Hence")
+                    st.write(r"$\qquad \qquad \qquad 2 \; = \; x \wedge  x \wedge x \wedge x \wedge x \wedge \ldots \; = \; x \wedge  \left( x \wedge x \wedge x \wedge x \wedge \ldots \right) \; = \; x \wedge 2 \; = \; x^2 \quad \Rightarrow \quad \boxed{x = \sqrt{2}}$")
 
     # tương tự cho các level khác
     elif level == 'Khó':
         with st.expander("**:green[Câu 1]**"):
-            c1, c2 = st.columns([1, 3], gap='medium')
+            c1, c2 = st.columns([1.21, 4.11], gap='medium')
             with c1:
                 st.write("""
                             We cut the zero-one interval into $4$ parts by selecting $3$ seperator points, uniformly and independently 
@@ -366,15 +466,17 @@ if topic == "zMixed multipletopics":
                             What is the probability that the $4$ segments can formed a :blue[quadrilateral]
                         """, 
                          unsafe_allow_html=True)
-                trig_key = f"see_answer_{level}_{topic}_1"
-                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                _, c, _ = st.columns([1,2,1], gap='medium')
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_1"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
                 if see_answer:
                     st.write('**:green[SOLUTION]**')
                     img_path = Path(__file__).parent / "assets" / "zMultp/hard" / f"pic_01.png"
                     if img_path.exists():
                         st.image(img_path)
                     with c2:                        
-                        cleft, cright = st.columns([3, 4], gap='medium')
+                        cleft, _, cright, _ = st.columns([2.88, 0.1, 3.9, 0.1], gap='small')
                         with cleft:
                             st.write(r"We suppose length of the stick is $1$ and $x, y, z$ are 3 first segments, so the last one will have length $1 - (x+y+z)$, and")
                             st.write("- For sample-space, we have")
@@ -391,7 +493,7 @@ if topic == "zMixed multipletopics":
                             st.latex(r"\boxed{\dfrac{\vert \mathcal{A} \vert}{ \vert \Omega \vert } = 1 - \dfrac{\vert \Omega \backslash \mathcal{A} \vert}{\vert \Omega \vert} = 1 - \dfrac{4 \cdot \left( \frac{\vert \Omega \vert}{8} \right)}{\vert \Omega \vert} = \dfrac{1}{2} }")
 
         with st.expander("**:green[Câu 2]**"):
-            c1, c2 = st.columns([1.2, 3], gap='medium')
+            c1, c2 = st.columns([1.2, 4.11], gap='medium')
             with c1:
                 st.write(""" 
                             You are holding two glass balls in a $100$-**:blue[story building]**. 
@@ -400,8 +502,50 @@ if topic == "zMixed multipletopics":
                             - it will not break if the floor number is less than $X$, and 
                             - it will always break if the floor number is equal to or greater than $X$. 
                             
-                            You would like to determine $X$. What is the strategy that will minimize the number of drops for the worst case scenario?
+                            You would like to determine $X$. 
+                            
+                            What is the strategy that will minimize the number of drops for the worst case scenario?
                         """)
+                _, c, _ = st.columns([1,2,1], gap='medium')
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_2"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                if see_answer:
+                    with c2:
+                        cleft, _, cright, _ = st.columns([1.5, 0.1, 1.9, 0.1])
+                        with cleft:
+                            st.write('**:green[SOLUTION]**')
+                            st.write("Suppose that we have a strategy with a maximum of $N$ throws.")
+                            img_path = Path(__file__).parent / "assets" / "zMultp/hard" / f"pic_02.png"
+                            if img_path.exists():
+                                st.image(img_path)
+                        with cright:
+                            st.write(r"""
+                                        - For the first throw of ball one, we can try the $N$-th floor. If the ball breaks, 
+                                        we can start to try the :blue[2nd ball] from the first floor and increase the floor 
+                                        number by one until the :blue[2nd ball] breaks. At most, there are $N -1$ floors to test. 
+                                        So a maximum of $N$ throws are enough to cover all possibilities. 
+                                        If the :green[1st ball] thrown out of $N$-th floor does not break, we have $N -1$ throws left. 
+                                        This time we can only increase the floor number by $N -1$ for the first ball since 
+                                        the second ball can only cover $N - 2$ floors if the first ball breaks. If the first ball 
+                                        thrown out of $(2N-1)$ th floor does not break, we have $N - 2$ throws left. So we can only 
+                                        increase the floor number by $N - 2$ for the first ball since the second ball can only 
+                                        cover $N - 3$ floors if the first ball breaks ...
+                                        - Using such logic, we can see that the number of floors that these 2 balls can cover 
+                                        with a maximum of N throws is 
+                                        
+                                        $\qquad \qquad \qquad \quad N + ( N -1) + \ldots + 1 \; = \; N ( N + 1) / 2$ . 
+                                        
+                                        In order to cover 100 stories, we need to have $N(N + 1)/ 2 \geq 100$. Taking the smallest 
+                                        integer, we have $N = 14$.
+
+                                        Basically, we start the first ball on the $14$th floor, if the ball breaks, we can use the 
+                                        second ball to try floors $1, 2, \ldots, 13$ with a maximum throws of $14$ (when the $13$th or the $14$th floor is $X$). 
+                                        - If the first ball does not break, we will try the first ball on the 
+
+                                        $\qquad \qquad \qquad \qquad \qquad \qquad 14+(14-1)=27$th floor. 
+                                        - If it breaks, we can use the second ball to cover floors $15, 16, \ldots, 26$ with a total maximum throws of $14$ as well...
+                                    """)
 
 elif topic == 'Option Pricing':
     if level == 'Dễ':
@@ -439,15 +583,12 @@ elif topic == 'Option Pricing':
             c1, c2 = st.columns([1, 2.25], gap='medium')
             with c1:
                 st.write(''' 
-                        Consider a one-period model in which the stock has a value of $100$ units today and either 
-                        $120$ or $80$ units at the end of the period. 
+                        Consider a one-period model in which the stock has a value of $100$ units today and either $120$ or $80$ units at the end of the period. 
                         
                         Assume that the risk-free interest rate is zero. 
                         
-                        - Compute the price of a call option expiring at the end of the period at the money, 
-                        that is the strike is also $100$. 
-                        - Compute this price in two di↵erent ways, once using risk-neutral valuation and again 
-                        using a replicating portfolio.
+                        - Compute the price of a call option expiring at the end of the period at the money, that is the strike is also $100$. 
+                        - Compute this price in two di↵erent ways, once using risk-neutral valuation and again using a replicating portfolio.
                     ''')
 
         with st.expander("**:green[Câu 3]**"):
@@ -465,13 +606,10 @@ elif topic == 'Option Pricing':
             c1, c2 = st.columns([1, 2.25], gap='medium')
             with c1:
                 st.write(r'''
-                            Consider a one-year European call option on a $100$ shares of stock whose
-                            spot price is \$ $94$. Imagine we know that in one year, the stock price will
-                            be either \$ $92$ or \$ $102$, with $50$ \% probability of each.
-                            - (a) What is the fair price of the option, if the strike is \$ $95$? Ignore interest
-                            rates and dividends.
-                            - (b) What if the probability is $25$ \% that the stock price will be \$ $92$ and
-                            $75$ \% that it is $102$ \$?
+                            Consider a one-year European call option on a $100$ shares of stock whose spot price is \$ $94$. Imagine we know 
+                            that in one year, the stock price will be either \$ $92$ or \$ $102$, with $50$ \% probability of each.
+                            - (a) What is the fair price of the option, if the strike is \$ $95$? Ignore interest rates and dividends.
+                            - (b) What if the probability is $25$ \% that the stock price will be \$ $92$ and $75$ \% that it is $102$ \$?
                         ''')
 
         with st.expander("**:green[Câu 5]**"):
@@ -488,13 +626,10 @@ elif topic == 'Option Pricing':
             c1, c2 = st.columns([1, 2.44], gap='medium')
             with c1:
                 st.write(r''' 
-                            Given the price of a zero coupon bond maturing at $T_1$ (i.e., the price now of
-                            risklessly receiving \$ $1$ at time $T_1$), denoted by $B_1^T$, 
-                            and the price of a zero coupon bond maturing at $T_2$, denoted by $B^T_2$.
+                            Given the price of a zero coupon bond maturing at $T_1$ (i.e., the price now of risklessly receiving \$ $1$ at time $T_1$), denoted by $B_1^T$, and the price of a zero coupon bond maturing at $T_2$, denoted by $B^T_2$.
                             
                             - What is the implied annual interest rate spanning the period $T_1$ to $T_2$? 
-                            - Show that this forward interest rate can be locked in now at no cost by a combination of 
-                            positions on the above two zero coupon bonds.
+                            - Show that this forward interest rate can be locked in now at no cost by a combination of positions on the above two zero coupon bonds.
                         ''')
 
     elif level == 'Trung bình':
@@ -502,28 +637,23 @@ elif topic == 'Option Pricing':
             c1, c2 = st.columns([1, 2.25], gap='medium')
             with c1:
                 st.write(''' 
-                            For this question, assume European options with expiry in one years time.
-                            Also, recall that “long” means you own the option, “short” means you’ve
-                            sold it.
+                            For this question, assume European options with expiry in one years time. Also, recall that “long” means you own the option, “short” means you’ve sold it.
                             
-                            Suppose a stock currently trades at $100$. Can you say which of the
-                            portfolios is worth more? 
+                            Suppose a stock currently trades at $100$. Can you say which of the portfolios is worth more? 
                             
-                            - (a) long a call struck at $100$, short two calls at
-                            $105$ and long a call at $110$, or, 
-                            - (b) long a call struck at $100$, short a call
-                            struck at $110$.
+                            - (a) long a call struck at $100$, short two calls at $105$ and long a call at $110$, or, 
+                            - (b) long a call struck at $100$, short a call struck at $110$.
                         ''')
 
         with st.expander("**:green[Câu 2]**"):
             c1, c2 = st.columns([1, 2.44], gap='medium')
             with c1:
                 st.write(''' 
-                            If $S_t$ follows a geometric Brownian motion with volatility and $S(0) = S_0$
-                            and the prevailing interest rate is $r$, the value of an option with maturity $T$ and 
-                            payout $[S_T - K]^{+}$ at time $0$ is
+                            If $S_t$ follows a geometric Brownian motion with volatility and $S(0) = S_0$ and the prevailing interest rate is $r$, the 
+                            value of an option with maturity $T$ and payout $[S_T - K]^{+}$ at time $0$ is
+
+                            $\\qquad \\qquad \\qquad S_0 \\mathcal{N}(d_1) - K e^{-rT} \\mathcal{N}(d_2)$
                         ''')
-                st.write('$\\qquad \\qquad \\qquad S_0 \\mathcal{N}(d_1) - K e^{-rT} \\mathcal{N}(d_2)$')
                 st.write('Here $\\mathcal{N}$ denotes c.d.f of a normal distribution, and')
                 st.write('$\\qquad \\qquad \\quad \\begin{cases} d_1 = \\dfrac{\\ln \\tfrac{S_0}{K} + \\left( r + \\tfrac{\\sigma^2}{2} \\right) T }{\\sigma \\sqrt{T}} \\\\ \\\\ d_2 = d1 - \\sigma \\sqrt{T} \\end{cases}$')
                 st.write('Give a probablilistic interpretation of $\\mathcal{N}(d_1)$.')
@@ -543,11 +673,9 @@ elif topic == 'Option Pricing':
             c1, c2 = st.columns([1, 2.25], gap='medium')
             with c1:
                 st.write(''' 
-                            - What is the fair swap-rate with payments on dates $T_0, T_1, \\dots, T_n$ if the 
-                            corresponding zero coupon prices are $B_T^0, B_T^1, \\dots, B_T^n$? 
+                            - What is the fair swap-rate with payments on dates $T_0, T_1, \\dots, T_n$ if the corresponding zero coupon prices are $B_T^0, B_T^1, \\dots, B_T^n$? 
                             - Assume funding at **:blue[LIBOR]**, and the existence of a **day-count function** $\\mathrm{DCF}(t_1, t_2)$, 
-                            which computes the fraction of a year over which interest is accrued between a pair of 
-                            dates $t_1, t_2 \\geq t_1$.
+                            which computes the fraction of a year over which interest is accrued between a pair of dates $t_1, t_2 \\geq t_1$.
                         ''')
 
     elif level == 'Khó':
@@ -559,20 +687,16 @@ elif topic == 'Option Pricing':
                             - one expiring a year from now, 
                             - the other expiring in two year’s time. 
                             
-                            Comment on the Black vol of the swaption relative to the Black vol of the cap under the assumption that 
-                            forward rates are correlated. Which is higher?
+                            Comment on the Black vol of the swaption relative to the Black vol of the cap under the assumption that forward rates are correlated. Which is higher?
                         ''')
 
         with st.expander("**:green[Câu 2]**"):
             c1, c2 = st.columns([1, 2.25], gap='medium')
             with c1:
                 st.write(''' 
-                            Suppose $S_1$ and $S_2$ follow geometric Brownian motions which are instantaneously correlated with 
-                            positive correlation $\\rho$. 
+                            Suppose $S_1$ and $S_2$ follow geometric Brownian motions which are instantaneously correlated with positive correlation $\\rho$. 
                             - Price an option that pays off $\\max(S^1_T - S^2_T, 0)$. 
-                            - If you are the owner of such an option, are you long or short correlation? Recall that “long correlation” 
-                            means you benefit from an increase in the value of the correlation, while short means you benefit 
-                            from a decrease in the value.
+                            - If you are the owner of such an option, are you long or short correlation? Recall that “long correlation” means you benefit from an increase in the value of the correlation, while short means you benefit from a decrease in the value.
                         ''')
 
     elif level == 'Cực khó':
@@ -580,11 +704,9 @@ elif topic == 'Option Pricing':
             c1, c2 = st.columns([1, 2], gap='medium')
             with c1:
                 st.write(''' 
-                            Suppose the risk-neutral price process of a stock follows 
-                            $\\begin{cases} dS_t = \\sigma dW_t \\\\ S_0 = 0 \\end{cases}$
+                            Suppose the risk-neutral price process of a stock follows $\\begin{cases} dS_t = \\sigma dW_t \\\\ S_0 = 0 \\end{cases}$
 
-                            Price an option at $t = 0$ that pays out 1 at $T$ iff the $S_T \\geq K$ and $S$ 
-                            touched level $M < 0 < K$ at least once before $T$. **Hint**: Use the ***:blue[Reflection Principle]***
+                            Price an option at $t = 0$ that pays out 1 at $T$ iff the $S_T \\geq K$ and $S$ touched level $M < 0 < K$ at least once before $T$. **Hint**: Use the ***:blue[Reflection Principle]***
                         ''')
 
 elif topic == 'DSA':
@@ -2123,10 +2245,8 @@ elif topic == 'Graph theory':
             with c1: 
                 st.write('''
                             - i) Show that any graph where the degree of every vertex is even has an Eulerian cycle. 
-                            - ii) Show that if there are exactly two vertices a and b of odd degree, there is an 
-                            Eulerian path from $a$ to $b$. 
-                            - iii) Showthat if there are more than two vertices of odddegree, it is impossible to 
-                            construct an Eulerian path.
+                            - ii) Show that if there are exactly two vertices a and b of odd degree, there is an Eulerian path from $a$ to $b$. 
+                            - iii) Showthat if there are more than two vertices of odddegree, it is impossible to construct an Eulerian path.
                         ''')
 
         with st.expander('**:green[Câu 4 (Hamiltonian circuit)]**'):
@@ -2138,11 +2258,9 @@ elif topic == 'Graph theory':
                             - in $2$ dimensions, it’s a square, 
                             - in $3$ dimensions, a normalcube, 
                             
-                            and in general,to go to the nextdimension, a copy of the cube is made and all corresponding vertices 
-                            are connected. 
+                            and in general,to go to the nextdimension, a copy of the cube is made and all corresponding vertices are connected. 
                             
-                            If we consider, the cube to be composed of the vertices and edges only, show that every $n$-cube has a 
-                            **:blue[Hamiltonian circuit]**
+                            If we consider, the cube to be composed of the vertices and edges only, show that every $n$-cube has a **:blue[Hamiltonian circuit]**
                         ''')
 
         with st.expander('**:green[Câu 5]**'):
@@ -2240,63 +2358,298 @@ elif topic == 'Poly, Exp & Loga Eq':
                             st.write('$\\qquad \\qquad \\qquad \\qquad \\color{Blue} \\boxed{\\sqrt{1 + 2\\sqrt{1 + 3\\sqrt{1 + 4\\sqrt{1 + \\ldots}}}} = 3}$')
 
         with st.expander('**:green[Câu 4]**'):
-            c1, c2 = st.columns([1, 2])
+            c1, c2 = st.columns([1.21, 4.11], gap='large')
             with c1:
-                st.write('Cho $a, b \\in \\mathbb{R}$ thỏa $\\dfrac{a}{b} + \\dfrac{b}{a} = 2,$ hãy tính')
-                st.write('$\\qquad \\qquad \\left( \\dfrac{a}{b} \\right)^{2027} + \\left( \\dfrac{b}{a} \\right)^{2027}$')
+                st.write('Cho $a, b \\in \\mathbb{R}$ thỏa')
+                st.write(r"$\qquad \qquad \qquad \dfrac{a}{b} \, + \, \dfrac{b}{a} \; = \; 2,$")
+                st.write("Tính")
+                st.write(r'$\qquad \qquad \left( \dfrac{a}{b} \right)^{2027} \; + \; \left( \dfrac{b}{a} \right)^{2027}$')
+                _, c, _ = st.columns([1.21, 2, 1])
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_4"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    st.write("**:green[SOLUTION]**")
+                    cleft, cright = st.columns([2.5, 3.5], gap='medium')
+                    with cleft:
+                        st.write(r"Với mọi $a, b \neq 0$; ta đặt")
+                        st.write(r"$\qquad \qquad \qquad \qquad x \, = \, \dfrac{a}{b}$")
+                        st.write('Khi đó, đẳng thức đã cho trở thành')
+                        st.write(r"$\qquad \qquad \qquad x \, + \, \dfrac{1}{x} \; = \; 2, \quad x > 0$")
+                    with cright:
+                        st.write('suy ra')
+                        st.write(r"$\qquad \qquad \qquad \qquad x^2 - 2x + 1 \; = \; 0 \quad \Rightarrow \quad \boxed{x = 1}$")
+                        st.write('Như vậy,')
+                        st.write(r"$\qquad \qquad \boxed{\, \left( \dfrac{a}{b} \right)^{2027} \; + \; \left( \dfrac{b}{a} \right)^{2027} \; = \; x^{2027} \, + \, \dfrac{1}{x^{2027}} \; = \; 2 \; }$")
 
         with st.expander('**:green[Câu 5]**'):
-            c1, c2 = st.columns([1, 2])
+            c1, c2 = st.columns([1, 3], gap='medium')
             with c1:
                 st.write('Cho $\\alpha, \\beta, \\gamma$ là các nghiệm của phương trình')
                 st.write('$\\qquad \\qquad x^3 - 3x + 9 = 0$')
                 st.write('Hãy xác định chính xác giá trị của biểu thức')
                 st.write('$\\qquad \\quad \\dfrac{\\alpha^2}{\\beta \\cdot \\gamma} + \\dfrac{\\beta^2}{\\alpha \\cdot \\gamma} + \\dfrac{\\gamma^2}{\\beta \\cdot \\alpha}$')
+                _, c, _ = st.columns([1,2.38,1])
+                with c:
+                    st.write("")
+                    trig_key = f"see_answer_{level}_{topic}_5"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                    st.write("")
+            with c2:
+                if see_answer:
+                    cleft, cright = st.columns([2, 3.5])
+                    with cleft:
+                        st.write("**:green[SOLUTION]**")
+                        st.write('Từ các giả thiết, ta được')
+                        st.write(r'$\quad (x - \alpha) (x - \beta) (x - \gamma) \; = \; x^3 \, - \, 3x \, + \, 9$')
+                        st.write('tức là')
+                        st.write(r"$\qquad \quad \begin{cases} \; \alpha \, + \, \beta \, + \, \gamma \; = \; 0 \\[6pt] \, \alpha \beta  + \alpha \gamma + \beta \gamma \; = \; 3 \\[6pt] \quad - \, \alpha \, \beta \, \gamma \qquad = \quad 9 \end{cases}$")
+                        st.write('bằng phương pháp đồng nhất hệ số đa thức.')
+                    with cright:
+                        st.write("Hơn nữa, ta có")
+                        st.write(r"$\quad \begin{array}{rcl} \alpha^3 \, + \, \beta^3 \, + \, \gamma^3 \, - 3\alpha \beta \gamma &=& (\alpha + \beta)^3 +\gamma^3 - 3 \alpha \beta (\alpha + \beta + \gamma) \\[5pt] &=& (\alpha + \beta + \gamma) \cdot \left[ \left( (\alpha + \beta)^2 + (\alpha +\beta) \gamma + \gamma^2 \right) \, - \, 3 \alpha \beta \right] \\[5pt] &=& (\alpha + \beta + \gamma)\cdot \left( \alpha^2 + \beta^2 + \gamma^2 - \alpha \beta -\alpha \gamma-\beta\gamma \right) \end{array}$")
+                        st.write(r'Thay $\alpha + \beta + \gamma = 0$ vào vế phải đẳng thức ở trên, dẫn đến')
+                        st.write(r'$\qquad \qquad \quad \alpha^3 \, + \, \beta^3 \, + \, \gamma^3 \, - 3\alpha \beta \gamma \; = \; 0 \quad \Rightarrow \quad \alpha^3 \, + \, \beta^3 \, + \, \gamma^3 \; = \; 3\alpha \beta \gamma$')
+                        st.write('Do đó,')
+                        st.write(r"$\qquad \qquad \qquad \qquad \boxed{\; \dfrac{\alpha^2}{\beta \cdot \gamma} + \dfrac{\beta^2}{\alpha \cdot \gamma} + \dfrac{\gamma^2}{\beta \cdot \alpha} \; = \; \dfrac{\alpha^3 + \beta^3+\gamma^3}{\alpha \beta \gamma} \; = \; 3 \,}$")
 
         with st.expander('**:green[Câu 6]**'):
-            st.write('Giải PT')
-            st.write('$\\qquad x \\; = \\; \\sqrt{x + \\sqrt{x + \\sqrt{x + \\ldots }}}$')
+            c1, c2 = st.columns([1.1, 4.11], gap='large')
+            with c1:
+                st.write('Giải PT')
+                st.write('$\\qquad x \\; = \\; \\sqrt{x + \\sqrt{x + \\sqrt{x + \\ldots }}}$')
+                _, c, _ = st.columns([1,2,1])
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_6"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    cleft, _, cright, _ = st.columns([2, 0.2, 3, 0.1])
+                    with cleft:
+                        st.write("**:green[SOLUTION]**")
+                        st.write(r"- Đầu tiên, điều kiện xác định là $x \geq 0$.")
+                        st.write("- Tiếp theo, bình phương $2$ vế, ta được")
+                        st.write(r"$\qquad \quad x^2 \; = \; x \, + \, \underset{x}{\underbrace{\sqrt{x+\sqrt{x +\sqrt{x + \ldots}}}}} \; = \; 2x$")
+                        st.write("hay")
+                        st.write(r"$\qquad \qquad \qquad \quad x^2 \, - \, 2x \; = \; 0$")
+                        st.write(r"Do đó, tập nghiệm của PT này là $\boxed{\, \lbrace 0, \, 2 \rbrace \,}$")
+                        st.write('Ở mức độ cơ bản, ta có thể dừng ở bước tìm nghiệm trên. Nếu muốn trình bày thật chặt chẽ ở mức nâng cao, cần xét tính hội tụ hoặc định nghĩa biểu thức qua giới hạn của các căn hữu hạn: :blue[*một dãy (số dương) đơn điệu tăng và bị chặn trên thì hội tụ*]')
+                    with cright:
+                        st.write('Đặt')
+                        st.write(r"$\qquad \qquad \qquad u_1=\sqrt{x}, \quad u_{n+1}=\sqrt{x+u_n},\quad x\geq 0.$")
+                        st.write("1. Chứng minh dãy bị chặn trên bởi $x + 1$, tức là")
+                        st.write(r'$\qquad \qquad \qquad \qquad 0 \leq u_n \leq x+1, \quad \forall n$')
+                        st.write(r'Bằng quy nạp, dễ thấy rằng $u_1 \leq x+1$; nên giả sử giả thiết đúng đến $n=k$, tức là $u_k \leq x+1$, ta sẽ chứng minh $u_{k+1} \leq x+1$. Thật vậy,')
+                        st.write(r'$\qquad \qquad u_{k+1}^2 \; = \; u_k + x \; \leq (x+1) + x \; \leq \; (x+1)^2, \quad \forall x \geq 0$')
+                        st.write(r"2. Chứng minh dãy đơn điệu, đặt $f(u) = \sqrt{x + u}, \quad x \geq 0$. Khi đó $f$ là hàm đơn điệu tăng với mọi $u \geq 0$. Do đó, nếu")
+                        st.write(r"$\qquad \qquad \qquad \begin{array}{rcl} u_n \; \leq \; u_{n+1} \quad \Rightarrow \; \qquad f(u_n) & \leq & f(u_{n+1}) \\[6pt] \Rightarrow \quad \sqrt{x + u_n} & \leq & \sqrt{x+ u_{n+1}} \\[6pt] u_{n+1} & \leq & u_{n+2} \end{array}$")
+                        st.write(r'Vì $u_2 \geq u_1$ nên dẫn đến $u_{n+1} \geq u_n, \quad \forall n \quad \Rightarrow \quad (u_n)_n$ là dãy đơn điệu tăng')
 
     elif level == 'Trung bình':
         with st.expander('**:green[Câu 1]**'):
-            c1, c2 = st.columns([1, 3], gap='medium')
+            c1, c2 = st.columns([1, 3.2], gap='medium')
             with c1:
                 st.write('Giải PT')
                 st.write('$\\qquad 3 \\, = \\, \\sqrt[3]{x + \\sqrt[3]{x + \\sqrt[3]{x + \\ldots} } }$')
+                _, c, _ = st.columns([1,2,1])
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_1"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    cleft, _, cright = st.columns([2.2, 0.2, 3])
+                    with cleft:
+                        st.write("**:green[SOLUTION]**")
+                        st.write('Ta có')
+                        st.write(r'$\qquad \qquad \begin{array}{rcl} & 3 &=& \sqrt[3]{x + \underset{3}{\underbrace{\sqrt[3]{x + \sqrt[3]{x + \sqrt[3]{x + \ldots}}}}}} \\[19pt] \Rightarrow & 3 & = & \; \sqrt[3]{x \quad + \quad 3} \\[9pt] \Rightarrow & 27 & = & \quad x \; + \; 3 \\[9pt] \Rightarrow & x & = & \quad \quad 24 \end{array}$')
+                        st.write('Để phần lập luận trở nên chặt chẽ hơn, đặt')
+                        st.write(r"$\qquad \qquad \qquad u_1=\sqrt[3]{x}, \quad u_{n+1}=\sqrt[3]{x+u_n}, \quad x > 0$")
+                        st.write('ta sẽ chứng minh $(u_n)_n$ là dãy đơn điệu tăng và bị chặn trên')
+                    with cright:
+                        st.write(r"""
+                                    1. Chứng minh $(u_n)$ bị chặn trên bởi $x + 1$, bằng quy nạp, ta thấy rằng:
+                                    - Khi $n=1$, dễ thấy rằng $u_1 = \sqrt[3]{x} \leq x + 1, \quad \forall x \geq 0$
+                                    - Giả sử khẳng định đúng đến $n=k$, tức là $u_k \leq x+1$
+                                    - Khi $n=k+1$, 
+
+                                    $\qquad \qquad \qquad u_{k+1}^3 \, = \, x + u_k \; \leq \; 2x + 1 \; \leq \; (x+1)^3$
+
+                                    2. Chứng minh tính đơn điệu, đặt $f(u) = \sqrt[3]{x + u}$ với $x \geq 0$. Ta có:
+                                    - $f$ là hàm số đơn điệu tăng nên $f(u) \geq f(v), \quad \forall u > v$ 
+                                    - $u_2 = \sqrt[3]{x + \sqrt[3]{x}} \geq \sqrt[3]{x} = u_1$
+                                    - Nếu $u_{n+1} \geq u_n$ thì $u_{n+2} = f(u_{n+1}) \geq f(u_n) = u_{n+1}$                                    
+
+                                    Do đó 
+                                    
+                                    $\qquad \qquad \qquad \qquad \qquad u_{n+1} \geq u_n \quad \forall n$ 
+                                    
+                                    nên $(u_n)$ là dãy đơn điệu tăng.
+                                """)
 
         with st.expander('**:green[Câu 2]**'):
-            c1, c2 = st.columns([1, 3], gap='medium')
+            c1, c2 = st.columns([1.21, 4.11], gap='large')
             with c1:
                 st.write("""
                             Find a polynomial of degree $3$ with leading coefficient $1$ and roots equal 
-                            to the squares of roots of the polynomial.
+                            to the squares of roots of the polynomial:
                          """, unsafe_allow_html=True) 
                 st.latex(r"z^3 - 5z + 2") 
+                _, c, _ = st.columns([1.1, 2, 1])
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_2"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    cleft, _, cright, _ = st.columns([3, 0.1, 2.8, 0.1])
+                    with cleft:
+                        st.write(r"""
+                                    **:green[SOLUTION]**
+
+                                    Let $z_1, z_2, z_3$ be the roots of the given polynomial.
+                                    
+                                    Since the leading coefficient of the new polynomial is $1$, we write
+                                """)
+                        st.write(r"$\qquad \qquad \qquad g(z) \; = \; z^3+Az^2+Bz+C$")
+                        st.write(r"- The roots of $g(z)$ are $z_1^2, z_2^2, z_3^2$.")
+                        st.write("By Vieta's formulas:")
+                        st.write(r"$\qquad \qquad \quad \left\{\begin{array}{lcl} A &=& -(z_1^2+z_2^2+z_3^2) \\[8pt] B &=& z_1^2z_2^2+z_2^2z_3^2+z_1^2z_3^2 \\[8pt] C &=& -z_1^2z_2^2z_3^2 \end{array}\right.$")
+                        st.write("- Applying Vieta's formulas to the original polynomial, we obtain:")
+                        st.write(r"$\qquad \qquad \qquad \begin{cases} z_1+z_2+z_3=0 \\[3pt] z_1z_2+z_2z_3+z_1z_3=-5 \\[3pt] z_1z_2z_3=-2 \end{cases}$")
+
+                    with cright:
+                        st.write("**Calculating the coefficients:**")
+                        st.write("- For convenience, let:")
+                        st.write(r"$\qquad \qquad \qquad \begin{aligned} S_1&=-(z_1+z_2+z_3)=0 \\[3pt] S_2&=z_1z_2+z_2z_3+z_1z_3=-5 \\[3pt] S_3&=-(z_1z_2z_3)=2 \end{aligned}$")
+                        st.write("- Using the algebraic identities, we get:")
+                        st.write(r"$\qquad \quad \begin{cases} z_1^2+z_2^2+z_3^2 = S_1^2-2S_2=10 \\[8pt] B=S_2^2-2S_1S_3=25\\[8pt] z_1^2z_2^2z_3^2 = S_3^2=4 \end{cases} \quad \Rightarrow \;\; \begin{cases} A =-10 \\[8pt] B = 25 \\[8pt] C = -4 \end{cases}$")
+                        st.write(r"""
+                                    Hence, the required polynomial is 
+                                    
+                                    $\qquad \qquad \qquad \quad \quad g(z)=z^3-10z^2+25z-4$, 
+                                    
+                                    and the sum of all coefficients is $1+A+B+C=\boxed{12}$
+                                """)
 
         with st.expander('**:green[Câu 3]**'):
             c1, c2 = st.columns([1, 3], gap='medium')
             with c1:
                 st.write("""Tìm $f(x)$ biết rằng:""", unsafe_allow_html=True) 
                 st.latex(r"2f(x) + f(1 - x) = x^2") 
+                _, c, _ = st.columns([1.21, 1.74, 1])
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_3"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    cleft, _, cright = st.columns([2, 0.3, 3.2])
+                    with cleft:
+                        st.write("**:green[SOLUTION]**")
+                        st.write('Đặt $x = 1-t$, ta có:')
+                        st.write(r'$\qquad \qquad \quad 2 f(1 - t) + f(t) \; = \; (1-t)^2$')
+                        st.write('Vì vai trò của $x, t$ tương đương với nhau khi biểu diễn, ta được hệ sau')
+                        st.write(r"$\qquad \qquad \begin{cases} 2f(x) + f(1-x) \; = \; x^2 \\[3pt] \; f(x) \; + 2f(1-x) \; = \; (x-1)^2 \end{cases}$")
+                    with cright:
+                        st.write(r'Giờ hãy xem $u=f(x)$ và $v=f(1-x)$, khi đó ta giải hệ PT hai ẩn')
+                        st.write(r"$\qquad \qquad \quad \quad \begin{cases} 2u + v \; = \; x^2 \\[3pt] \; u \; + 2v \; = \; (x-1)^2 \end{cases} \quad \Rightarrow \quad \begin{cases} u \; = \; \dfrac{2x^2 - (1-x)^2}{3} \\[9pt] v \; = \; \dfrac{2(x-1)^2-x^2}{3} \end{cases}$")
+                        st.write('Do đó')
+                        st.write(r"$\qquad \qquad \qquad \qquad \qquad \quad \boxed{\; f(x) \; = \; \dfrac{2x^2 - (1-x)^2}{3} }$")
 
     elif level == 'Khó':    
         with st.expander('**:green[Câu 1]**'):
-            c1, c2 = st.columns([1, 2])
+            c1, c2 = st.columns([1.21, 4.11], gap='large')
             with c1:
                 st.write('Giải hệ PT')
                 st.write('$\\qquad \\begin{cases} (x + y)^2 - \\dfrac{5}{x^2} + 1 = 0 \\\\ \\\\ x(x + y + 1) - 3 \\; = \\, 0 \\end{cases}$')
+                _, c, _ = st.columns([1, 2, 1])
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_1"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    st.write("**:green[SOLUTION]**")
+                    cleft, _, cright = st.columns([2, 0.1, 5])
+                    with cleft:
+                        st.write(r"Điều kiện xác định: $\boxed{x \neq 0}$")
+                        st.write(r'Khi đó, hệ PT đã cho tương đương với')
+                        st.write(r"$\qquad \quad \begin{cases} (x+y)^2 - \dfrac{5}{x^2} + 1 = 0 \\[6pt] (x+y+1) \; - \; \dfrac{3}{x} \; = \, 0 \end{cases}$")
+                        st.write('Để đơn giản hơn, ta đặt')
+                        st.write(r"$\qquad \qquad \quad \begin{cases} u = x+y \\[3pt] v = 1/x \end{cases}$")
+                    with cright:
+                        st.write('Khi đó, hệ PT đã cho trở thành')
+                        st.write(r"$\qquad \quad \begin{cases} u^2 - 5v^2 + 1 = 0 \\[6pt] u \; - \; 3v +1 \; = \, 0 \end{cases} \; \; \Rightarrow \; \; \begin{cases} u \; = \; 3v - 1 \\[6pt] (3v-1)^2 - 5v^2 + 1 = 0  \end{cases} \; \; \Rightarrow \; \; \begin{cases} u \; = \; 3v - 1 \\[6pt] 4v^2 -6v + 2 = 0  \end{cases}$")
+                        st.write('Từ đây, ta được:')
+                        st.write(r'- Nếu $v = 1 \; \Rightarrow \; u = 2 \; \Longrightarrow \; \; (x, y) \, = \, (1, 1)$')
+                        st.write(r'- Nếu $v = \dfrac{1}{2} \; \Rightarrow \; u = \dfrac{1}{2} \; \Longrightarrow \; \; (x, y) \, = \, \left(2, \dfrac{-3}{2} \right)$')
+                        st.write(r'Do đó, hệ PT đã cho có tập nghiệm $(x, y) = \Big\lbrace (1, 1), \; \left(2, \dfrac{-3}{2} \right) \Big\rbrace$')
 
         with st.expander('**:green[Câu 2]**'):
-            c1, c2 = st.columns([1, 2])
+            c1, c2 = st.columns([1, 4.11], gap='medium')
             with c1:
                 st.write('Giải hệ PT')
-                st.write('$\\qquad \\begin{cases} xy \\, + \\, x \\, + \\, 1 \\; = \\; 7y \\\\ \\\\ x^2y + xy^2 + 1 = 13y \\end{cases}$')
+                st.write('$\\qquad \\begin{cases} xy \\, + \\, x \\, + \\, 1 \\; = \\; 7y \\\\ \\\\ x^2y + xy^2 + 1 = 13y^2 \\end{cases}$')
+                _, c, _ = st.columns([1, 2, 1])
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_2"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    cleft, _, cright = st.columns([2.88, 0.3, 5])
+                    with cleft:
+                        st.write("**:green[SOLUTION]**")
+                        st.write(r"- Dễ dàng thấy rằng nếu $y = 0$ thì hệ PT vô nghiệm")
+                        st.write(r"- Do đó, với mọi $y \neq 0$, chia $2$ vế của PT thứ nhất và PT thứ hai lần lượt cho $y$ và $y^2$, ta được")
+                        st.write(r"$\qquad \qquad \qquad \begin{cases} \; x + \dfrac{x}{y} + \dfrac{1}{y} \; = \, 7 \\[12pt] \, x^2 + \dfrac{x}{y} + \dfrac{1}{y^2} = \, 13 \end{cases}$")
+                        st.write('Đặt')
+                        st.write(r"$\qquad \quad \begin{cases} u = x + \dfrac{1}{y} \\[6pt] v = \dfrac{x}{y} \end{cases} \quad \Rightarrow \quad \boxed{x^2+\dfrac{1}{y^2} =u^2-2v}$")
+                    with cright:
+                        st.write('Hệ PT đã cho trở thành')
+                        st.write(r"$\qquad \qquad \begin{cases} \; u + v \; = 7 \\[3pt] \, u^2 - v = 13 \end{cases} \;\; \Rightarrow \;\; \begin{cases} \; v \; = 7 - u \\[3pt] \, u^2 + u - 20 = 0 \end{cases} \;\; \Rightarrow \;\; \left[ \begin{array}{rcl} (u, v) &=& (4, 3) \\[6pt] (u, v) &=& (-5, 12) \end{array}\right.$")
+                        st.write('- TH1. Nếu $(u, v) = (4, 3)$, khi đó')
+                        st.write(r'$\qquad \qquad \begin{cases} \, x + \dfrac{1}{y} = 4 \\[6pt] \, \dfrac{x}{y} \; = \; 3 \end{cases} \;\; \Rightarrow \;\; \begin{cases} \; x \, = \, 3y \\[3pt] \, x^2 -4x+3=0 \end{cases} \;\; \Rightarrow \;\; \left[ \begin{array}{rcl} (x,y) &=& \left( 1, \dfrac{1}{3} \right) \\[5pt] (x,y) &=& (3, 1) \end{array} \right.$')
+                        st.write('- TH2. Nếu $(u, v) = (-5, 12)$, khi đó')
+                        st.write(r'$\qquad \qquad \begin{cases} \, x + \dfrac{1}{y} = -5 \\[6pt] \, \dfrac{x}{y} \; = \; 12 \end{cases} \;\; \Rightarrow \;\; \begin{cases} \; x \, = \, 12y \\[3pt] \, x^2 -5x+12=0 \;\; \Longrightarrow \; \; x = \emptyset \end{cases}$')
+                        st.write(r'Như vậy, tập nghiệm của hệ PT trên là $\boxed{\, \Big\lbrace (3,1), \; \left( 1, \dfrac{1}{3} \right) \Big\rbrace \,}$')
 
         with st.expander('**:green[Câu 3]**'):
-            c1, c2 = st.columns([1, 2])
+            c1, c2 = st.columns([1, 3], gap='medium')
             with c1:
                 st.write('Giải hệ PT')
-                st.write('$\\qquad \\begin{cases} (4x^2 + 1)x + (y-3) \\sqrt{5 - 2y} = 0 \\\\ \\\\ \\qquad 4x^2 \\, + \\, y^2 \\, + \\, 2 \\sqrt{3 - 4x} \\; = \\; 7 \\end{cases}$')
+                st.write('$\\quad \\begin{cases} (4x^2 + 1)x + (y-3) \\sqrt{5 - 2y} = 0 \\\\ \\\\ \\qquad 4x^2 \\, + \\, y^2 \\, + \\, 2 \\sqrt{3 - 4x} \\; = \\; 7 \\end{cases}$')
+                _, c, _ = st.columns([1, 2, 1])
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_3"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    cleft, _, cright = st.columns([2.38, 0.1, 2.88])
+                    with cleft:
+                        st.write("**:green[SOLUTION]**")
+                        st.write(r"- ĐKXĐ: $\, \boxed{\, x \leq \dfrac{3}{4}, \;\; y \leq \dfrac{5}{2} \,}$")
+                        st.write("- PT thứ nhất trong hệ tương đương với")
+                        st.write(r"$\qquad \quad 2x\,(4x^2 + 1) \; = \; [ (5-2y) \, + \, 1 ] \sqrt{5-2y} \qquad (1)$")
+                        st.write(r"$\quad$ Đặt")
+                        st.write(r"$\qquad \qquad \qquad \qquad f(t) \; = \; t\left( 1 + t^2 \right)$")
+                        st.write(r"$\quad$ khi đó, $(1)$ trở thành")
+                        st.write(r"$\qquad \qquad \qquad \quad \; f(2x) \; = \; f(\sqrt{5-2y})$")
+                        st.write(r"$\quad$ Mà:")
+                        st.write(r"$\qquad \qquad \qquad f'(t) = 3t^2 + 1 \; > \; 0 \quad \forall t \in \mathbb{R}$")
+                        st.write(r"$\quad$ Do đó, $f$ đồng biến (nghiêm ngặt) trên $\mathbb{R}$, dẫn đến:")
+                        st.write(r"$\qquad \qquad \quad f(u) \, = \, f(v)$ khi và chỉ khi $u = v$")
+                        st.write(r"$\quad$ suy ra")
+                        st.write(r"$\qquad \quad f(2x) \; = \; f(\sqrt{5-2y}) \quad \Rightarrow \quad \begin{cases} \, 2x = \sqrt{5-2y} \\[3pt] \; x \geq 0 \end{cases}$")
+                    with cright:
+                        st.write(r"- Thay $y = \tfrac{5}{2} - 2x^2$ vào PT thứ hai trong hệ, ta được")
+                        st.write(r"$\qquad \;\; \qquad 4x^2 \, + \, \left( \dfrac{5}{2} \, - \, 2x^2 \right)^2 \, + \, 2\sqrt{3 - 4x} \, - \, 7 \; = \; 0$")
+                        st.write(r"$\quad$ Đặt")
+                        st.write(r"$\qquad \qquad g(x) \; = \; 4x^2 \, + \, \left( \dfrac{5}{2} \, - \, 2x^2 \right)^2 \, + \, 2\sqrt{3 - 4x} \, - \, 7$")
+                        st.write(r"$\quad$ Ta thấy rằng:")
+                        st.write(r"$\qquad \diamond \; g$ có tập xác định là $\left( -\infty, \dfrac{3}{4} \right)$")
+                        st.write(r"$\qquad \diamond \; g'(x) = \; 4 \cdot \left[ x\left( 4x^2 - 3 \right) -\dfrac{1}{\sqrt{3-4x}} \right] \; < \; 0, \quad \forall x \in \left( 0, \dfrac{3}{4} \right)$")
+                        st.write(r'$\qquad \diamond \; g(0) \; \neq \; 0$ và $g\left( \dfrac{3}{4} \right)  \; \neq \; 0$')
+                        st.write(r"$\quad$ Do đó, $g$ nghịch biến trên $\left( 0, \dfrac{3}{4} \right)$")
+                        st.write(r"$\quad$ Mà $g\left( \dfrac{1}{2} \right) = 0$ nên $g(x) = 0$ có nghiệm duy nhất tại $x = \dfrac{1}{2}$")
+                        st.write(r"- Do đó, hệ PT có nghiệm duy nhất tại $\boxed{(x, y) \; = \; \left( \dfrac{1}{2}, \, 2 \right)}$")
 
 elif topic == "Giới hạn":
     if level == 'Dễ':
@@ -2322,10 +2675,7 @@ elif topic == "Giới hạn":
         with st.expander('**:green[Câu 2]**'):
             st.write('Với bất kỳ số nguyên $k > 2$, hỏi chuỗi nào trong các chuỗi sau đây sẽ triệt tiêu về $0$ khi $x \\to \\infty$')
             col_ans = st.columns(4)
-            options = ["$a_k = ((2k + 1) / (2k + 2))^x$", 
-                       "$b_k = (2k - 1)^x$", 
-                       "$c_k = (2k + 1)^x$", 
-                       "$d_k = ((2k - 1) / (2k - 2))^x$"]
+            options = ["$a_k = ((2k + 1) / (2k + 2))^x$", "$b_k = (2k - 1)^x$", "$c_k = (2k + 1)^x$", "$d_k = ((2k - 1) / (2k - 2))^x$"]
             for idx, option in enumerate(col_ans):
                 col = col_ans[idx]
                 with col:
@@ -2957,27 +3307,99 @@ elif topic == "XSTK":
                         st.success(r"Hence $\mathbb{E}X = 6$")
 
         with st.expander('**:green[Câu 13]**'):
-            c1, c2 = st.columns([1, 2], gap='medium')
+            c1, _, c2 = st.columns([1.21, 0.2, 4.11], gap='small')
             with c1:
                 st.write(r"""
-                            A fair coin is tossed $n$ times. What is the expected product of the number of heads and the number of tails?
+                            A fair coin is tossed $n$ times. 
+                            
+                            What is the **expected product** of the **:blue[number of heads]** and the **:red[number of tails]**?
                         """)
-                trig_key = f"see_answer_{level}_{topic}_13"
-                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+                _, c, _ = st.columns([1, 2.44, 1])
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_13"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
             with c2:
                 if see_answer:
-                    st.write('**:green[SOLUTION]**')
+                    cleft, _, cright = st.columns([5, 0.45, 6.4])
+                    with cleft:
+                        st.write(r'''
+                                    **:green[SOLUTION]**
+
+                                    Đặt $X_1, \ldots, X_n$ là các BNN đại diện cho kết quả của việc tung đồng xu với:
+                                    - $X_i = 1$ nếu lần tung thứ $i$ nhận kết quả là mặt $H$
+                                    - $X_i = 0$ nếu lần tung thứ $i$ nhận kết quả là mặt $T$
+                                    - $P(X_i \, = \, 1) \; = \; \tfrac{1}{2}$ vì đồng xu là công bằng (fair coin)
+
+                                    và
+
+                                    $\qquad \qquad \qquad \quad S_n \; = \; \displaystyle \sum_{i=1}^n X_i$
+
+                                    là tổng số mặt $H$ nhận được sau $n$ lần tung.
+                                ''')
+                    with cright:
+                        st.write(r"""
+                                    Khi đó 
+                                    
+                                    $\qquad \qquad \qquad X_i \sim \mathcal{B}\left( 1, p=\tfrac{1}{2} \right) \;$ và $\; S_n \sim \mathcal{B}\left( n, p=\tfrac{1}{2} \right)$
+
+                                    dẫn đến
+
+                                    $\quad \quad \begin{cases} \, \mathbb{E} S_n \; = \; np \; = \; \dfrac{n}{2} \\[6pt] \, \mathbb{E} S_n^2 \; = \; \text{Var}S_n + (\mathbb{E} S_n)^2 \; = \; np(1-p)+(np)^2 \; = \; \dfrac{n(n+1)}{4} \end{cases}$
+
+                                    Bài toán này cần tính 
+                                    
+                                    $\qquad \qquad \begin{array}{rcl} \mathbb{E}\left[ S_n \cdot(n-S_n) \right] &=& \mathbb{E} \left( n S_n - S_n^2 \right) \\[3pt] &=& n \cdot ( \mathbb{E} S_n ) \; - \; \mathbb{E} \left( S_n^2 \right) \\[3pt] &=& \dfrac{n^2}{2} - \dfrac{n(n+1)}{4} \; = \; \dfrac{n(n-1)}{4} \end{array}$
+                                """)
 
         with st.expander('**:green[Câu 14]**'):
-            c1, c2 = st.columns([1, 2], gap='medium')
+            c1, c2 = st.columns([1.21, 4.11], gap='medium')
             with c1:
-                st.write("""
+                st.write(r"""
                             Let $N$ be a random variable whose values are positive integers. 
                             
                             Prove that
 
-                            $\\qquad \\qquad \\qquad \\quad \\quad \\mathbb{E}[N] \\; = \\; \\displaystyle \\sum_{k=1}^{\\infty} P(N \\geq k)$
+                            $\qquad \quad \mathbb{E}[N] \; = \; \displaystyle \sum_{k=1}^{\infty} P(N \geq k)$
                         """)
+                _, c, _ = st.columns([1, 2, 1])
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_14"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    cleft, _, cright = st.columns([8, 0.2, 9])
+                    with cleft:
+                        st.write(r"""
+                                    **:green[SOLUTION]**
+
+                                    By definition,
+
+                                    $\qquad \qquad \qquad \mathbb{E}[N] \; = \; \displaystyle \sum_{k=1}^{\infty} k \cdot P(N = k)$
+
+                                    We replace the term $k \cdot P(N = k)$ in the equation above with $k$ terms, each being equal 
+                                    to $P(N = k)$. 
+                                    
+                                    With this modification, the equation becomes
+
+                                    $\quad \begin{array}{rcl} \mathbb{E}[N] &=& \quad P[N=1] \\[3pt] & & + \; P[N=2] \; + \; P[N=2] \\[3pt] & & + \; P[N=3] \; + \; P[N=3] \; + \; P[N=3] \\[3pt] & & \quad \qquad \vdots \qquad \qquad \qquad \vdots \qquad \qquad \quad \vdots \qquad \quad \ddots \end{array}$
+                                """)
+                    with cright:
+                        st.write("")
+                        st.write(r"""
+                                    We have:
+
+                                    - the sum of the probabilities in the first column of the expression above is equal to $P(N > 0)$
+                                    - Similarly, the sum of the probabilities in the second column is equal to $P(N > 1)$,
+                                    - and, so on
+
+                                    Thus,
+
+                                    $\qquad \qquad \mathbb{E}[N] \; = \; P[N > 0] \, + \, P[N > 1] \, + \, P[N > 2] \, + \, \ldots$
+
+                                    Therefore,
+
+                                    $\qquad \qquad \qquad \qquad \quad \mathbb{E}[N] \; = \; \displaystyle \sum_{k=1}^{\infty} P(N \geq k)$
+                                """)
 
         with st.expander('**:green[Câu 15]**'):
             c1, c2 = st.columns([1, 2], gap='medium')
@@ -3002,14 +3424,47 @@ elif topic == "XSTK":
 
     elif level == 'Trung bình':
         with st.expander('**:green[Câu 1]**'):
-            c1, c2 = st.columns([2, 3.5], gap='medium')
+            c1, c2 = st.columns([1.21, 2.88], gap='large')
             with c1:
-                st.write("In a sequence of fair coin tosses, what is the probability P of getting `HHH` before `THH`?")
-                options = ["A. 0 < P < 0.08", "B. 0.08 < P < 0.11", "C. 0.11 < P < 0.14", "D. 0.14 < P < 0.2", "E. 0.2 < P < 1"]
-                columns = st.columns(3)
-                for idx, text in enumerate(options):
-                    with columns[idx % 3]:
-                        st.write(text)
+                st.write("In a sequence of fair coin tosses, what is the probability $P$ of getting **:blue[HHH]** before **:red[THH]**?")
+                c1l, c1r = st.columns(2)
+                with c1l:
+                    st.write(r"""
+                                - A. $0 < P < 0.08$
+                                - C. $0.11 < P < 0.14$
+                                - E. $0.2 < P < 1$
+                            """)
+                with c1r:
+                    st.write(r"""
+                                - B. $0.08 < P < 0.11$
+                                - D. $0.14 < P < 0.2$
+                            """)
+                _, c, _ = st.columns([1.21, 2, 1])
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_1"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+
+            with c2:
+                if see_answer:
+                    with c1:
+                        img_path = Path(__file__).parent / "assets" / "XsTk/medium" / f"pic_01.png"
+                        if img_path.exists():
+                            st.image(img_path)                        
+                    cleft, _, cright = st.columns([3, 0.1, 2.5])
+                    with cleft:
+                        st.write("**:green[SOLUTION]**")
+                        st.write("We need to determine")
+                        st.latex(r" P( \text{HHH occurs before THH} ) ")
+                        st.write("Now, apply `Markov-chain` with these following notations")
+                        st.latex(r" \left \lbrace \begin{array}{rclccc} \mu_{\text{HHH}} &=& 1 \qquad [\text{winner}] &, & \mu_{\text{THH}} &=& 0 \\ \\ \mu_{S} &=& \frac{1}{2} \mu_T + \frac{1}{2} \mu_H \\ \\ \mu_H &=& \frac{1}{2} \mu_T + \frac{1}{2} \mu_{HH} & , &\mu_T &=& \frac{1}{2} \mu_T + \frac{1}{2} \mu_{TH} \\ \\ \mu_{HH} &=& \frac{1}{2} \mu_{T} + \frac{1}{2} \mu_{\text{HHH}} & , & \mu_{TH} &=& \frac{1}{2} \mu_{T} + \frac{1}{2} \mu_{\text{THH}} \end{array} \right. ")
+                    with cright:
+                        st.write("So, we obtain")
+                        st.latex(r" \mu_S = \frac{1}{8} = 0.125 ")
+                        st.write("where")
+                        st.latex(r" \begin{array}{rcl} S_0 & : & \text{starting state} \\ \text{H, T} \ldots, \text{HHH, THH} &:& \text{state to transit} \end{array} ")
+                        st.write("and")
+                        st.latex(r"\begin{array}{rcl}  \mu_{\text{HHH}} &=& P\left( X_n = \text{HHH}, X_{n-1} = \text{HHH} \right) \\ \mu_{\text{THH}} &=& P\left( X_n = \text{THH}, X_{n-1} = \text{THH} \right) \end{array}")
+                        st.success("The final answer is C")
 
         with st.expander('**:green[Câu 2]**'):
             c1, c2 = st.columns([1.5, 2])
@@ -3159,7 +3614,7 @@ elif topic == "XSTK":
                             st.success("Hence, the final result is 47.")
 
         with st.expander('**:green[Câu 2]**'):
-            c1, c2 = st.columns([1.21, 2.44], gap='medium')
+            c1, c2 = st.columns([1.21, 2.44], gap='large')
             with c1:
                 st.write("""
                             Three `riflemen` $A$, $B$, and $C$ take turns shooting at a target. 
@@ -3717,34 +4172,87 @@ elif topic == 'Ma trận':
 
     elif level == 'Trung bình':
         with st.expander('**:green[Câu 1]**'):
-            c1, c2 = st.columns([2, 3])
+            c1, c2 = st.columns([1.21, 2.44], gap='large')
             with c1:
                 st.write('Let $A$ be a 3x3 matrix such that')
                 st.latex(r"B = \lim_{n \to \infty} A^n")
                 st.write(r"exists. How many **different values** can the **`trace(B)` have for various $A$**")
                 options = [r"A. None because $B$ cannot exist", "B. 1", "C. 2", "D. 3", "E. 4", "F. Uncountable infinte", "G. Countably infinte"]
-                columns = st.columns(2)
+                columns = st.columns([4, 3])
                 for idx, res in enumerate(options):
                     col = columns[idx % 2]
                     with col:
                         st.write(res)
+                _, c, _ = st.columns([1, 2, 1], gap='medium')
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_1"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    cleft, _, cright, _ = st.columns([3.5, 0.2, 3, 0.1])
+                    with cleft:
+                        st.write("**:green[SOLUTION]**")
+                        st.write(r"- Since $A$ is a square matrix, hence there exist a `diagonal matrix` $D$ and an `orthogonal matrix` $Q$ such that")
+                        st.latex(r" A \, = \, Q D Q^T \; \Leftrightarrow \; A^n \, = \, Q D^n Q^T ")
+                        st.write(r"So, if $\displaystyle \lim_{n \to \infty} A^n$ exists, then $\displaystyle \lim_{n \to \infty} D^n$ must be existed.")
+                        st.write(r"- Without loss of generality, assume that")
+                        st.latex(r" D = \left[ \begin{array}{c} d_1 & 0 & 0 \\ 0 & d_2 & 0 \\ 0 & 0 & d_3 \end{array} \right] ")
+                        st.write(r"then $\displaystyle \lim_{n \to \infty} D^n$ exists **iff** all the `enginvalues` $d_1, d_2, d_3 \in [0, 1]$, and hence")
+                        st.latex(r" \text{trace}\left( A^n \right) = d_1^n + d_2^n + d_3^n \quad \forall \; n ")
+                    with cright:
+                        st.write(r"""
+                                Now, we will have 4 cases of these all `enginvalues`:
+                                - Case 1: All of them is equal to 1, then 
+                                
+                                $\qquad \quad \qquad \text{trace}(B) = d_1 + d_2 + d_3 = 3$
+                                - Case 2: All of them is less than $1$, then 
+
+                                $\qquad \quad \text{trace}(B) \displaystyle = \lim_{n \to \infty} \left( d_1^n + d_2^n + d_3^n \right) = 0$
+                                - Case 3. One of them is equal to 1, the others less than 1,
+
+                                $\qquad \qquad \qquad \quad \text{trace}(B) = 1$
+
+                                - Case 4. One of them less than 1,
+
+                                $\qquad \qquad \qquad \quad \text{trace}(B) = 2$
+
+                                Therefore, for various $A$, then $\text{trace}B$ only takes at most $4$ differents values be 
+                                
+                                $\qquad \qquad \qquad \quad \quad \lbrace 0,1,2,3 \rbrace$
+                                """)
 
         with st.expander('**:green[Câu 2]**'):
-            c1, c2 = st.columns([2, 3.5])
+            c1, c2 = st.columns([1.21, 4.11], gap='large')
             with c1:
-                st.write(''' 
-                            Consider a full-rank matrix $A$ of size $n \\times m$ and a vector $b \\in \\mathbb{R}^m$
+                st.write(r''' 
+                            Consider 
+                            - a full-rank matrix $A$ of size $n \times m$ and 
+                            - a vector $b \in \mathbb{R}^m$
 
-                            When $m < n$, find $x \\in \\mathbb{R}^n$ with the smallest $2$-norm that solves $Ax = b$
+                            When $m < n$, find 
+                            
+                            $\qquad \qquad \qquad x \in \mathbb{R}^n$ 
+                            
+                            with the smallest $2$-norm that solves 
+                            
+                            $\qquad \qquad \quad Ax \; = \; b$
                         ''')
 
         with st.expander('**:green[Câu 3]**'):
-            c1, c2 = st.columns([2, 3.5])
+            c1, c2 = st.columns([1.21, 4.1], gap='large')
             with c1:
-                st.write(''' 
-                            Consider a full-rank matrix $A$ of size $n \\times m$ and a vector $b \\in \\mathbb{R}^m$
+                st.write(r''' 
+                            Consider 
+                            - a full-rank matrix $A$ of size $n \times m$ and
+                            - a vector $b \in \mathbb{R}^m$
 
-                            When $m > n$, find $x \\in \\mathbb{R}^n$ that minimizes $\\Vert Ax - b \\Vert^2$
+                            When $m > n$, find 
+                            
+                            $\qquad \qquad \qquad x \in \mathbb{R}^n$ 
+                            
+                            that minimizes 
+                            
+                            $\qquad \qquad \quad \; \Vert Ax - b \Vert^2$
                         ''')
 
     elif level == 'Khó':
@@ -4100,8 +4608,7 @@ elif topic == "Brainteaster":
                             st.write('''
                                         **:green[SOLUTION]**
 
-                                        The key to this problem is **unfold the cube**. 
-                                        Then the problem is the same as asking the distance to go from one corner of a rectangle
+                                        The key to this problem is **unfold the cube**. Then the problem is the same as asking the distance to go from one corner of a rectangle
                                         of size $1 \\times 2$ to the oposite corner.
 
                                         Hence,
@@ -4112,17 +4619,47 @@ elif topic == "Brainteaster":
                                     ''')
 
         with st.expander('**:green[Câu 10]**'):
-            c1, c2 = st.columns([1, 2.44], gap='medium')
+            c1, c2 = st.columns([1.21, 4.11], gap='large')
             with c1:
                 st.write('''
-                            Suppose there are $9$ marbles in a jar, one heavier than the rest.
-                            You have a set of scales and weights of as many as you want a maximumn of $3$ times to ascertain which marble is the heaviest.
+                            - Suppose there are $9$ marbles in a jar, one heavier than the rest.
+                            - You have a set of scales and weights of as many as you want a maximumn of $3$ times to ascertain which marble is the heaviest.
 
                             How do you archive this?
                         ''')
+                _, c, _ = st.columns([1,2,1])
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_10"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    cleft, _, cright, _ = st.columns([2.5, 0.2, 2, 0.1])
+                    with cleft:
+                        st.write("**:green[SOLUTION]**")
+                        st.write("We have a balance scale, so each weighing has three possible outcomes: left side heavier, right side heavier, or both sides equal.")
+                        img_path = Path(__file__).parent / "assets" / "br_logical/easy" / f"pic_10.png"
+                        if img_path.exists():
+                            st.image(img_path)
+                        st.write("This lets us gain information about three groups at once.")
+                    with cright:
+                        st.write("""
+                                    **:blue[Strategy]**
+
+                                    **:blue[Step 1. Divide the 9 marbles into three groups of 3]**. Weigh Group A (3 marbles) against Group B (3 marbles).
+                                    - If they balance → the heavy marble is in the untouched Group C.
+                                    - If they do not balance → the heavy marble is in the heavier of the two groups just weighed.
+
+                                    In either case we now have a group of only 3 candidate marbles, and we still have two weighings left.
+
+                                    **:blue[Step 2. Take the 3 remaining candidates]**. Weigh two of them against each other.
+                                    - If one side is heavier → that marble is the heaviest.
+                                    - If they balance → the third (unweighed) marble is the heaviest.
+
+                                    We are done in at most 2 weighings (well within the allowed maximum of 3).
+                                """)
 
         with st.expander('**:green[Câu 11]**'):
-            c1, c2 = st.columns([1, 2.44], gap='medium')
+            c1, c2 = st.columns([1, 2.88], gap='large')
             with c1:
                 st.write('''
                             There are $n$ lions in a cage. 
@@ -4132,6 +4669,41 @@ elif topic == "Brainteaster":
 
                             What happens?
                         ''')
+                _, c, _ = st.columns([1,2,1])
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_11"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    cleft, _, cright, _ = st.columns([1.2, 0.2, 2, 0.1])
+                    with cleft:
+                        st.write("**:green[SOLUTION]**")
+                        st.write("We solve the problem by induction on the number of lions $n$")
+                        img_path = Path(__file__).parent / "assets" / "br_logical/easy" / f"pic_11.png"
+                        if img_path.exists():
+                            st.image(img_path)
+                    with cright:
+                        st.write("""
+                                    **:blue[Base cases]**:
+
+                                    - $n = 0$: Nothing happens.
+                                    - $n = 1$: The single lion eats the meat.
+                                    - $n = 2$: Neither lion eats. If one eats, it falls asleep and becomes meat for the remaining lion, 
+                                    who will then eat it. Since every lion prefers to stay alive, neither eats.
+
+                                    **:blue[Inductive step]:**
+
+                                    Assume the statement is true for all numbers of lions less than $k$.
+                                    - If $k$ is odd: The lion that is in the best position to eat knows that after it eats, there will 
+                                    be $k-1$ (even) lions left. By the inductive hypothesis, those $k-1$ lions will not eat. Therefore, 
+                                    it is safe to eat, and the closest lion eats the meat.
+                                    - If $k$ is even: The lion that would eat knows that after it eats there will be $k-1$ (odd) lions left. 
+                                    By the inductive hypothesis, one of those remaining lions will eat it. Therefore no lion dares to eat.
+
+                                    **:red[Conclusion]**:
+                                    - When $n$ is odd, the meat is eaten.
+                                    - When $n$ is even, no lion eats the meat.                                    
+                                """)
 
     elif level == 'Trung bình':
         with st.expander('**:green[Câu 1]**'):
@@ -4199,7 +4771,7 @@ elif topic == "Brainteaster":
                             st.success("Hence, **YELLOW** is **XNOR(BLUE, GREEN) = 010**") 
 
         with st.expander('**:green[Câu 3]**'):
-            c1, c2 = st.columns([1, 3])
+            c1, c2 = st.columns([1.21, 3.2], gap='large')
             with c1:
                 st.write('''
                             Four people, $A$, $B$, $C$ and $D$ need to get across a river. 
@@ -4211,6 +4783,39 @@ elif topic == "Brainteaster":
                             
                             What is the minimum time to get all of them across to the other side?
                         ''')
+                _, c, _ = st.columns([1, 2, 1])
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_3"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    st.write("**:green[SOLUTION]**")
+                    cleft, _, cright, _ = st.columns([3, 0.2, 1.8, 0.1])
+                    with cleft:
+                        st.write("The key point is to realize that the $10$-minute person should go with the $5$-minute person.")
+                        img_path = Path(__file__).parent / "assets" / "br_logical/medium" / f"pic_03.png"
+                        if img_path.exists():
+                            st.image(img_path)          
+                    with cright:
+                        st.write("""
+                                    And this should not happen in the first crossing, otherwise one of them
+                                    have to go back.
+
+                                    So 
+                                    - $C$ and $D$ should go across first ($2$ min); then 
+                                    - send $D$ back ($1$ min); 
+                                    - $A$ and $B$ go across ($10$ min); 
+                                    - send $C$ back ($2$ min); 
+                                    - $C$ and $D$ go across again (2 min).
+
+                                    It takes $17$ minutes in total. 
+                                    
+                                    Alternatively, we can 
+                                    - send $C$ back first and then 
+                                    - $D$ back in the 2nd round, 
+                                    
+                                    which takes 17 minutes as well.
+                                """)
 
     elif level == 'Khó':
         with st.expander('**:green[Câu 1]**'):
@@ -4346,7 +4951,6 @@ elif topic == 'Dãy & chuỗi số':
             with c1:
                 st.write('Xác định tính hội tụ của chuỗi sau:')
                 st.write('$\\qquad \\qquad \\quad \\displaystyle \\sum_{n=1}^{\\infty} n^{-2} \\sin \\dfrac{(2n - 1) \\pi}{2^n}$')
-
                 trig_key = f"see_answer_{level}_{topic}_3"
                 see_answer = st.button("Xem lời giải", key=hash(trig_key))
                 if see_answer:
@@ -4356,8 +4960,8 @@ elif topic == 'Dãy & chuỗi số':
                         with cleft:
                             st.write('- Đầu tiên, ta đặt')
                             st.write('$\\qquad \\qquad  \\color{red} \\begin{cases} a_n = n^{-2} \\sin \\dfrac{(2n - 1) \\pi}{2^n} \\\\ b_n = n^{-2} \\end{cases}$')
-                            st.write('- Nhắc lại rằng chuỗi $\\sum_{n \\geq 1} n^{\\alpha}$ hội tụ khi & chỉ khi')
-                            st.write('$\\qquad \\qquad \\qquad \\qquad \\alpha < -1$')
+                            st.write('- Theo :blue[$p$-series] thì chuỗi $\\sum_{n \\geq 1} n^{-p}$ hội tụ khi & chỉ khi')
+                            st.write(r'$\qquad \qquad \qquad \qquad p \; > \; 1$')
                             st.write('$\\quad$ Do đó $\\sum b_n$ là chuỗi hội tụ')
                         with cright:
                             st.write('- Tiếp theo, bằng tiêu chuẩn so sánh, ta có')
@@ -4372,7 +4976,6 @@ elif topic == 'Dãy & chuỗi số':
                 st.write('Xác định tính hội tụ của chuỗi sau:')
                 st.write('$\\qquad \\qquad \\displaystyle \\sum_{n=1}^{\\infty} \\dfrac{1}{\\sqrt{n + \\sqrt{n^2 - 1}}}$')
                 st.write('và tính tổng chuỗi (nếu có).')
-
                 trig_key = f"see_answer_{level}_{topic}_4"
                 see_answer = st.button("Xem lời giải", key=hash(trig_key))
                 if see_answer:
@@ -4398,7 +5001,6 @@ elif topic == 'Dãy & chuỗi số':
             with c1:
                 st.write('Xác định tính hội tụ của chuỗi sau:')
                 st.write('$\\qquad \\qquad \\displaystyle \\sum_{n=1}^{\\infty} n^{-1} \\sin \\dfrac{(2n+1) \\pi}{2}$')
-
                 trig_key = f"see_answer_{level}_{topic}_1"
                 see_answer = st.button("Xem lời giải", key=hash(trig_key))
                 if see_answer:
@@ -4419,16 +5021,38 @@ elif topic == 'Dãy & chuỗi số':
                             st.write('Do đó, chuỗi $\\displaystyle \\sum_{n=1}^{\\infty} \\dfrac{(-1)^n}{n}$ hội tụ.')
 
         with st.expander('**:green[Câu 2]**'):
-            c1, c2 = st.columns([1, 3])
+            c1, c2 = st.columns([1.1, 4.11], gap='medium')
             with c1:
                 st.write('Xác định tính hội tụ của chuỗi sau:')
-                st.write('$\\qquad \\qquad \\displaystyle \\sum_{n=1}^{\\infty} \\dfrac{2^{-n}}{n(n + 1)}$')
+                st.write('$\\qquad \\qquad \\; \\displaystyle \\sum_{n=1}^{\\infty} \\dfrac{2^{-n}}{n(n + 1)}$')
                 st.write('và tính tổng chuỗi (nếu có).')
-
-                trig_key = f"see_answer_{level}_{topic}_2"
+                _, c, _ = st.columns([1, 2.88, 1.21])
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_2"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    cleft, cright = st.columns([1.1, 2], gap='medium')
+                    with cleft:
+                        st.write("**:green[SOLUTION]**")
+                        st.write("- CM hội tụ. Đặt")
+                        st.write(r"$\qquad \qquad a_n \; = \; \dfrac{2^{-n}}{n \, (n+1)} \;$ và $\; b_n = n^{-2}$")
+                        st.write(r'''
+                                    Khi đó: 
+                                    - $\sum b_n$ là chuỗi hội tụ (theo :blue[$p$-series])
+                                    - $a_n \leq b_n, \quad \forall n \geq 1$
+                                ''')
+                        st.write(r'Như vậy chuỗi $\sum a_n$ hội tụ (theo :red[tiêu chuẩn so sánh])')
+                        st.write('- Tiếp theo, ta sẽ CMR')
+                        st.write(r"$\qquad \qquad \quad \displaystyle \sum_{n=1}^{\infty} \dfrac{2^{-n}}{n(n + 1)} \; = \; 1 - \ln 2$")
+                    with cright:
+                        st.write(r'Thật vậy, theo công thức logarithm, ta có:')
+                        st.write(r"$\qquad \qquad \qquad \qquad \qquad \displaystyle \sum_{n=1}^{\infty}\frac{x^n}{n} \; = \; -\ln(1-x), \quad \forall |x|<1.$")
+                        st.write('Hơn nữa,')
+                        st.write(r"$\qquad \begin{array}{rcl} \displaystyle \sum_{n=1}^{\infty} \, \dfrac{2^{-n}}{n \, (n+1)} \; = \; \sum_{n=1}^{\infty} \, 2^{-n} \left( \dfrac{1}{n} - \dfrac{1}{n+1} \right) &=& \displaystyle \sum_{n=1}^{\infty}\frac{(1/2)^n}{n} \, - \, \sum_{n=1}^{\infty}\frac{(1/2)^n}{n+1} \\[12pt] &=& \displaystyle \sum_{n=1}^{\infty}\frac{(1/2)^n}{n} \, - \, 2\cdot \sum_{n=1}^{\infty}\frac{(1/2)^{n+1}}{n+1} \\[12pt] &=& \displaystyle \sum_{n=1}^{\infty}\frac{(1/2)^n}{n} \, - \, 2\cdot \sum_{n=2}^{\infty}\frac{(1/2)^{n}}{n} \\[12pt] &=& -\ln(1-\tfrac{1}{2}) - 2\left(-\ln \left(1- \tfrac{1}{2} \right)- \tfrac{1}{2} \right) \\[6pt] & = & \quad \boxed{1 - \ln 2} \end{array}$")
 
         with st.expander('**:green[Câu 3]**'):
-            c1, c2 = st.columns([1, 3])
+            c1, c2 = st.columns([1.21, 4.11], gap='medium')
             with c1:
                 st.write('Cho $\\theta \\in \\mathbb{R}$; xác định tính hội tụ của chuỗi sau và tính tổng chuỗi (nếu có):')
                 st.write('$\\qquad \\qquad \\displaystyle \\sum_{n=0}^{\\infty} \\dfrac{\\cos n \\theta}{n !}$')
@@ -5375,12 +5999,13 @@ elif topic == 'Vi Tích phân':
                     cleft, cright = st.columns([2, 3], gap='medium')
                     with cleft:
                         st.write('**:blue[Reminder]**')
-                        st.write(r'Cho $y, u, v: \; \mathbb{R} \to \mathbb{R}$ là các hàm số theo $x$. Khi đó:')
-                        st.write(r" và $\; \begin{array}{l} \dfrac{d \, y}{d \, u} \; = \; \dfrac{y'(x)}{u'(x)} \\[12pt] \dfrac{d}{dx} \left[ \arcsin (v(x)) \right] =\dfrac{v'(x)}{\sqrt{1 - v^2(x)}} \end{array}$")
+                        st.write(r'Cho $y, u, v: \; \mathbb{R} \to \mathbb{R}$ là các hàm số theo $x$.')
+                        st.write('Khi đó:')
+                        st.write(r" và $\; \begin{array}{l} \dfrac{d \, y}{d \, u} \; = \; \dfrac{y'(x)}{u'(x)} \\[18pt] \dfrac{d}{dx} \left[ \arcsin (v(x)) \right] =\dfrac{v'(x)}{\sqrt{1 - v^2(x)}} \end{array}$")
                     with cright:
                         st.write('**:green[SOLUTION]**')
                         st.write('Áp dụng vào bài toán này, ta có')
-                        st.write(r"$\qquad \begin{cases} y \, = \, \ln(\tan x) \quad \Rightarrow \quad y'(x) \, = \, \dfrac{2}{\sin 2x} \\[9pt] u \, = \, \arcsin (e^x) \; \; \Rightarrow \quad u'(x) \, = \, \dfrac{e^x}{\sqrt{1-e^{2x}}} \end{cases} \quad \Longrightarrow \; \boxed {\, \dfrac{d y}{du} \; = \; \dfrac{2\sqrt{1-x^2}}{\sin 2x} \,}$")
+                        st.write(r"$\qquad \begin{cases} y \, = \, \ln(\tan x) \quad \Rightarrow \quad y'(x) \, = \, \dfrac{2}{\sin 2x} \\[9pt] u \, = \, \arcsin (e^x) \; \; \Rightarrow \quad u'(x) \, = \, \dfrac{e^x}{\sqrt{1-e^{2x}}} \end{cases} \quad \Longrightarrow \; \boxed {\, \dfrac{d y}{du} \; = \; \dfrac{2 \, \sqrt{1-x^2}}{e^x \, \sin 2x} \,}$")
                         st.write(r'Điều kiện xác định: $\boxed{e^x < 1, \quad \tan x > 0}$')
 
         with st.expander('**:green[Câu 3 (Implicit Function Theorem)]**'):
@@ -5812,7 +6437,7 @@ elif topic == 'Set theory & Modulo':
                     st.success("Vậy đáp án là **A. (1, 2024)**")
 
         with st.expander('**:green[Câu 2]**'):
-            c1, c2 = st.columns([2.5, 3], gap='medium')
+            c1, c2 = st.columns([1.21, 3.9], gap='medium')
             with c1:
                 st.write(''' 
                         Let $D(M)$ be the set of all decimal integers that can be created from the digits of $M$. 
@@ -5823,25 +6448,108 @@ elif topic == 'Set theory & Modulo':
                                 2, 0, 4,
                                 20, 22, 24, 40, 42,
                                 202, 220, 204, 240, 224, 242,
-                                2024, 2042, 2240, 2204, 2420, 2402, 4022, 4202, 4220
+                                2024, 2042, 2240, 2204, 2420, 
+                                2402, 4022, 4202, 4220
                               }
                         ''')
                 st.write("What is the largest number $M$, such that none of its $D(M)$ number are divisible by $9$")
+                trig_key = f"see_answer_{level}_{topic}_2"
+                see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    st.write("**:green[SOLUTION]**")
+                    cleft, _, cright = st.columns([5.8, 0.3, 5])
+                    with cleft:
+                        st.write(r"""
+                                    A number is divisible by $9$ if and only if the sum of its digits is divisible by $9$.
 
-        with st.expander('**:green[Câu 3]**'):
-            c1, c2 = st.columns([2.5, 3], gap='medium')
+                                    Consequently, no non-empty sub-multiset of the digits of $M$ may have digit-sum congruent to $0$ modulo $9$.
+                                    - The single digits $0$ and $9$ are themselves divisible by $9$, so they are forbidden. 
+                                    Thus every digit of $M$ belongs to 
+                                    
+                                    $\qquad \qquad \qquad \qquad \qquad \quad \color{Blue} S \; = \; \lbrace 1,2,3,4,5,6,7,8 \rbrace$
+                                    - It is **:red[impossible to have $9$ or more digits]**. (Any multiset of $9$ integers from $S$ 
+                                    possesses a non-empty submultiset whose sum is divisible by $9$. This can be verified by exhaustive 
+                                    search / dynamic programming on the possible subset-sum sets modulo $9$; once the set of attainable 
+                                    non-zero residues reaches all of $S$, no further digit can be added.)
+                                    
+                                    Hence the longest possible $M$ has exactly $8$ digits.
+
+                                    Among all $8$-digit numbers whose digits lie in $S$ and that satisfy the subset-sum condition, the numerically largest candidate is 
+                                    
+                                    $\qquad \qquad \qquad \qquad \qquad M = 88888888.$
+                                """)
+                    with cright:
+                        st.write(r"""
+                                    It remains only to check that this particular number works. All of its digits are $8$. 
+
+                                    The sum of any $k$ of them ($1\le k\le 8$) is $8k$, since 
+                                    
+                                    $\qquad \qquad \qquad \qquad \qquad \gcd(8,9)=1$, 
+                                    
+                                    we have 
+                                    
+                                    $\qquad \qquad \quad 8k\equiv 0\pmod{9}$ iff $k\equiv 0\pmod{9}$. 
+
+                                    For $k=1,\dots,8$ this never occurs. Therefore, **:blue[no element of $D(88888888)$ is divisible by $9$]**.
+
+                                    No larger $8$-digit number with the allowed digits exists, and no number with more than $8$ digits is admissible.
+
+                                    Consequently,
+                                    
+                                    $\qquad \qquad \qquad \qquad  \color{Blue} \boxed{M \; = \; 88888888}$ 
+                                    
+                                    is the :blue[unique largest solution].
+                                """)
+
+        with st.expander('**:green[Câu 3 (Permutations)]**'):
+            c1, c2 = st.columns([1.1, 2.88], gap='medium')
             with c1:
                 st.write("""
-                            **Permutations** 
-
                             How many 8-digit positive integers satisfy the following two conditions 
-                            - (1) It consists of exactly 2 digits for each 1, 2, 3 and 4 
-                            - (2) Any two adjacent digits in it must be different
+                            1. It consists of exactly 2 digits for each 1, 2, 3 and 4 
+                            2. Any two adjacent digits in it must be different
 
                             Example
                             - **:blue[14123432]** is valid
                             - **:red[12344321]** is invalid
                         """, unsafe_allow_html=True)
+                _, c, _ = st.columns([1.21, 2, 1])
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_3"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    st.write("**:green[SOLUTION]**")
+                    cleft, _, cright = st.columns([5, 0.3, 6])
+                    with cleft:
+                        st.write(r"""
+                                Let 
+                                - $\Lambda = \lbrace 1,2,3,4 \rbrace$  
+                                - $\Omega$ is all permutations of the multiset (each element from $\Lambda$ with freq = 2), and
+                                - $A_k$ is the event that two $k$'s are adjacent for $k \in \Lambda$, then we need to find the number of elements in
+                                """)
+                        st.write(r"$\qquad \qquad \qquad \Big\vert \Omega \backslash \left( A_1 \cup A_2 \cup A_3 \cup A_4 \right) \Big\vert$")
+                        st.write("because we want permutations where none of the pairs are adjacent.")
+                        st.write("Firstly, we have known")
+                        st.write(r"$\quad \Big\vert \Omega \backslash \left( A_1 \cup A_2 \cup A_3 \cup A_4 \right) \Big\vert = \sum_{S \subset \Lambda } (-1)^{ \vert S \vert } \cdot N_p (S)$")
+                        st.write(r"""
+                                where,
+                                - $N_p(S)$ is the number of permutations where all $\left( A_k \right)_{k \in S}$ occurs mutually.
+                                - $\vert S \vert$ is the number of elements in $S$, and this will take values from 0 to 4.
+                                """)
+                    with cright:
+                        st.write("Next, we have")
+                        st.latex(r" N_p(S) \, = \, \dfrac{(8 - \vert S \vert)!}{ 2^{4 - \vert S \vert } } ")
+                        st.write(r"""
+                                with the noting that
+                                - $(8 - \vert S \vert)$ is the length of the number that having mutual $A_k$ occurs where $k$ in $S$
+                                - $4 - \vert S \vert$ is the remained pairs of digits in $S$ 
+                                """)
+                        st.write("Therefore,")
+                        st.write(r"$\qquad \begin{array}{ccl} \Big\vert \Omega \backslash \left( \bigcup_{k =1}^{4} A_k \right) \Big\vert &=& \displaystyle \sum_{\vert S \vert =0}^4 (-1)^{\vert S \vert} \cdot \binom{4}{\vert S \vert} \cdot \frac{(8 - \vert S \vert)!}{2^{4 - \vert S \vert}} \\ \\ &=& \dfrac{8!}{2^4} \, - \, 4\cdot \dfrac{7!}{2^3} \, + \, 6\cdot\dfrac{6!}{2^2} \, - \, 4 \cdot \dfrac{5!}{2} \, + \, 4! \\[9pt] &=& 864 \end{array}$")
+                        st.write(r"where the term $\binom{4}{|S|}$ meant the number of possible combination of $S$ in $\Lambda$. ")
+                        st.write(r"Therefore, we have $\boxed{864}$ possible numbers satisfies these conditions.")
 
         with st.expander('**:green[Câu 4]**'):
             c1, c2 = st.columns([1, 5], gap='medium')
@@ -5879,15 +6587,59 @@ elif topic == 'Set theory & Modulo':
 
     elif level == 'Trung bình':
         with st.expander('**:green[Câu 1]**'):
-            c1, c2 = st.columns([1, 4])
+            c1, c2 = st.columns([1.21, 4.11])
             with c1:
                 st.write('Tìm $x \\in \\mathbb{Z}$ sao cho')
                 st.latex('23 x \\, = \\, 5 \\qquad (\\text{mod } 17)')
+                _, c, _ = st.columns([1.21, 2, 1])
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_1"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    cleft, cright = st.columns([2, 3.2], gap='medium')
+                    with cleft:
+                        st.write("**:green[SOLUTION]**")
+                        st.write("**:blue[B1. Đơn giản hóa phương trình modulo]**")
+                        st.write("Ta có:")
+                        st.write(r"$\qquad \qquad \qquad 23 \equiv 6 \pmod{17}$,")
+                        st.write("vì $23-17=6$, nên PT đã cho tương đương với:")
+                        st.write(r"$\qquad \qquad \qquad 6x \equiv 5 \pmod{17}$")
+                    with cright:
+                        st.write("**:blue[B2. Xác định nghịch đảo của $6$ trong modulo $17$]**")
+                        st.write(r"$\qquad \qquad \qquad 6 \cdot 3 \; = \; 18 \; \equiv \; 1 \;\; \pmod{17} \quad \Rightarrow \quad \boxed{\, 6^{-1} \; \equiv \; 3 \;\; \pmod{17} \,}$")
+                        st.write("**:blue[B3. Kết luận]**")
+                        st.write(r"$\qquad \qquad \qquad \quad 6x \equiv 5 \pmod{17} \quad \Rightarrow \;\; \boxed{x \, \equiv \, 5\cdot6^{-1} \, \equiv \, 15 \pmod{17}}$")
+                        st.write(r'Do đó tập nghiệm của PT này là :')
+                        st.write(r"$\qquad \qquad \qquad \qquad \big\lbrace \ldots, \, -2, \, 15, \,32, \ldots, \big\rbrace \, = \, \boxed{\big\lbrace 15 + 17k | \; k \in \mathbb{Z} \big\rbrace }$")
 
         with st.expander('**:green[Câu 2]**'):
-            c1, c2 = st.columns([1, 4])
+            c1, c2 = st.columns([1, 4], gap='large')
             with c1:
                 st.write('Tìm số các ước số chẵn của 20 triệu')
+                _, c, _ = st.columns([1, 2.38, 1])
+                with c:
+                    trig_key = f"see_answer_{level}_{topic}_2"
+                    see_answer = st.button("Xem lời giải", key=hash(trig_key))
+            with c2:
+                if see_answer:
+                    st.write("**:green[SOLUTION]**")
+                    cleft, _, cright, _ = st.columns([2.5, 0.2, 3, 0.2], gap='medium')
+                    with cleft:
+                        st.write("Ta có:")
+                        st.write(r"$\qquad \qquad 20\,000\,000 = 2 \cdot 10^7 = 2 \cdot (2\cdot 5)^7 = 2^8 \cdot 5^7$")
+                        st.write(r"Mọi ước số của \(20\,000\,000\) đều có dạng $(2^x \cdot 5^y)$, trong đó:")
+                        st.write(r"$\qquad \qquad x \in \{0,1,2,\ldots,8\}, \quad y \in \{0,1,2,\ldots,7\}.$")
+                        st.write("Do đó, tổng số ước là:")
+                        st.write(r"$\qquad \qquad \qquad \quad (8+1)(7+1) = 9 \cdot 8 = 72.$")
+
+                    with cright:
+                        st.write("Trong các ước trên:")
+                        st.write(r"- Các ước **lẻ** chính là những ước có $x = 0$, tức là các số dạng $5^y$ với.")
+                        st.write(r"$\qquad \qquad \qquad \qquad \qquad \quad y \; = \; 0,1,\ldots,7$")
+                        st.write(r"$\quad$ do đó, có đúng $8$ **:red[ước số lẻ]**.")
+                        st.write("- Vì vậy, số các **:green[ước số chẵn]** là:")
+                        st.write(r"$\qquad \qquad \qquad \qquad \qquad \quad \boxed{72 \, - \, 8 \; = \; 64}$")
 
 elif topic == 'Giải tích phức':
     if level == 'Dễ':
@@ -6055,7 +6807,6 @@ elif topic == 'Giải tích phức':
                     img_path = Path(__file__).parent / "assets" / "complex/medium" / f"pic_03.png"
                     if img_path.exists():
                         st.image(img_path)
-
                     with c2:
                         st.write("**:green[SOLUTION]**")
                         cleft, cmid, cright = st.columns([1, 0.8, 1], gap='medium')
